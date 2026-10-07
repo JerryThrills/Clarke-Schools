@@ -1,0 +1,3382 @@
+
+/*** Spinner Start ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s ease-out, visibility 0s linear .5s;
+    z-index: 99999;
+ }
+
+ #spinner.show {
+     transition: opacity .8s ease-out, visibility 0s linear .0s;
+     visibility: visible;
+     opacity: 1;
+ }
+/*** Spinner End ***/
+
+
+/*** Common CSS Start ***/
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    transition: 0.5s;
+    z-index: 99;
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+    font-weight: 200;
+    font-family: 'Lato', sans-serif;
+}
+
+h4,
+h5,
+h6,
+.h4,
+.h5,
+.h6 {
+    font-weight: 600;
+    font-family: 'Lato', sans-serif;
+}
+
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+    font-weight: 700;
+    font-family: 'Exo', sans-serif;
+}
+
+.display-4,
+.display-5,
+.display-6 {
+    font-weight: 600;
+}
+
+/*** Common CSS End ***/
+
+
+/*** Button Start ***/
+.btn {
+    font-weight: 600;
+    transition: .5s;
+}
+
+.btn-square {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-sm-square {
+    width: 34px;
+    height: 34px;
+}
+
+.btn-md-square {
+    width: 44px;
+    height: 44px;
+}
+
+.btn-lg-square {
+    width: 56px;
+    height: 56px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-md-square,
+.btn-lg-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+}
+
+.btn.btn-primary {
+    border: 0;
+    color: var(--bs-white);
+}
+
+.btn.btn-primary:hover {
+    background: var(--bs-secondary);
+    color: var(--bs-primary);
+}
+
+.btn-border-radius {
+    border-radius: 25% 10%;
+}
+
+.img-border-radius {
+    border-radius: 50% 20% / 10% 40%;
+}
+
+.title-border-radius {
+    border-radius: 10% 30%;
+}
+/*** Button End ***/
+
+
+/*** Topbar Start ***/
+.topbar .top-info {
+    font-size: medium;
+    font-weight: 400;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.topbar .top-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topbar .top-link a {
+    margin-right: 10px;
+}
+
+.topbar .top-link a:hover {
+    background: var(--bs-secondary) !important;
+}
+
+.topbar .top-link a:hover i {
+    color: var(--bs-primary) !important;
+}
+/*** Topbar End ***/
+
+
+/*** Navbar Start ***/
+.navbar {
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.navbar .navbar-nav .nav-link {
+    padding: 10px 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: .5s;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active,
+.fixed-top.bg-white .navbar .navbar-nav .nav-link:hover,
+.fixed-top.bg-white .navbar .navbar-nav .nav-link.active {
+    color: var(--bs-primary);
+}
+
+.navbar .dropdown-toggle::after {
+    border: none;
+    content: "\f107";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 700;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+@media (min-width: 1200px) {
+    .navbar .nav-item .dropdown-menu {
+        display: block;
+        visibility: hidden;
+        top: 100%;
+        font-weight: 400;
+        font-family: 'Exo', sans-serif;
+        transform: rotateX(-75deg);
+        transform-origin: 0% 0%;
+        border: 0;
+        transition: .5s;
+        opacity: 0;
+    }
+}
+
+.dropdown .dropdown-menu a:hover {
+    background: var(--bs-secondary);
+    color: var(--bs-primary);
+}
+
+.navbar .nav-item:hover .dropdown-menu {
+    transform: rotateX(0deg);
+    visibility: visible;
+    background: var(--bs-light) !important;
+    border-radius: 10px !important;
+    transition: .5s;
+    opacity: 1;
+}
+
+#searchModal .modal-content {
+    background: rgba(255, 255, 255, .8);
+}
+/*** Navbar End ***/
+
+
+/*** Hero Header ***/
+/* .hero-header,
+.page-header {
+    background: linear-gradient(rgba(16,96,83,0.5), rgba(16,96,83,0.05)), url(../img/hero-img.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+} */
+/*** Hero Header ***/
+
+
+/*** About Start ***/
+.video {
+    position: relative;
+    height: 100%;
+    min-height: 400px;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), url(../img/about.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 10px;
+}
+
+.video .btn-play {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    box-sizing: content-box;
+    display: block;
+    width: 32px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    padding: 18px 20px 18px 28px;
+}
+
+.video .btn-play:before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 100px;
+    height: 100px;
+    background: var(--bs-secondary);
+    border-radius: 50%;
+    animation: pulse-border 1500ms ease-out infinite;
+}
+
+.video .btn-play:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 100px;
+    height: 100px;
+    background: var(--bs-primary);
+    border-radius: 50%;
+    transition: all 200ms;
+}
+
+.video .btn-play img {
+    position: relative;
+    z-index: 3;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+}
+
+.video .btn-play span {
+    display: block;
+    position: relative;
+    z-index: 3;
+    width: 0;
+    height: 0;
+    border-left: 32px solid var(--bs-white);
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+}
+
+@keyframes pulse-border {
+    0% {
+        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1.5);
+        opacity: 0;
+    }
+}
+
+#videoModal {
+    z-index: 99999;
+}
+
+#videoModal .modal-dialog {
+    position: relative;
+    max-width: 800px;
+    margin: 60px auto 0 auto;
+}
+
+#videoModal .modal-body {
+    position: relative;
+    padding: 0px;
+}
+
+#videoModal .close {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    right: 0px;
+    top: -30px;
+    z-index: 999;
+    font-size: 30px;
+    font-weight: normal;
+    color: #FFFFFF;
+    background: #106053;
+    opacity: 1;
+}
+
+.video.border {
+    border-radius: 50% 20% / 10% 40%;
+}
+
+.about {
+    background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url(../img/background.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+/*** About End ***/
+
+
+/*** service Start ***/
+.service {
+    background: #ffffff;
+}
+
+.service .service-item {
+    box-shadow: 0 0 45px rgba(16,96,83,.10);
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 20% / 10% 40%;
+    transition: 0.5s;
+    position: relative;
+}
+
+.service-content::after {
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: auto;
+    background: transparent;
+    border-radius: 50% 20% / 10% 40%;
+    transition: .5s;
+}
+
+.service-item:hover {
+    border: 1px solid var(--bs-secondary) !important;
+}
+
+.service-item:hover .service-content::after {
+    background: var(--bs-secondary);
+    width: 100%;
+    opacity: 1;
+    z-index: 1;
+}
+
+.service-item .service-content .service-content-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.service-item .service-content-inner i,
+.service-item .service-content-inner p,
+.service-item .service-content-inner a.h4 {
+    transition: 0.5s;
+}
+
+.service-item:hover .service-content-inner i,
+.service-item:hover .service-content-inner p {
+    color: var(--bs-white) !important;
+}
+.service-item:hover .service-content-inner a.h4 {
+    color: var(--bs-primary);
+}
+
+.service-item:hover .service-content-inner a.btn-primary {
+    background: var(--bs-white) !important;
+    color: var(--bs-primary) !important;
+}
+
+.service-item .service-content-inner a.btn-primary:hover {
+    background: var(--bs-primary) !important;
+    color: var(--bs-white) !important;
+}
+/*** Service End ***/
+
+
+/*** Programs Start ***/
+.program {
+    background: #b7d1c8;
+}
+
+.program .program-item .program-img .program-rate {
+    position: absolute;
+    width: 100px; 
+    top: -20px; 
+    left: 50%; 
+    margin-left: -50px; 
+    border-radius: 10% / 50%;
+}
+
+.program .program-item .program-text {
+    padding-top: 150px; 
+    margin-top: -125px;
+}
+
+.program .program-item .program-img img,
+.program .program-item .program-teacher img,
+.program .program-item:hover .program-text-inner a.h4 {
+    transition: 0.5s;
+}
+
+.program .program-item:hover .program-img img,
+.program .program-item:hover .program-teacher img {
+    transform: scale(1.2);
+}
+
+.program .program-item:hover .program-text-inner a.h4 {
+    color: var(--bs-primary) !important;
+}
+/*** Programs End ***/
+
+
+/*** Events Start ***/
+.events .events-item {
+    width: 100%;
+    height: 100%;
+    border-radius: 30%;
+    position: relative;
+}
+
+.events .events-item .events-inner .events-rate {
+    position: absolute;
+    width: 120px; 
+    top: -20px; 
+    left: 50%; 
+    margin-left: -60px; 
+    border-radius: 10% / 50%;
+}
+
+.events .events-item .events-inner .events-img .event-overlay {
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.5s;
+    z-index: 1;
+    opacity: 0;
+}
+
+.events .events-item .events-inner .events-img:hover .event-overlay {
+    opacity: 1;
+}
+
+.events .events-item .events-img::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 0;
+    top: 0;
+    left: 0;
+    bottom: auto;
+    background: rgba(16,96,83,.7);
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.events .events-item:hover .events-img::after {
+    height: 100%;
+    opacity: 1;
+}
+
+.events .events-item .events-text a.h4,
+.events .events-item .events-img img {
+    transition: 0.5s;
+}
+
+.events .events-item:hover .events-text a.h4 {
+    color: var(--bs-primary) !important;
+}
+
+.events .events-item:hover .events-img img {
+    transform: scale(1.3);
+}
+/*** Events End ***/
+
+
+/*** Blog Start ***/
+.blog .blog-item .blog-img::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 0;
+    top: 0;
+    left: 0;
+    bottom: auto;
+    background: rgba(16,96,83,.7);
+    border-radius: 10px 10px 0 0;
+    transition: 0.5s;
+}
+
+.blog .blog-item:hover .blog-img::after {
+    height: 100%;
+    opacity: 1;
+}
+
+.blog .blog-item .blog-date-comments {
+    padding-top: 150px !important; 
+    margin-top: -125px;
+}
+
+.blog .blog-item .blog-img img,
+.blog .blog-item .blog-content img,
+.blog .blog-item .blog-text-inner a.h4 {
+    transition: 0.5s;
+}
+
+.blog .blog-item:hover .blog-img img {
+    transform: scale(1.3);
+}
+
+.blog .blog-item:hover .blog-content img {
+    transform: scale(1.3);
+}
+
+.blog .blog-item:hover .blog-text-inner a.h4 {
+    color: var(--bs-primary);
+}
+/*** Blog End ***/
+
+
+
+/*** Team Start ***/
+.team .team-item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.team .team-item .team-icon {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.team .team-item .team-icon a.share-link {
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.team .team-item:hover .team-icon a.share-link {
+    opacity: 1;
+}
+
+.team .team-item .team-content,
+.team .team-item .team-content h4,
+.team .team-item .team-content p {
+    transition: 0.5s;
+}
+
+.team .team-item:hover .team-content {
+    background: var(--bs-primary) !important;
+    border-radius: 0 0 10px 10px;
+}
+
+.team .team-item:hover .team-content h4 {
+    color: var(--bs-white) !important;
+}
+
+.team .team-item:hover .team-content p {
+    color: var(--bs-dark) !important;
+}
+/*** Team end ***/
+
+
+/*** testimonial Start ***/
+.testimonial .testimonial-carousel {
+    position: relative;
+    
+}
+
+.testimonial .testimonial-carousel .owl-dots {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonial .testimonial-carousel .owl-dot {
+    position: relative;
+    display: inline-block;
+    margin: 0 5px;
+    width: 15px;
+    height: 15px;
+    background: var(--bs-primary);
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.testimonial .testimonial-carousel .owl-dot.active {
+    width: 30px;
+    background: var(--bs-secondary);
+}
+/*** testimonial End ***/
+
+
+/*** Footer Start ***/
+.footer {
+    background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, 1)), url(../img/background.jpg);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.footer .footer-galary-img img {
+    width: 100%;
+    border-style: dotted; 
+    border-color: var(--bs-primary);
+    transition: 0.5s;
+}
+
+.footer .footer-galary-img img:hover {
+    transform: scale(1.2);
+}
+
+.footer-item a.text-body:hover {
+    color: var(--bs-secondary) !important;
+}
+/*** Footer End ***/
+/* =========================================
+   Clarke Junior School Hero Slider
+   CENTERED CONTENT
+   ========================================= */
+
+.cjs-hero-header {
+    position: relative;
+    min-height: 700px;
+    overflow: hidden;
+    background: #106053;
+}
+
+
+/* -----------------------------------------
+   HERO SLIDES
+   ----------------------------------------- */
+
+.cjs-hero-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(1.08);
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.cjs-hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+
+    animation: cjsHeroImageZoom 6s ease forwards;
+}
+
+
+/* -----------------------------------------
+   DARK OVERLAY
+   ----------------------------------------- */
+
+.cjs-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(16,96,83,0.48);
+
+    z-index: 1;
+}
+
+
+/* -----------------------------------------
+   HERO CONTENT - CENTERED
+   ----------------------------------------- */
+
+.cjs-hero-content {
+    position: relative;
+    z-index: 2;
+
+    min-height: 700px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* Make the Bootstrap column centered */
+
+.cjs-hero-content .row {
+    width: 100%;
+    justify-content: center;
+}
+
+
+/* -----------------------------------------
+   HERO TEXT
+   ----------------------------------------- */
+
+.cjs-hero-text {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* -----------------------------------------
+   EYEBROW
+   ----------------------------------------- */
+
+.cjs-hero-eyebrow {
+    display: inline-block;
+
+    position: relative;
+
+    margin-bottom: 25px;
+
+    color: #8dc642;
+
+    font-family: "Exo", sans-serif;
+
+    font-size: 1.5rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    opacity: 0;
+}
+
+.cjs-hero-slide.active .cjs-hero-eyebrow {
+    animation: cjsTextFadeUp 1s ease forwards;
+    animation-delay: 0.4s;
+}
+
+
+/* -----------------------------------------
+   ANIMATED UNDERLINE
+   ----------------------------------------- */
+
+.cjs-hero-underline {
+    width: 0;
+    height: 4px;
+
+    margin: 8px auto 0;
+
+    background: #8dc642;
+
+    border-radius: 10px;
+}
+
+.cjs-hero-slide.active .cjs-hero-underline {
+    animation: cjsUnderline 1s ease forwards;
+    animation-delay: 1.1s;
+}
+
+
+/* -----------------------------------------
+   MAIN HERO TITLE
+   ----------------------------------------- */
+
+.cjs-hero-title {
+    margin-bottom: 40px;
+
+    color: #ffffff;
+
+    font-family: "Exo", sans-serif;
+
+    font-size: clamp(3rem, 5vw, 5.5rem);
+
+    font-weight: 700;
+
+    line-height: 1.08;
+
+    max-width: 900px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    opacity: 0;
+}
+
+.cjs-hero-slide.active .cjs-hero-title {
+    animation: cjsTitleIn 1.2s ease forwards;
+    animation-delay: 0.9s;
+}
+
+
+/* -----------------------------------------
+   HERO BUTTONS - CENTERED
+   ----------------------------------------- */
+
+.cjs-hero-buttons {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    opacity: 0;
+}
+
+.cjs-hero-slide.active .cjs-hero-buttons {
+    animation: cjsButtonsIn 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+
+/* Button hover */
+
+.cjs-hero-buttons .btn {
+    transition: all 0.3s ease;
+}
+
+.cjs-hero-buttons .btn:hover {
+    transform: translateY(-4px);
+}
+
+
+/* -----------------------------------------
+   ANIMATIONS
+   ----------------------------------------- */
+
+@keyframes cjsHeroImageZoom {
+
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1);
+    }
+
+}
+
+@keyframes cjsTextFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes cjsUnderline {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+
+}
+
+@keyframes cjsTitleIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes cjsButtonsIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* -----------------------------------------
+   TABLET
+   ----------------------------------------- */
+
+@media (max-width: 991px) {
+
+    .cjs-hero-header {
+        min-height: 650px;
+    }
+
+    .cjs-hero-content {
+        min-height: 650px;
+    }
+
+    .cjs-hero-title {
+        font-size: 4rem;
+    }
+
+}
+
+
+/* -----------------------------------------
+   MOBILE
+   ----------------------------------------- */
+
+@media (max-width: 767px) {
+
+    .cjs-hero-header {
+        min-height: 620px;
+    }
+
+    .cjs-hero-content {
+        min-height: 620px;
+    }
+
+    .cjs-hero-overlay {
+        background: rgba(16,96,83,0.55);
+    }
+
+    .cjs-hero-eyebrow {
+        font-size: 1.25rem;
+    }
+
+    .cjs-hero-title {
+        font-size: 3rem;
+        line-height: 1.1;
+    }
+
+}
+
+
+/* -----------------------------------------
+   SMALL MOBILE
+   ----------------------------------------- */
+
+@media (max-width: 575px) {
+
+    .cjs-hero-header {
+        min-height: 650px;
+    }
+
+    .cjs-hero-content {
+        min-height: 650px;
+    }
+
+    .cjs-hero-title {
+        font-size: 2.5rem;
+    }
+
+    .cjs-hero-buttons {
+        flex-direction: column;
+
+        align-items: center;
+
+        width: 100%;
+    }
+
+    .cjs-hero-buttons .btn {
+        margin-right: 0 !important;
+
+        width: auto;
+    }
+
+}
+/* =========================================================
+   CJS ADMISSIONS PAGE
+   ========================================================= */
+
+.cjs-admissions-hero {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(rgba(16, 96, 83, 0.78), rgba(16, 96, 83, 0.78)),
+        url("https://www.inquirediscoverlearn.com/images/site-images/cjs-governance.jpg");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.cjs-admissions-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(16, 96, 83, 0.9),
+        rgba(16, 96, 83, 0.55)
+    );
+}
+
+.cjs-admissions-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 90px 0;
+}
+
+.cjs-admissions-eyebrow {
+    display: inline-block;
+    color: #8dc642;
+    font-family: "Exo", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.cjs-admissions-underline {
+    width: 70px;
+    height: 4px;
+    background: #8dc642;
+    border-radius: 10px;
+    margin: 8px auto 0;
+}
+
+.cjs-admissions-hero h1 {
+    color: #ffffff;
+    font-family: "Exo", sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.cjs-admissions-hero h1 span {
+    color: #8dc642;
+}
+
+.cjs-admissions-hero p {
+    max-width: 760px;
+    margin: 0 auto 35px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.cjs-admissions-hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cjs-admissions-outline-btn {
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    background: transparent;
+}
+
+.cjs-admissions-outline-btn:hover {
+    color: #106053;
+    background: #ffffff;
+}
+
+
+/* General Admissions */
+
+.cjs-admissions-school {
+    background: #ffffff;
+}
+
+.cjs-junior-admissions {
+    background: #b7d1c8;
+}
+
+.cjs-admissions-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cjs-admissions-label-line {
+    width: 55px;
+    height: 3px;
+    background: #8dc642;
+    border-radius: 10px;
+}
+
+.cjs-admissions-heading {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.cjs-admissions-heading span {
+    color: #8dc642;
+}
+
+.cjs-admissions-school p,
+.cjs-junior-admissions p,
+.cjs-orientation-section p {
+    color: #106053;
+    line-height: 1.8;
+}
+
+.cjs-admissions-subheading {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+
+/* Admissions Images */
+
+.cjs-admissions-image-wrapper {
+    position: relative;
+    padding: 15px 25px 25px 15px;
+}
+
+.cjs-admissions-image {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(16, 96, 83, 0.15);
+}
+
+.cjs-admissions-image img {
+    width: 100%;
+    min-height: 500px;
+    object-fit: cover;
+    border-radius: 25px;
+    transition: transform 0.6s ease;
+}
+
+.cjs-admissions-image-wrapper:hover .cjs-admissions-image img {
+    transform: scale(1.04);
+}
+
+.cjs-admissions-image-accent {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 75%;
+    height: 75%;
+    background: #8dc642;
+    border-radius: 25px;
+}
+
+.cjs-admissions-image-badge {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    padding: 18px 25px;
+    border-radius: 0 20px 0 20px;
+    box-shadow: 0 10px 30px rgba(16,96,83,0.12);
+}
+
+.cjs-admissions-image-badge i {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    background: #106053;
+    font-size: 1.2rem;
+}
+
+.cjs-admissions-image-badge strong {
+    display: block;
+    color: #106053;
+    font-family: "Exo", sans-serif;
+}
+
+.cjs-admissions-image-badge span {
+    display: block;
+    color: #106053;
+    font-size: 0.85rem;
+    margin-top: 3px;
+}
+
+
+/* Senior School Highlight */
+
+.cjs-admissions-highlight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background: #b7d1c8;
+    border-left: 4px solid #106053;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.cjs-admissions-highlight i {
+    color: #106053;
+    font-size: 1.5rem;
+}
+
+.cjs-admissions-highlight strong {
+    display: block;
+    color: #106053;
+    font-family: "Exo", sans-serif;
+}
+
+.cjs-admissions-highlight span {
+    display: block;
+    color: #106053;
+    font-size: 0.9rem;
+    margin-top: 3px;
+}
+
+
+/* Discount */
+
+.cjs-admissions-discount {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 20px;
+    background: #106053;
+    color: #ffffff;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.cjs-discount-icon {
+    min-width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #8dc642;
+    color: #106053;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.cjs-admissions-discount strong {
+    font-family: "Exo", sans-serif;
+    font-size: 1.1rem;
+}
+
+.cjs-admissions-discount p {
+    color: rgba(255,255,255,.85);
+    margin: 5px 0 0;
+    line-height: 1.6;
+}
+
+
+/* Requirements */
+
+.cjs-admissions-requirement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    background: #b7d1c8;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.cjs-admissions-requirement i {
+    color: #8dc642;
+}
+
+.cjs-admissions-requirement span {
+    color: #106053;
+}
+
+.cjs-admissions-notice {
+    display: flex;
+    gap: 12px;
+    padding: 15px 18px;
+    background: #b7d1c8;
+    border-left: 4px solid #8dc642;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.cjs-admissions-notice i {
+    color: #106053;
+    margin-top: 4px;
+}
+
+.cjs-admissions-notice p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+
+/* Contact */
+
+.cjs-admissions-contact {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cjs-admissions-contact span {
+    color: #106053;
+}
+
+.cjs-admissions-contact a {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cjs-admissions-contact a i {
+    color: #8dc642;
+    margin-right: 5px;
+}
+
+
+/* Junior Features */
+
+.cjs-admissions-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cjs-admissions-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #106053;
+    padding: 10px 0;
+}
+
+.cjs-admissions-feature i {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: #8dc642;
+    border-radius: 50%;
+    font-size: 0.7rem;
+}
+
+
+/* Orientation */
+
+.cjs-orientation-section {
+    background: #ffffff;
+}
+
+.cjs-orientation-image {
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(16, 96, 83, 0.14);
+}
+
+.cjs-orientation-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.cjs-orientation-image:hover img {
+    transform: scale(1.04);
+}
+
+.cjs-orientation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cjs-orientation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #b7d1c8;
+    border-radius: 10px;
+    color: #106053;
+}
+
+.cjs-orientation-item i {
+    color: #106053;
+    font-size: 1.2rem;
+}
+
+.cjs-document-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.cjs-document-list div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #106053;
+    font-size: 0.9rem;
+}
+
+.cjs-document-list i {
+    color: #8dc642;
+}
+
+
+/* Application Process */
+
+.cjs-how-to-apply {
+    background: #b7d1c8;
+}
+
+.cjs-admissions-main-heading {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    font-weight: 700;
+}
+
+.cjs-admissions-main-heading span {
+    color: #8dc642;
+}
+
+.cjs-how-to-apply > .container > .text-center > p {
+    color: #106053;
+    line-height: 1.8;
+}
+
+.cjs-application-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.cjs-application-step {
+    position: relative;
+    background: #ffffff;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(16, 96, 83, 0.07);
+    transition: all .3s ease;
+}
+
+.cjs-application-step:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(16, 96, 83, 0.12);
+}
+
+.cjs-step-number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: rgba(16, 96, 83, .08);
+    font-family: "Exo", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.cjs-step-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    background: #106053;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 1.3rem;
+}
+
+.cjs-application-step h4 {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.cjs-application-step p {
+    color: #106053;
+    line-height: 1.7;
+    font-size: 0.9rem;
+    min-height: 75px;
+}
+
+.cjs-application-step a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #106053;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cjs-application-step a:hover {
+    color: #8dc642;
+}
+
+
+/* Scholarship */
+
+.cjs-scholarship-section {
+    background: #106053;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.cjs-scholarship-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #8dc642;
+    font-family: "Exo", sans-serif;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cjs-scholarship-label i {
+    font-size: 1.3rem;
+}
+
+.cjs-scholarship-content h2 {
+    font-family: "Exo", sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.cjs-scholarship-content h2 span {
+    color: #8dc642;
+}
+
+.cjs-scholarship-content > p {
+    color: rgba(255,255,255,.85);
+    line-height: 1.8;
+}
+
+.cjs-scholarship-options {
+    margin: 30px 0;
+}
+
+.cjs-scholarship-option {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.cjs-scholarship-percentage {
+    min-width: 70px;
+    color: #106053;
+    background: #8dc642;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-family: "Exo", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.cjs-scholarship-option strong {
+    font-family: "Exo", sans-serif;
+    font-size: 1.1rem;
+}
+
+.cjs-scholarship-option p {
+    margin: 4px 0 0;
+    color: rgba(255,255,255,.75);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.cjs-scholarship-application {
+    margin-top: 30px;
+}
+
+.cjs-scholarship-application h4 {
+    color: #ffffff;
+    font-family: "Exo", sans-serif;
+}
+
+.cjs-scholarship-application p {
+    color: rgba(255,255,255,.8);
+    line-height: 1.7;
+}
+
+.cjs-scholarship-application a:not(.btn) {
+    color: #8dc642;
+    font-weight: 600;
+}
+
+.cjs-scholarship-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cjs-scholarship-email-btn {
+    color: #ffffff;
+    border: 2px solid rgba(255,255,255,.5);
+    background: transparent;
+}
+
+.cjs-scholarship-email-btn:hover {
+    color: #106053;
+    background: #ffffff;
+}
+
+.cjs-scholarship-phone {
+    margin-top: 20px;
+    font-size: .9rem;
+}
+
+.cjs-scholarship-visual {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 30px;
+    background:
+        linear-gradient(rgba(141,198,66,.9), rgba(141,198,66,.9)),
+        url("https://www.inquirediscoverlearn.com/images/site-images/cjs-students-drawing.jpg");
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.cjs-scholarship-circle {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8dc642;
+    background: #106053;
+    border-radius: 50%;
+    font-size: 1.6rem;
+}
+
+.cjs-scholarship-visual-content {
+    position: relative;
+    z-index: 2;
+    max-width: 350px;
+    padding: 40px;
+}
+
+.cjs-scholarship-visual-content span {
+    color: #106053;
+    font-weight: 700;
+}
+
+.cjs-scholarship-visual-content h3 {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.cjs-scholarship-visual-content h3 strong {
+    color: #ffffff;
+}
+
+.cjs-scholarship-visual-content p {
+    color: rgba(16,96,83,.85);
+    line-height: 1.7;
+}
+
+
+/* Facilities */
+
+.cjs-facilities-section {
+    background: #ffffff;
+}
+
+.cjs-facility-card {
+    height: 100%;
+    padding: 35px 25px;
+    background: #b7d1c8;
+    border-radius: 18px;
+    text-align: center;
+    transition: all .3s ease;
+    border-bottom: 4px solid transparent;
+}
+
+.cjs-facility-card:hover {
+    transform: translateY(-8px);
+    border-bottom-color: #8dc642;
+    box-shadow: 0 15px 35px rgba(16,96,83,.1);
+}
+
+.cjs-facility-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #ffffff;
+    background: #106053;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.cjs-facility-card h4 {
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    margin-bottom: 12px;
+}
+
+.cjs-facility-card p {
+    color: #106053;
+    font-size: .9rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* Final CTA */
+
+.cjs-admissions-cta {
+    position: relative;
+    background:
+        linear-gradient(rgba(16,96,83,.92), rgba(16,96,83,.92)),
+        url("https://www.inquirediscoverlearn.com/images/site-images/cjs-governance.jpg");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.cjs-admissions-cta-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.cjs-admissions-cta h2 {
+    color: #ffffff;
+    font-family: "Exo", sans-serif;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    line-height: 1.1;
+}
+
+.cjs-admissions-cta h2 span {
+    color: #8dc642;
+}
+
+.cjs-admissions-cta p {
+    max-width: 700px;
+    margin: 20px auto 30px;
+    color: rgba(255,255,255,.85);
+    line-height: 1.8;
+}
+
+.cjs-cta-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: #106053;
+    background: #8dc642;
+    border-radius: 50%;
+    font-size: 1.6rem;
+}
+
+.cjs-admissions-cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cjs-cta-whatsapp {
+    color: #ffffff;
+    border: 2px solid #8dc642;
+    background: transparent;
+}
+
+.cjs-cta-whatsapp:hover {
+    color: #106053;
+    background: #8dc642;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+    .cjs-admissions-hero {
+        min-height: 500px;
+    }
+
+    .cjs-admissions-image img {
+        min-height: 420px;
+    }
+
+    .cjs-application-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cjs-scholarship-visual {
+        min-height: 400px;
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .cjs-admissions-hero-content {
+        padding: 70px 15px;
+    }
+
+    .cjs-admissions-hero h1 {
+        font-size: 3rem;
+    }
+
+    .cjs-admissions-hero p {
+        font-size: 1rem;
+    }
+
+    .cjs-admissions-image-wrapper {
+        padding: 10px 15px 20px 10px;
+    }
+
+    .cjs-admissions-image img {
+        min-height: 350px;
+    }
+
+    .cjs-admissions-features,
+    .cjs-orientation-grid,
+    .cjs-document-list {
+        grid-template-columns: 1fr;
+    }
+
+    .cjs-application-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .cjs-application-step p {
+        min-height: auto;
+    }
+
+    .cjs-scholarship-visual {
+        min-height: 350px;
+    }
+
+    .cjs-scholarship-visual-content h3 {
+        font-size: 2.5rem;
+    }
+}
+
+
+@media (max-width: 575px) {
+
+    .cjs-admissions-hero {
+        min-height: 480px;
+    }
+
+    .cjs-admissions-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .cjs-admissions-hero-buttons,
+    .cjs-admissions-cta-buttons {
+        flex-direction: column;
+    }
+
+    .cjs-admissions-hero-buttons .btn,
+    .cjs-admissions-cta-buttons .btn {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .cjs-admissions-heading {
+        font-size: 2.3rem;
+    }
+
+    .cjs-admissions-image-badge {
+        left: 0;
+        right: 10px;
+        padding: 14px;
+    }
+
+    .cjs-admissions-image-badge i {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .cjs-admissions-image-badge strong {
+        font-size: .9rem;
+    }
+
+    .cjs-admissions-image-badge span {
+        font-size: .75rem;
+    }
+
+    .cjs-scholarship-contact {
+        flex-direction: column;
+    }
+
+    .cjs-scholarship-contact .btn {
+        width: 100%;
+    }
+
+    .cjs-scholarship-visual {
+        min-height: 320px;
+    }
+
+    .cjs-scholarship-visual-content {
+        padding: 25px;
+    }
+
+    .cjs-scholarship-visual-content h3 {
+        font-size: 2.2rem;
+    }
+}
+/* ==========================================================
+   CLARKE SCHOOL HEADER
+   Logo overlap + balanced navigation
+   ========================================================== */
+
+/* Main lime navigation area */
+.navbar {
+    position: relative !important;
+    height: 170px !important;
+    min-height: 170px !important;
+
+    background: #8dc642 !important;
+
+    padding: 0 !important;
+
+    z-index: 1000;
+}
+
+
+/* Keep the Bootstrap container positioned */
+.navbar > .container,
+.navbar > .container-fluid,
+.navbar .container {
+    position: relative !important;
+    height: 100% !important;
+}
+
+
+/* ==========================================================
+   LOGO
+   Floats over the header and slightly into the hero
+   ========================================================== */
+
+.navbar .navbar-brand {
+    position: absolute !important;
+
+    left: 65px !important;
+    top: -38px !important;
+
+    width: 225px !important;
+    height: 225px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    z-index: 1100 !important;
+}
+
+
+/* Logo image */
+.navbar .navbar-brand img {
+    width: 210px !important;
+    height: 210px !important;
+
+    max-width: none !important;
+
+    object-fit: contain !important;
+
+    display: block !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* ==========================================================
+   NAVIGATION AREA
+   Positioned vertically in the middle of the lime section
+   ========================================================== */
+
+.navbar .navbar-collapse {
+    height: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+
+/* Navigation links container */
+.navbar .navbar-nav {
+    display: flex !important;
+    align-items: center !important;
+
+    margin-left: 285px !important;
+    margin-right: auto !important;
+
+    gap: 2px !important;
+
+    height: 100% !important;
+}
+
+
+/* ==========================================================
+   MENU ITEMS
+   ========================================================== */
+
+.navbar .navbar-nav .nav-link {
+    font-size: 18px !important;
+
+    font-weight: 600 !important;
+
+    color: #106053 !important;
+
+    padding: 10px 13px !important;
+
+    line-height: 1.2 !important;
+
+    white-space: nowrap !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    height: auto !important;
+}
+
+
+/* Dropdown arrows */
+.navbar .navbar-nav .dropdown-toggle::after {
+    margin-left: 6px !important;
+
+    vertical-align: middle !important;
+}
+
+
+/* Hover */
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus {
+    color: #106053 !important;
+}
+
+
+/* ==========================================================
+   CONTACT AREA ON THE RIGHT
+   Keep it on the SAME horizontal level as the menu
+   ========================================================== */
+
+.navbar .d-flex.me-4 {
+    margin-top: 0 !important;
+    margin-right: 25px !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    height: 100% !important;
+}
+
+
+/* Phone icon */
+.navbar #phone-tada {
+    display: flex !important;
+    align-items: center !important;
+}
+
+
+.navbar #phone-tada .fa-phone-alt {
+    color: #106053 !important;
+
+    font-size: 30px !important;
+
+    margin-right: 15px !important;
+}
+
+
+/* Contact text */
+.navbar .d-flex.me-4 .text-primary {
+    color: #106053 !important;
+
+    font-size: 16px !important;
+
+    font-weight: 600 !important;
+}
+
+
+.navbar .d-flex.me-4 .text-secondary {
+    color: #106053 !important;
+
+    font-size: 13px !important;
+}
+
+
+/* ==========================================================
+   HERO
+   Make sure it stays BELOW the navigation but logo can
+   visually overlap it
+   ========================================================== */
+
+.cjs-hero,
+.cjs-hero-slider,
+.hero,
+.hero-section {
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* ==========================================================
+   DESKTOP LARGE SCREENS
+   ========================================================== */
+
+@media (min-width: 1400px) {
+
+    .navbar .navbar-brand {
+        left: 70px !important;
+        top: -40px !important;
+    }
+
+    .navbar .navbar-brand img {
+        width: 215px !important;
+        height: 215px !important;
+    }
+
+    .navbar .navbar-nav {
+        margin-left: 300px !important;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        font-size: 18px !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+}
+
+
+/* ==========================================================
+   LAPTOP
+   ========================================================== */
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+
+    .navbar .navbar-brand {
+        left: 55px !important;
+        top: -35px !important;
+    }
+
+    .navbar .navbar-brand img {
+        width: 200px !important;
+        height: 200px !important;
+    }
+
+    .navbar .navbar-nav {
+        margin-left: 270px !important;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        font-size: 17px !important;
+
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+}
+
+
+/* ==========================================================
+   TABLET
+   ========================================================== */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    .navbar {
+        height: 150px !important;
+        min-height: 150px !important;
+    }
+
+    .navbar .navbar-brand {
+        left: 30px !important;
+        top: -30px !important;
+
+        width: 180px !important;
+        height: 180px !important;
+    }
+
+    .navbar .navbar-brand img {
+        width: 170px !important;
+        height: 170px !important;
+    }
+
+    .navbar .navbar-nav {
+        margin-left: 210px !important;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        font-size: 15px !important;
+
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+    }
+
+    .navbar .d-flex.me-4 {
+        margin-right: 10px !important;
+    }
+
+    .navbar .d-flex.me-4 .text-primary {
+        font-size: 14px !important;
+    }
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 991px) {
+
+    .navbar {
+        height: auto !important;
+        min-height: 90px !important;
+
+        padding: 10px 0 !important;
+    }
+
+    .navbar > .container,
+    .navbar > .container-fluid,
+    .navbar .container {
+        height: auto !important;
+        min-height: 70px !important;
+    }
+
+
+    /* Return logo to normal mobile positioning */
+    .navbar .navbar-brand {
+        position: relative !important;
+
+        left: auto !important;
+        top: auto !important;
+
+        width: auto !important;
+        height: auto !important;
+
+        margin: 0 !important;
+    }
+
+
+    .navbar .navbar-brand img {
+        width: auto !important;
+        height: 80px !important;
+
+        max-width: 170px !important;
+    }
+
+
+    .navbar .navbar-collapse {
+        height: auto !important;
+
+        display: block !important;
+
+        padding-top: 10px !important;
+    }
+
+
+    .navbar .navbar-nav {
+        width: 100% !important;
+
+        margin-left: 0 !important;
+
+        display: block !important;
+    }
+
+
+    .navbar .navbar-nav .nav-link {
+        font-size: 16px !important;
+
+        padding: 10px 15px !important;
+    }
+
+
+    .navbar .d-flex.me-4 {
+        height: auto !important;
+
+        margin-top: 10px !important;
+    }
+}
+
+/* ==========================================================
+   CJS PRODUCTION RESPONSIVE / PERFORMANCE LAYER
+   Last rules intentionally override template defaults.
+   ========================================================== */
+
+:root {
+    --cjs-green: #106053;
+    --cjs-lime: #8dc642;
+    --cjs-mint: #b7d1c8;
+    --cjs-white: #ffffff;
+    --cjs-text: #106053;
+    --cjs-radius: 14px;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+    color: var(--cjs-text);
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+iframe {
+    max-width: 100%;
+}
+
+/* Accessible keyboard skip link */
+.cjs-skip-link {
+    position: fixed;
+    left: 12px;
+    top: 10px;
+    z-index: 100000;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--cjs-green);
+    color: #fff !important;
+    font-weight: 700;
+    transform: translateY(-150%);
+    transition: transform .2s ease;
+}
+
+.cjs-skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Remove animation-driven invisible/delayed content. */
+.wow,
+.animated {
+    animation: none !important;
+    animation-delay: 0s !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.cjs-site-header {
+    position: relative !important;
+    z-index: 1000;
+    background: var(--cjs-lime) !important;
+    border-bottom: 0 !important;
+}
+
+.cjs-site-header > .topbar,
+.cjs-site-header .topbar {
+    max-width: 1650px !important;
+    width: calc(100% - 48px) !important;
+    min-height: 58px;
+    margin: 0 auto;
+    background: var(--cjs-green) !important;
+}
+
+.cjs-site-header > .container.px-0 {
+    max-width: 1650px !important;
+    width: calc(100% - 48px) !important;
+}
+
+.cjs-site-header .navbar {
+    position: static !important;
+    height: 168px !important;
+    min-height: 168px !important;
+    padding: 0 !important;
+    background: var(--cjs-lime) !important;
+    border: 0 !important;
+}
+
+/* Logo is anchored to the complete header, not the nav flow. */
+.cjs-site-header .navbar-brand {
+    position: absolute !important;
+    left: clamp(28px, 5vw, 96px) !important;
+    top: 10px !important;
+    z-index: 1200 !important;
+    width: 205px !important;
+    height: 205px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.cjs-site-header .navbar-brand img {
+    width: 195px !important;
+    height: 195px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+.cjs-site-header .navbar-collapse {
+    height: 168px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+}
+
+.cjs-site-header .navbar-nav {
+    height: auto !important;
+    margin: 0 0 0 280px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+}
+
+.cjs-site-header .navbar-nav .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    padding: 10px 13px !important;
+    color: var(--cjs-green) !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+.cjs-site-header .navbar-nav .nav-link:hover,
+.cjs-site-header .navbar-nav .nav-link:focus,
+.cjs-site-header .navbar-nav .nav-link.active {
+    color: var(--cjs-green) !important;
+}
+
+.cjs-site-header .navbar-nav .dropdown-toggle::after {
+    margin-left: 6px !important;
+}
+
+.cjs-site-header .navbar > .container,
+.cjs-site-header .navbar > .container-fluid {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.cjs-site-header .navbar .d-flex.me-4 {
+    margin: 0 0 0 auto !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto;
+}
+
+.cjs-site-header #phone-tada .fa-phone-alt {
+    color: var(--cjs-green) !important;
+    font-size: 28px !important;
+    margin-right: 14px !important;
+}
+
+.cjs-site-header .d-flex.me-4 .text-primary,
+.cjs-site-header .d-flex.me-4 .text-secondary {
+    color: var(--cjs-green) !important;
+}
+
+.cjs-site-header .d-flex.me-4 .text-primary {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.cjs-site-header .d-flex.me-4 .text-secondary {
+    font-size: 13px !important;
+}
+
+/* Dropdowns remain usable without excessive transform delay. */
+@media (min-width: 1200px) {
+    .cjs-site-header .navbar .nav-item .dropdown-menu {
+        top: calc(100% - 2px) !important;
+        transform: translateY(8px) !important;
+        transition: opacity .18s ease, transform .18s ease, visibility .18s ease !important;
+    }
+
+    .cjs-site-header .navbar .nav-item:hover .dropdown-menu,
+    .cjs-site-header .navbar .nav-item:focus-within .dropdown-menu {
+        transform: translateY(0) !important;
+    }
+}
+
+/* ==========================================================
+   HERO - CLEARER PHOTOGRAPHY / RESPONSIVE TYPE
+   ========================================================== */
+
+.cjs-hero-header {
+    position: relative;
+    min-height: clamp(560px, 68vh, 720px);
+    height: clamp(560px, 68vh, 720px);
+    overflow: hidden;
+    background: var(--cjs-green);
+}
+
+.cjs-hero-slide {
+    background-size: cover;
+    background-position: center center;
+    transform: scale(1.015) !important;
+}
+
+.cjs-hero-slide.active {
+    animation: none !important;
+    transform: scale(1) !important;
+}
+
+.cjs-hero-overlay {
+    background: linear-gradient(90deg, rgba(16,96,83,.30), rgba(16,96,83,.12) 55%, rgba(0,0,0,.08)) !important;
+}
+
+.cjs-hero-content {
+    min-height: 100% !important;
+    height: 100%;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+}
+
+.cjs-hero-title {
+    font-size: clamp(2.2rem, 4.8vw, 5rem) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 28px !important;
+}
+
+.cjs-hero-eyebrow {
+    font-size: clamp(1rem, 1.4vw, 1.45rem) !important;
+    margin-bottom: 20px !important;
+}
+
+.cjs-hero-buttons {
+    gap: 10px;
+}
+
+/* ==========================================================
+   GENERAL RESPONSIVE SAFETY
+   ========================================================== */
+
+section,
+.container-fluid {
+    max-width: 100%;
+}
+
+.row {
+    --bs-gutter-y: 0;
+}
+
+.card,
+[class*="-card"] {
+    max-width: 100%;
+}
+
+.text-break {
+    overflow-wrap: anywhere;
+}
+
+/* Google maps and other embeds */
+.cjs-map-container,
+.cjs-map-container iframe {
+    width: 100% !important;
+}
+
+.cjs-map-container iframe {
+    display: block;
+    min-height: 420px;
+}
+
+/* Long content should never create horizontal page scroll. */
+pre,
+code,
+blockquote,
+td,
+th {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   TABLET / SMALL DESKTOP
+   ========================================================== */
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .cjs-site-header .navbar-nav {
+        margin-left: 260px !important;
+    }
+
+    .cjs-site-header .navbar-nav .nav-link {
+        font-size: 15px !important;
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+    }
+
+    .cjs-site-header .d-flex.me-4 .text-primary {
+        font-size: 13px !important;
+    }
+
+    .cjs-site-header .d-flex.me-4 .text-secondary {
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .cjs-site-header .topbar {
+        width: calc(100% - 32px) !important;
+    }
+
+    .cjs-site-header > .container.px-0 {
+        width: 100% !important;
+    }
+
+    .cjs-site-header .navbar {
+        position: relative !important;
+        height: auto !important;
+        min-height: 92px !important;
+        padding: 10px 0 !important;
+    }
+
+    .cjs-site-header .navbar > .container,
+    .cjs-site-header .navbar > .container-fluid {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .cjs-site-header .navbar-brand {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .cjs-site-header .navbar-brand img {
+        width: auto !important;
+        height: 82px !important;
+        max-width: 180px !important;
+    }
+
+    .cjs-site-header .navbar-collapse {
+        height: auto !important;
+        padding-top: 12px !important;
+        align-items: stretch !important;
+    }
+
+    .cjs-site-header .navbar-nav {
+        width: 100% !important;
+        margin: 0 !important;
+        align-items: stretch !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+
+    .cjs-site-header .navbar-nav .nav-link {
+        width: 100%;
+        padding: 11px 15px !important;
+        font-size: 16px !important;
+    }
+
+    .cjs-site-header .navbar .d-flex.me-4 {
+        margin: 10px 0 0 !important;
+        padding: 8px 15px;
+        border-top: 1px solid rgba(16,96,83,.18);
+    }
+
+    .cjs-site-header .navbar-toggler {
+        border: 2px solid rgba(16,96,83,.25) !important;
+        border-radius: 10px !important;
+        color: var(--cjs-green) !important;
+    }
+
+    .cjs-site-header .navbar-toggler:focus {
+        box-shadow: 0 0 0 .2rem rgba(16,96,83,.15) !important;
+    }
+
+    .cjs-hero-header {
+        min-height: 600px;
+        height: 600px;
+    }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+    .cjs-site-header .topbar {
+        display: none !important;
+    }
+
+    .cjs-site-header .navbar {
+        min-height: 82px !important;
+        padding: 8px 0 !important;
+    }
+
+    .cjs-site-header .navbar-brand img {
+        height: 68px !important;
+        max-width: 150px !important;
+    }
+
+    .cjs-site-header .navbar-collapse {
+        padding-top: 8px !important;
+    }
+
+    .cjs-site-header .navbar-nav .nav-link {
+        font-size: 15px !important;
+        padding: 9px 12px !important;
+    }
+
+    .cjs-site-header .navbar .d-flex.me-4 {
+        display: none !important;
+    }
+
+    .cjs-hero-header {
+        min-height: 590px;
+        height: 590px;
+    }
+
+    .cjs-hero-slide {
+        background-position: center center;
+    }
+
+    .cjs-hero-overlay {
+        background: linear-gradient(180deg, rgba(16,96,83,.20), rgba(16,96,83,.28)) !important;
+    }
+
+    .cjs-hero-content {
+        padding: 32px 18px !important;
+    }
+
+    .cjs-hero-text {
+        max-width: 100%;
+    }
+
+    .cjs-hero-title {
+        font-size: clamp(2rem, 9vw, 3rem) !important;
+        line-height: 1.1 !important;
+        margin-bottom: 24px !important;
+    }
+
+    .cjs-hero-eyebrow {
+        font-size: 1rem !important;
+    }
+
+    .cjs-hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .cjs-hero-buttons .btn {
+        width: min(100%, 320px);
+        margin: 0 !important;
+    }
+
+    /* Generic CJS sections */
+    .cjs-school-life-hero,
+    .cjs-contact-hero,
+    .cjs-admissions-hero {
+        min-height: 520px !important;
+    }
+
+    .cjs-school-main-heading,
+    .cjs-admissions-heading,
+    .cjs-contact-main-heading {
+        font-size: clamp(2rem, 8vw, 3rem) !important;
+        line-height: 1.12 !important;
+    }
+
+    .cjs-school-introduction,
+    .cjs-clubs-section,
+    .cjs-meals-section,
+    .cjs-uniform-section,
+    .cjs-scholarship-section,
+    .cjs-facilities-section {
+        overflow: hidden;
+    }
+
+    .cjs-school-intro-image,
+    .cjs-uniform-image,
+    .cjs-admissions-image img,
+    .cjs-orientation-image img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Timetable: never force desktop table width onto phones. */
+    .cjs-interactive-timetable {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .cjs-interactive-timetable table,
+    table.cjs-interactive-timetable {
+        min-width: 720px;
+    }
+
+    .cjs-mobile-timetable {
+        display: block !important;
+    }
+
+    .cjs-timetable-wrapper {
+        overflow: hidden;
+    }
+
+    /* Contact map */
+    .cjs-map-container iframe {
+        min-height: 340px;
+        height: 340px !important;
+    }
+
+    /* Prevent long buttons/links from overflowing. */
+    .btn,
+    a {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cjs-site-header .navbar > .container,
+    .cjs-site-header .navbar > .container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .cjs-site-header .navbar-brand img {
+        height: 62px !important;
+        max-width: 138px !important;
+    }
+
+    .cjs-hero-header {
+        min-height: 560px;
+        height: 560px;
+    }
+
+    .cjs-hero-content {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .cjs-hero-title {
+        font-size: clamp(1.9rem, 10vw, 2.55rem) !important;
+    }
+
+    .cjs-hero-buttons .btn {
+        padding: 11px 18px !important;
+    }
+
+    .section-title,
+    .display-5 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem) !important;
+    }
+
+    .cjs-map-container iframe {
+        min-height: 300px;
+        height: 300px !important;
+    }
+}
+
+/* ==========================================================
+   PERFORMANCE / MOTION PREFERENCES
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Bootstrap collapse must remain closed until the mobile toggle opens it. */
+@media (max-width: 1199.98px) {
+    .cjs-site-header .navbar-collapse.collapse:not(.show) {
+        display: none !important;
+    }
+
+    .cjs-site-header .navbar-collapse.collapse.show {
+        display: block !important;
+    }
+}
+
+/* Final logo placement: deliberately crosses the navbar/hero boundary. */
+@media (min-width: 1200px) {
+    .cjs-site-header .navbar-brand {
+        left: clamp(42px, 5vw, 105px) !important;
+        top: 68px !important;
+        width: 225px !important;
+        height: 225px !important;
+    }
+
+    .cjs-site-header .navbar-brand img {
+        width: 215px !important;
+        height: 215px !important;
+    }
+}
+
+
+/* ==========================================================
+   CJS REVISION 2026-10-07
+   Client-requested spacing, typography and brand palette layer.
+   ========================================================== */
+
+:root {
+    --bs-primary: #106053;
+    --bs-secondary: #8dc642;
+    --bs-light: #b7d1c8;
+    --bs-dark: #106053;
+    --cjs-green: #106053;
+    --cjs-lime: #8dc642;
+    --cjs-mint: #b7d1c8;
+    --cjs-white: #ffffff;
+    --cjs-text: #106053;
+}
+
+html,
+body {
+    font-family: "Lato", sans-serif;
+    color: #106053;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.navbar-brand,
+.nav-link,
+.btn,
+.section-title {
+    font-family: "Exo", sans-serif;
+}
+
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+.blockquote,
+.cjs-quote,
+.cjs-publication-title {
+    font-family: "Roboto Slab", serif;
+}
+
+/* Keep authored UI backgrounds/text inside the four approved brand colors. */
+.bg-light { background-color: #b7d1c8 !important; }
+.bg-dark { background-color: #106053 !important; }
+.text-dark { color: #106053 !important; }
+.text-secondary { color: #8dc642 !important; }
+.border-secondary { border-color: #8dc642 !important; }
+
+/* Desktop navigation: give the seven primary links a little more breathing room from the logo. */
+@media (min-width: 1400px) {
+    .cjs-site-header .navbar-nav {
+        margin-left: 280px !important;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .cjs-site-header .navbar-nav {
+        margin-left: 260px !important;
+    }
+}
+
+/* Requested: move the Learning at CJS CTA slightly downward. */
+.program .d-inline-block.text-center > .btn {
+    transform: translateY(8px);
+}
+
+.program .d-inline-block.text-center > .btn:hover,
+.program .d-inline-block.text-center > .btn:focus {
+    transform: translateY(8px);
+}
+
+/* Small screens: separate adjacent content sections so cards/blocks do not visually touch. */
+@media (max-width: 767.98px) {
+    .about,
+    .service,
+    .program,
+    .events,
+    .blog,
+    .team,
+    .testimonial,
+    .page-header {
+        margin-bottom: 14px !important;
+    }
+
+    .about,
+    .service,
+    .program,
+    .events,
+    .blog,
+    .team,
+    .testimonial {
+        padding-top: 2.75rem !important;
+        padding-bottom: 2.75rem !important;
+    }
+
+    .program .d-inline-block.text-center > .btn {
+        transform: translateY(6px);
+        margin-top: 4px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .about,
+    .service,
+    .program,
+    .events,
+    .blog,
+    .team,
+    .testimonial,
+    .page-header {
+        margin-bottom: 12px !important;
+    }
+}
+
+/* ==========================================================
+   FINAL CLIENT REVISION — HEADER + MOBILE BREATHING ROOM
+   Only the specifically requested visual adjustments are applied.
+   ========================================================== */
+
+/* Desktop: create a clean, rounded lime navigation panel at the left edge. */
+@media (min-width: 1200px) {
+    .cjs-site-header {
+        background: var(--cjs-mint) !important;
+    }
+
+    .cjs-site-header .navbar {
+        border-radius: 38px 0 0 38px !important;
+        overflow: visible !important;
+    }
+
+    /* Push the primary navigation farther away from the overlapping logo. */
+    .cjs-site-header .navbar-nav {
+        margin-left: 335px !important;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .cjs-site-header .navbar-nav {
+        margin-left: 315px !important;
+    }
+}
+
+/* Small screens: add a clear visual gap between stacked learning cards. */
+@media (max-width: 767.98px) {
+    .program .row.g-5 > [class*="col-"] {
+        margin-bottom: 2rem !important;
+    }
+
+    .program .row.g-5 > [class*="col-"]:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    /* Extra breathing room between major homepage content blocks on phones. */
+    .program .program-item {
+        margin-bottom: 0 !important;
+    }
+}
+
+/* ==========================================================
+   FINAL NAVBAR REDESIGN — DEEP GREEN HEADER
+   Client requested removal of the old location/email topbar
+   and a clean navigation treatment matching the supplied reference.
+   ========================================================== */
+
+.cjs-site-header {
+    background: #106053 !important;
+    border: 0 !important;
+    min-height: 114px !important;
+}
+
+.cjs-site-header .navbar {
+    height: 114px !important;
+    min-height: 114px !important;
+    background: #106053 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+.cjs-site-header > .container.px-0 {
+    width: calc(100% - 48px) !important;
+    max-width: 1650px !important;
+}
+
+/* Keep the existing logo position concept, but make it sit naturally
+   across the green navigation / hero boundary. */
+.cjs-site-header .navbar-brand {
+    left: clamp(42px, 5vw, 105px) !important;
+    top: 22px !important;
+    width: 205px !important;
+    height: 205px !important;
+    z-index: 1200 !important;
+}
+
+.cjs-site-header .navbar-brand img {
+    width: 195px !important;
+    height: 195px !important;
+    object-fit: contain !important;
+}
+
+.cjs-site-header .navbar-collapse {
+    height: 114px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+}
+
+/* Push the menu decisively to the right, away from the logo. */
+.cjs-site-header .navbar-nav {
+    margin: 0 22px 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+}
+
+.cjs-site-header .navbar-nav .nav-link {
+    color: #8dc642 !important;
+    font-family: "Exo", sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 500 !important;
+    padding: 13px 12px !important;
+    white-space: nowrap !important;
+}
+
+.cjs-site-header .navbar-nav .nav-link:hover,
+.cjs-site-header .navbar-nav .nav-link:focus,
+.cjs-site-header .navbar-nav .nav-link.active {
+    color: #8dc642 !important;
+}
+
+.cjs-site-header .navbar-nav .dropdown-toggle::after {
+    border-top-color: #8dc642 !important;
+}
+
+/* The question/contact block remains part of the navigation, but is
+   compact and uses only the approved brand colors. */
+.cjs-site-header .navbar .d-flex.me-4 {
+    margin: 0 0 0 12px !important;
+    padding-left: 16px !important;
+    padding-right: 0 !important;
+    border-left: 1px solid rgba(141,198,66,.45) !important;
+    border-right: 0 !important;
+}
+
+.cjs-site-header .navbar .d-flex.me-4 .text-primary {
+    color: #8dc642 !important;
+    font-size: 12px !important;
+}
+
+.cjs-site-header .navbar .d-flex.me-4 .text-secondary {
+    color: #8dc642 !important;
+    font-size: 13px !important;
+}
+
+.cjs-site-header #phone-tada .fa-phone-alt,
+.cjs-site-header #phone-tada .fa-comment-dots {
+    color: #8dc642 !important;
+}
+
+.cjs-site-header .navbar-toggler {
+    border-color: rgba(141,198,66,.55) !important;
+    color: #8dc642 !important;
+}
+
+.cjs-site-header .navbar-toggler .fa-bars {
+    color: #8dc642 !important;
+}
+
+@media (min-width: 1200px) and (max-width: 1550px) {
+    .cjs-site-header .navbar-nav .nav-link {
+        font-size: 15px !important;
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+    }
+
+    .cjs-site-header .navbar-nav {
+        margin-right: 10px !important;
+    }
+
+    .cjs-site-header .navbar .d-flex.me-4 {
+        margin-left: 4px !important;
+        padding-left: 10px !important;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .cjs-site-header,
+    .cjs-site-header .navbar {
+        min-height: 82px !important;
+        height: auto !important;
+        background: #106053 !important;
+    }
+
+    .cjs-site-header .navbar {
+        padding: 8px 0 !important;
+    }
+
+    .cjs-site-header .navbar-brand {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: auto !important;
+        height: auto !important;
+        margin-right: auto !important;
+    }
+
+    .cjs-site-header .navbar-brand img {
+        width: auto !important;
+        height: 68px !important;
+        max-width: 150px !important;
+    }
+
+    .cjs-site-header .navbar-collapse {
+        height: auto !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+    }
+
+    .cjs-site-header .navbar-nav {
+        margin: 10px 0 0 !important;
+        width: 100% !important;
+        gap: 0 !important;
+        align-items: stretch !important;
+    }
+
+    .cjs-site-header .navbar-nav .nav-link {
+        color: #8dc642 !important;
+        padding: 11px 15px !important;
+    }
+
+    .cjs-site-header .navbar .d-flex.me-4 {
+        border-left: 0 !important;
+        border-top: 1px solid rgba(141,198,66,.35) !important;
+        margin: 10px 0 0 !important;
+        padding: 10px 15px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cjs-site-header .navbar-brand img {
+        height: 62px !important;
+        max-width: 138px !important;
+    }
+}
