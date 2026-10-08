@@ -9,9 +9,15 @@
 
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-    <meta name="keywords" content="Clarke Junior School, primary school Kampala, primary school Muyenga, schools in Uganda, education Kampala, inquiry based learning, Clarke Schools">
+    <meta
+      name="keywords"
+      content="Clarke Junior School, primary school Kampala, primary school Muyenga, schools in Uganda, education Kampala, inquiry based learning, Clarke Schools"
+    />
 
-    <meta name="description" content="Clarke Junior School in Muyenga, Kampala inspires inquiry, discovery and lifelong learning through a Ugandan curriculum enriched by global teaching approaches.">
+    <meta
+      name="description"
+      content="Clarke Junior School in Muyenga, Kampala inspires inquiry, discovery and lifelong learning through a Ugandan curriculum enriched by global teaching approaches."
+    />
 
     <!-- SEO & Search Engine Directives -->
     <meta name="robots" content="index, follow" />
@@ -31,7 +37,10 @@
     <meta property="og:url" content="https://www.inquirediscoverlearn.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Clarke Junior School" />
-    <meta property="og:image" content="https://www.inquirediscoverlearn.com/img/CJS_CSS.png" />
+    <meta
+      property="og:image"
+      content="https://www.inquirediscoverlearn.com/img/CJS_CSS.png"
+    />
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,512 +70,475 @@
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
     <style>
-
-      
-      
-        /* =========================================
+      /* =========================================
    CJS MISSION & VISION SECTION
    ========================================= */
 
-.cjs-mission-vision-section {
-    position: relative;
-    background: #ffffff;
-    overflow: hidden;
-}
+      .cjs-mission-vision-section {
+        position: relative;
+        background: #ffffff;
+        overflow: hidden;
+      }
 
-
-/* -----------------------------------------
+      /* -----------------------------------------
    IMAGE AREA
    ----------------------------------------- */
 
-.cjs-mv-image-wrapper {
-    position: relative;
-    padding: 20px 20px 45px 0;
-}
+      .cjs-mv-image-wrapper {
+        position: relative;
+        padding: 20px 20px 45px 0;
+      }
 
+      /* Main Image */
 
-/* Main Image */
+      .cjs-mv-image-main {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
 
-.cjs-mv-image-main {
-    position: relative;
-    z-index: 2;
-    overflow: hidden;
+        border-radius: 20px;
 
-    border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(16, 96, 83, 0.18);
+      }
 
-    box-shadow:
-        0 20px 50px rgba(16, 96, 83, 0.18);
-}
+      .cjs-mv-image-main img {
+        width: 100%;
+        min-height: 560px;
 
+        object-fit: cover;
 
-.cjs-mv-image-main img {
-    width: 100%;
-    min-height: 560px;
+        display: block;
 
-    object-fit: cover;
+        transition: transform 0.7s ease;
+      }
 
-    display: block;
+      .cjs-mv-image-main:hover img {
+        transform: scale(1.04);
+      }
 
-    transition: transform 0.7s ease;
-}
-
-
-.cjs-mv-image-main:hover img {
-    transform: scale(1.04);
-}
-
-
-/* -----------------------------------------
+      /* -----------------------------------------
    IMAGE DECORATION
    ----------------------------------------- */
 
-.cjs-mv-image-decoration {
-    position: absolute;
-
-    right: 0;
-    bottom: 0;
-
-    width: 180px;
-    height: 180px;
-
-    background: #8dc642;
-
-    border-radius: 20px;
-
-    z-index: 1;
-}
-
-
-/* -----------------------------------------
-   IMAGE HIGHLIGHT CARD
-   ----------------------------------------- */
-
-.cjs-mv-highlight {
-    position: absolute;
-
-    left: -25px;
-    bottom: 20px;
-
-    z-index: 3;
-
-    display: flex;
-    align-items: center;
-
-    gap: 15px;
-
-    padding: 18px 25px;
-
-    background: #106053;
-
-    color: #ffffff;
-
-    border-radius: 12px;
-
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.18);
-}
-
-
-.cjs-mv-highlight > i {
-    width: 45px;
-    height: 45px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: #8dc642;
-
-    color: #106053;
-
-    font-size: 20px;
-}
-
-
-.cjs-mv-highlight span {
-    display: block;
-
-    margin-bottom: 3px;
-
-    color: #b7d1c8;
-
-    font-size: 12px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 1px;
-}
-
-
-.cjs-mv-highlight strong {
-    display: block;
-
-    color: #ffffff;
-
-    font-family: "Exo", sans-serif;
-
-    font-size: 15px;
-}
-
-
-/* -----------------------------------------
-   CONTENT AREA
-   ----------------------------------------- */
-
-.cjs-mv-content {
-    padding-left: 20px;
-}
-
-
-/* -----------------------------------------
-   SECTION LABEL
-   ----------------------------------------- */
-
-.cjs-section-label {
-    display: flex;
-    align-items: center;
-
-    gap: 12px;
-
-    margin-bottom: 15px;
-
-    color: #8dc642;
-
-    font-family: "Exo", sans-serif;
-
-    font-size: 17px;
-
-    font-weight: 700;
-
-    text-transform: uppercase;
-
-    letter-spacing: 1px;
-}
-
-
-.cjs-section-line {
-    width: 55px;
-    height: 3px;
-
-    background: #8dc642;
-
-    border-radius: 10px;
-}
-
-
-/* -----------------------------------------
-   MAIN HEADING
-   ----------------------------------------- */
-
-.cjs-mv-heading {
-    margin-bottom: 35px;
-
-    color: #106053;
-
-    font-family: "Exo", sans-serif;
-
-    font-size: clamp(2.3rem, 4vw, 3.7rem);
-
-    font-weight: 700;
-
-    line-height: 1.15;
-}
-
-
-.cjs-mv-heading span {
-    display: block;
-
-    color: #8dc642;
-}
-
-
-/* -----------------------------------------
-   MISSION & VISION CARDS
-   ----------------------------------------- */
-
-.cjs-mv-card {
-    position: relative;
-
-    display: flex;
-
-    gap: 20px;
-
-    padding: 25px;
-
-    margin-bottom: 20px;
-
-    border-radius: 15px;
-
-    background: #b7d1c8;
-
-    border-left: 5px solid #8dc642;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-.cjs-mv-card:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 12px 30px rgba(16, 96, 83, 0.10);
-}
-
-
-/* -----------------------------------------
-   ICON
-   ----------------------------------------- */
-
-.cjs-mv-icon {
-    flex: 0 0 50px;
-
-    width: 50px;
-    height: 50px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #106053;
-
-    color: #ffffff;
-
-    border-radius: 12px;
-
-    font-size: 19px;
-}
-
-
-.cjs-mission-card .cjs-mv-icon {
-    background: #106053;
-}
-
-
-.cjs-vision-card .cjs-mv-icon {
-    background: #8dc642;
-
-    color: #106053;
-}
-
-
-/* -----------------------------------------
-   CARD CONTENT
-   ----------------------------------------- */
-
-.cjs-mv-card-content {
-    flex: 1;
-}
-
-
-.cjs-mv-card h3 {
-    margin-bottom: 8px;
-
-    color: #106053;
-
-    font-family: "Exo", sans-serif;
-
-    font-size: 1.45rem;
-
-    font-weight: 700;
-}
-
-
-.cjs-mv-card p {
-    margin-bottom: 8px;
-
-    color: #106053;
-
-    font-family: "Lato", sans-serif;
-
-    font-size: 15px;
-
-    line-height: 1.75;
-}
-
-
-.cjs-mv-card p:last-child {
-    margin-bottom: 0;
-}
-
-
-/* -----------------------------------------
-   CTA
-   ----------------------------------------- */
-
-.cjs-mv-cta {
-    margin-top: 30px;
-}
-
-
-.cjs-mv-cta .btn {
-    transition: all 0.3s ease;
-}
-
-
-.cjs-mv-cta .btn:hover {
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 10px 25px rgba(16, 96, 83, 0.18);
-}
-
-
-/* -----------------------------------------
-   TABLET
-   ----------------------------------------- */
-
-@media (max-width: 991px) {
-
-    .cjs-mv-image-wrapper {
-        padding-right: 20px;
-    }
-
-    .cjs-mv-content {
-        padding-left: 0;
-    }
-
-    .cjs-mv-image-main img {
-        min-height: 500px;
-    }
-
-    .cjs-mv-heading {
-        font-size: 3rem;
-    }
-
-}
-
-
-/* -----------------------------------------
-   MOBILE
-   ----------------------------------------- */
-
-@media (max-width: 767px) {
-
-    .cjs-mission-vision-section {
-        padding-top: 40px !important;
-        padding-bottom: 40px !important;
-    }
-
-    .cjs-mv-image-wrapper {
-        padding: 10px 10px 40px 10px;
-    }
-
-    .cjs-mv-image-main {
-        border-radius: 15px;
-    }
-
-    .cjs-mv-image-main img {
-        min-height: 400px;
-    }
-
-    .cjs-mv-image-decoration {
-        width: 120px;
-        height: 120px;
+      .cjs-mv-image-decoration {
+        position: absolute;
 
         right: 0;
         bottom: 0;
 
-        border-radius: 15px;
-    }
+        width: 180px;
+        height: 180px;
 
-    .cjs-mv-highlight {
-        left: 0;
-        bottom: 15px;
+        background: #8dc642;
 
-        padding: 14px 18px;
+        border-radius: 20px;
 
-        gap: 12px;
-    }
+        z-index: 1;
+      }
 
-    .cjs-mv-highlight > i {
-        width: 40px;
-        height: 40px;
+      /* -----------------------------------------
+   IMAGE HIGHLIGHT CARD
+   ----------------------------------------- */
 
-        font-size: 17px;
-    }
+      .cjs-mv-highlight {
+        position: absolute;
 
-    .cjs-mv-highlight strong {
-        font-size: 13px;
-    }
+        left: -25px;
+        bottom: 20px;
 
-    .cjs-mv-heading {
-        font-size: 2.6rem;
-    }
+        z-index: 3;
 
-    .cjs-mv-card {
-        padding: 20px;
+        display: flex;
+        align-items: center;
 
         gap: 15px;
-    }
 
-}
+        padding: 18px 25px;
 
+        background: #106053;
 
-/* -----------------------------------------
+        color: #ffffff;
+
+        border-radius: 12px;
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+      }
+
+      .cjs-mv-highlight > i {
+        width: 45px;
+        height: 45px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        background: #8dc642;
+
+        color: #106053;
+
+        font-size: 20px;
+      }
+
+      .cjs-mv-highlight span {
+        display: block;
+
+        margin-bottom: 3px;
+
+        color: #b7d1c8;
+
+        font-size: 12px;
+
+        text-transform: uppercase;
+
+        letter-spacing: 1px;
+      }
+
+      .cjs-mv-highlight strong {
+        display: block;
+
+        color: #ffffff;
+
+        font-family: "Exo", sans-serif;
+
+        font-size: 15px;
+      }
+
+      /* -----------------------------------------
+   CONTENT AREA
+   ----------------------------------------- */
+
+      .cjs-mv-content {
+        padding-left: 20px;
+      }
+
+      /* -----------------------------------------
+   SECTION LABEL
+   ----------------------------------------- */
+
+      .cjs-section-label {
+        display: flex;
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 15px;
+
+        color: #8dc642;
+
+        font-family: "Exo", sans-serif;
+
+        font-size: 17px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: 1px;
+      }
+
+      .cjs-section-line {
+        width: 55px;
+        height: 3px;
+
+        background: #8dc642;
+
+        border-radius: 10px;
+      }
+
+      /* -----------------------------------------
+   MAIN HEADING
+   ----------------------------------------- */
+
+      .cjs-mv-heading {
+        margin-bottom: 35px;
+
+        color: #106053;
+
+        font-family: "Exo", sans-serif;
+
+        font-size: clamp(2.3rem, 4vw, 3.7rem);
+
+        font-weight: 700;
+
+        line-height: 1.15;
+      }
+
+      .cjs-mv-heading span {
+        display: block;
+
+        color: #8dc642;
+      }
+
+      /* -----------------------------------------
+   MISSION & VISION CARDS
+   ----------------------------------------- */
+
+      .cjs-mv-card {
+        position: relative;
+
+        display: flex;
+
+        gap: 20px;
+
+        padding: 25px;
+
+        margin-bottom: 20px;
+
+        border-radius: 15px;
+
+        background: #b7d1c8;
+
+        border-left: 5px solid #8dc642;
+
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .cjs-mv-card:hover {
+        transform: translateY(-5px);
+
+        box-shadow: 0 12px 30px rgba(16, 96, 83, 0.1);
+      }
+
+      /* -----------------------------------------
+   ICON
+   ----------------------------------------- */
+
+      .cjs-mv-icon {
+        flex: 0 0 50px;
+
+        width: 50px;
+        height: 50px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #106053;
+
+        color: #ffffff;
+
+        border-radius: 12px;
+
+        font-size: 19px;
+      }
+
+      .cjs-mission-card .cjs-mv-icon {
+        background: #106053;
+      }
+
+      .cjs-vision-card .cjs-mv-icon {
+        background: #8dc642;
+
+        color: #106053;
+      }
+
+      /* -----------------------------------------
+   CARD CONTENT
+   ----------------------------------------- */
+
+      .cjs-mv-card-content {
+        flex: 1;
+      }
+
+      .cjs-mv-card h3 {
+        margin-bottom: 8px;
+
+        color: #106053;
+
+        font-family: "Exo", sans-serif;
+
+        font-size: 1.45rem;
+
+        font-weight: 700;
+      }
+
+      .cjs-mv-card p {
+        margin-bottom: 8px;
+
+        color: #106053;
+
+        font-family: "Lato", sans-serif;
+
+        font-size: 15px;
+
+        line-height: 1.75;
+      }
+
+      .cjs-mv-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* -----------------------------------------
+   CTA
+   ----------------------------------------- */
+
+      .cjs-mv-cta {
+        margin-top: 30px;
+      }
+
+      .cjs-mv-cta .btn {
+        transition: all 0.3s ease;
+      }
+
+      .cjs-mv-cta .btn:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 10px 25px rgba(16, 96, 83, 0.18);
+      }
+
+      /* -----------------------------------------
+   TABLET
+   ----------------------------------------- */
+
+      @media (max-width: 991px) {
+        .cjs-mv-image-wrapper {
+          padding-right: 20px;
+        }
+
+        .cjs-mv-content {
+          padding-left: 0;
+        }
+
+        .cjs-mv-image-main img {
+          min-height: 500px;
+        }
+
+        .cjs-mv-heading {
+          font-size: 3rem;
+        }
+      }
+
+      /* -----------------------------------------
+   MOBILE
+   ----------------------------------------- */
+
+      @media (max-width: 767px) {
+        .cjs-mission-vision-section {
+          padding-top: 40px !important;
+          padding-bottom: 40px !important;
+        }
+
+        .cjs-mv-image-wrapper {
+          padding: 10px 10px 40px 10px;
+        }
+
+        .cjs-mv-image-main {
+          border-radius: 15px;
+        }
+
+        .cjs-mv-image-main img {
+          min-height: 400px;
+        }
+
+        .cjs-mv-image-decoration {
+          width: 120px;
+          height: 120px;
+
+          right: 0;
+          bottom: 0;
+
+          border-radius: 15px;
+        }
+
+        .cjs-mv-highlight {
+          left: 0;
+          bottom: 15px;
+
+          padding: 14px 18px;
+
+          gap: 12px;
+        }
+
+        .cjs-mv-highlight > i {
+          width: 40px;
+          height: 40px;
+
+          font-size: 17px;
+        }
+
+        .cjs-mv-highlight strong {
+          font-size: 13px;
+        }
+
+        .cjs-mv-heading {
+          font-size: 2.6rem;
+        }
+
+        .cjs-mv-card {
+          padding: 20px;
+
+          gap: 15px;
+        }
+      }
+
+      /* -----------------------------------------
    SMALL MOBILE
    ----------------------------------------- */
 
-@media (max-width: 575px) {
+      @media (max-width: 575px) {
+        .cjs-mv-image-main img {
+          min-height: 350px;
+        }
 
-    .cjs-mv-image-main img {
-        min-height: 350px;
-    }
+        .cjs-mv-heading {
+          font-size: 2.3rem;
+        }
 
-    .cjs-mv-heading {
-        font-size: 2.3rem;
-    }
+        .cjs-mv-card {
+          flex-direction: column;
+        }
 
-    .cjs-mv-card {
-        flex-direction: column;
-    }
+        .cjs-mv-icon {
+          width: 45px;
+          height: 45px;
+        }
 
-    .cjs-mv-icon {
-        width: 45px;
-        height: 45px;
-    }
+        .cjs-mv-highlight {
+          left: 5px;
+          right: 5px;
 
-    .cjs-mv-highlight {
-        left: 5px;
-        right: 5px;
+          justify-content: center;
+        }
 
-        justify-content: center;
-    }
-
-    .cjs-mv-cta .btn {
-        width: 100%;
-        text-align: center;
-    }
-
-}
-
+        .cjs-mv-cta .btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
     </style>
-      <link rel="canonical" href="https://www.inquirediscoverlearn.com/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Clarke Junior School | Primary School in Muyenga, Kampala">
-    <meta name="twitter:description" content="Clarke Junior School in Muyenga, Kampala inspires inquiry, discovery and lifelong learning through a Ugandan curriculum enriched by global teaching approaches.">
-      <link rel="preload" as="image" href="img/hero-1.jpg" fetchpriority="high">
-  
+    <link rel="canonical" href="https://www.inquirediscoverlearn.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Clarke Junior School | Primary School in Muyenga, Kampala"
+    />
+    <meta
+      name="twitter:description"
+      content="Clarke Junior School in Muyenga, Kampala inspires inquiry, discovery and lifelong learning through a Ugandan curriculum enriched by global teaching approaches."
+    />
+    <link rel="preload" as="image" href="img/hero-1.jpg" fetchpriority="high" />
+
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Clarke Junior School",
-      "url": "https://www.inquirediscoverlearn.com/",
-      "logo": "https://www.inquirediscoverlearn.com/img/CJS_CSS.png",
-      "description": "Clarke Junior School in Muyenga, Kampala inspires inquiry, discovery and lifelong learning.",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Benya Road, off Bukasa Road, Bukasa, Muyenga",
-        "addressLocality": "Kampala",
-        "addressCountry": "UG"
-      },
-      "telephone": "+256781906603",
-      "email": "clarkejuniorschool@gmail.com"
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Clarke Junior School",
+        "url": "https://www.inquirediscoverlearn.com/",
+        "logo": "https://www.inquirediscoverlearn.com/img/CJS_CSS.png",
+        "description": "Clarke Junior School in Muyenga, Kampala inspires inquiry, discovery and lifelong learning.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Benya Road, off Bukasa Road, Bukasa, Muyenga",
+          "addressLocality": "Kampala",
+          "addressCountry": "UG"
+        },
+        "telephone": "+256781906603",
+        "email": "clarkejuniorschool@gmail.com"
+      }
     </script>
   </head>
 
@@ -582,21 +554,24 @@
     <!-- Spinner End -->
 
     <!-- Navbar start -->
-    <div
-      class="container-fluid cjs-site-header"
-    >
-
+    <div class="container-fluid cjs-site-header">
       <div class="container px-0">
         <nav class="navbar navbar-expand-xl py-3">
           <a
-    href="index.html"
-    class="navbar-brand d-flex align-items-center"
-    aria-label="Clarke Junior School Home"
->
-    <img
-        src="img/CJS_CSS.png"
-        alt="Clarke Junior School official logo" loading="eager" decoding="async" fetchpriority="high" width="500" height="497">
-</a>
+            href="index.html"
+            class="navbar-brand d-flex align-items-center"
+            aria-label="Clarke Junior School Home"
+          >
+            <img
+              src="img/CJS_CSS.png"
+              alt="Clarke Junior School official logo"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              width="500"
+              height="497"
+            />
+          </a>
 
           <button
             class="navbar-toggler py-2 px-3"
@@ -648,7 +623,9 @@
                   <a href="CJS_School Day.html" class="dropdown-item">
                     The School Day
                   </a>
-                  <a href="facilities.html" class="dropdown-item">Our Facilities</a>
+                  <a href="facilities.html" class="dropdown-item"
+                    >Our Facilities</a
+                  >
                 </div>
               </div>
 
@@ -670,7 +647,9 @@
                   <a href="CSS_School Day.html" class="dropdown-item">
                     The School Day
                   </a>
-                  <a href="facilities.html" class="dropdown-item">Our Facilities</a>
+                  <a href="facilities.html" class="dropdown-item"
+                    >Our Facilities</a
+                  >
                 </div>
               </div>
 
@@ -678,7 +657,9 @@
               <a href="https://ciu.ac.ug/" class="nav-item nav-link"> CIU </a>
 
               <!-- Admissions -->
-              <a href="admissions.html" class="nav-item nav-link"> Admissions </a>
+              <a href="admissions.html" class="nav-item nav-link">
+                Admissions
+              </a>
 
               <!-- Get in Touch -->
               <!-- <a href="admissions.html" class="nav-item nav-link"> Get in Touch </a> -->
@@ -766,268 +747,251 @@
         </div> -->
     <!-- Modal Search End -->
 
-   <!-- Hero Start -->
-<div class="container-fluid cjs-hero-header">
-
-    <!-- Slide 1 -->
-    <div class="cjs-hero-slide active"
-         style="background-image: url('img/hero-1.jpg');">
-
+    <!-- Hero Start -->
+    <div class="container-fluid cjs-hero-header">
+      <!-- Slide 1 -->
+      <div
+        class="cjs-hero-slide active"
+        style="background-image: url(&quot;img/hero-1.jpg&quot;)"
+      >
         <div class="cjs-hero-overlay"></div>
 
         <div class="container py-5 cjs-hero-content">
-            <div class="row g-5">
-                <div class="col-lg-8 col-md-12">
-                    <div class="cjs-hero-text">
-
-                        <div class="cjs-hero-eyebrow">
-                            <span>Inquire. Discover. Learn.</span>
-                            <div class="cjs-hero-underline"></div>
-                        </div>
-
-                        <h1 class="cjs-hero-title">
-                            Inspiring Lifelong Learning for a Better World
-                        </h1>
-
-                        <div class="cjs-hero-buttons">
-                            <a href="about.html"
-                               class="btn btn-primary px-4 py-3 px-md-5 me-3 btn-border-radius">
-                                Explore Our School
-                            </a>
-
-                            <a href="about.html"
-                               class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius">
-                                Discover Clarke Junior School
-                            </a>
-                        </div>
-
-                    </div>
+          <div class="row g-5">
+            <div class="col-lg-8 col-md-12">
+              <div class="cjs-hero-text">
+                <div class="cjs-hero-eyebrow">
+                  <span>Inquire. Discover. Learn.</span>
+                  <div class="cjs-hero-underline"></div>
                 </div>
+
+                <h1 class="cjs-hero-title">
+                  Inspiring Lifelong Learning for a Better World
+                </h1>
+
+                <div class="cjs-hero-buttons">
+                  <a
+                    href="about.html"
+                    class="btn btn-primary px-4 py-3 px-md-5 me-3 btn-border-radius"
+                  >
+                    Explore Our School
+                  </a>
+
+                  <a
+                    href="about.html"
+                    class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius"
+                  >
+                    Discover Clarke Junior School
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      </div>
 
-
-    <!-- Slide 2 - Clarke Senior School -->
-    <div class="cjs-hero-slide"
-         style="background-image: url('img/hero-2.jpg');">
-
+      <!-- Slide 2 - Clarke Senior School -->
+      <div
+        class="cjs-hero-slide"
+        style="background-image: url(&quot;img/hero-2.jpg&quot;)"
+      >
         <div class="cjs-hero-overlay"></div>
 
         <div class="container py-5 cjs-hero-content">
-            <div class="row g-5">
-                <div class="col-lg-8 col-md-12">
-                    <div class="cjs-hero-text">
-
-                        <div class="cjs-hero-eyebrow">
-                            <span>Clarke Senior School</span>
-                            <div class="cjs-hero-underline"></div>
-                        </div>
-
-                        <h2 class="cjs-hero-title">
-                            Preparing Young Minds for a Changing World
-                        </h2>
-
-                        <div class="cjs-hero-buttons">
-                            <a href="Clarke Senior School.html"
-                               class="btn btn-primary px-4 py-3 px-md-5 me-3 btn-border-radius">
-                                Explore Senior School
-                            </a>
-
-                            <a href="Clarke Senior School.html"
-                               class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius">
-                                Discover Clarke Senior School
-                            </a>
-                        </div>
-
-                    </div>
+          <div class="row g-5">
+            <div class="col-lg-8 col-md-12">
+              <div class="cjs-hero-text">
+                <div class="cjs-hero-eyebrow">
+                  <span>Clarke Senior School</span>
+                  <div class="cjs-hero-underline"></div>
                 </div>
+
+                <h2 class="cjs-hero-title">
+                  Preparing Young Minds for a Changing World
+                </h2>
+
+                <div class="cjs-hero-buttons">
+                  <a
+                    href="Clarke Senior School.html"
+                    class="btn btn-primary px-4 py-3 px-md-5 me-3 btn-border-radius"
+                  >
+                    Explore Senior School
+                  </a>
+
+                  <a
+                    href="Clarke Senior School.html"
+                    class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius"
+                  >
+                    Discover Clarke Senior School
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      </div>
 
-
-    <!-- Slide 3 -->
-    <div class="cjs-hero-slide"
-         style="background-image: url('img/hero-3.jpg');">
-
+      <!-- Slide 3 -->
+      <div
+        class="cjs-hero-slide"
+        style="background-image: url(&quot;img/hero-3.jpg&quot;)"
+      >
         <div class="cjs-hero-overlay"></div>
 
         <div class="container py-5 cjs-hero-content">
-            <div class="row g-5">
-                <div class="col-lg-8 col-md-12">
-                    <div class="cjs-hero-text">
-
-                        <div class="cjs-hero-eyebrow">
-                            <span>Learning. Growing. Leading.</span>
-                            <div class="cjs-hero-underline"></div>
-                        </div>
-
-                        <h2 class="cjs-hero-title">
-                            Building Confident, Caring and Innovative Young Leaders
-                        </h2>
-
-                        <div class="cjs-hero-buttons">
-                            <a href="facilities.html"
-                               class="btn btn-primary px-4 py-3 px-md-5 me-3 btn-border-radius">
-                                Explore Our School
-                            </a>
-
-                            <a href="CJS_School Day.html"
-                               class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius">
-                                Learn More About Us
-                            </a>
-                        </div>
-
-                    </div>
+          <div class="row g-5">
+            <div class="col-lg-8 col-md-12">
+              <div class="cjs-hero-text">
+                <div class="cjs-hero-eyebrow">
+                  <span>Learning. Growing. Leading.</span>
+                  <div class="cjs-hero-underline"></div>
                 </div>
+
+                <h2 class="cjs-hero-title">
+                  Building Confident, Caring and Innovative Young Leaders
+                </h2>
+
+                <div class="cjs-hero-buttons">
+                  <a
+                    href="facilities.html"
+                    class="btn btn-primary px-4 py-3 px-md-5 me-3 btn-border-radius"
+                  >
+                    Explore Our School
+                  </a>
+
+                  <a
+                    href="CJS_School Day.html"
+                    class="btn btn-primary px-4 py-3 px-md-5 btn-border-radius"
+                  >
+                    Learn More About Us
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </div>
+    <!-- Hero End -->
 
-</div>
-<!-- Hero End -->
-
-<!-- Mission & Vision Start -->
-<section class="cjs-mission-vision-section py-5" id="mission">
-    <div class="container py-5">
-
+    <!-- Mission & Vision Start -->
+    <section class="cjs-mission-vision-section py-5" id="mission">
+      <div class="container py-5">
         <div class="row g-5 align-items-center">
+          <!-- Image Side -->
+          <div class="col-lg-6">
+            <div class="cjs-mv-image-wrapper">
+              <div class="cjs-mv-image-main">
+                <img
+                  src="img/school images/mission.jpg"
+                  alt="Students learning at Clarke Junior School"
+                  class="img-fluid"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-            <!-- Image Side -->
-            <div class="col-lg-6">
-                <div class="cjs-mv-image-wrapper">
+              <!-- Decorative Element -->
+              <div class="cjs-mv-image-decoration"></div>
 
-                    <div class="cjs-mv-image-main">
-                        <img
-                            src="img/school images/mission.jpg"
-                            alt="Students learning at Clarke Junior School"
-                            class="img-fluid"
-                         loading="lazy" decoding="async">
-                    </div>
-
-                    <!-- Decorative Element -->
-                    <div class="cjs-mv-image-decoration"></div>
-
-                    <!-- Small Highlight -->
-                    <div class="cjs-mv-highlight">
-                        <i class="fas fa-lightbulb"></i>
-                        <div>
-                            <span>Our Approach</span>
-                            <strong>Inquire. Discover. Learn.</strong>
-                        </div>
-                    </div>
-
+              <!-- Small Highlight -->
+              <div class="cjs-mv-highlight">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                  <span>Our Approach</span>
+                  <strong>Inquire. Discover. Learn.</strong>
                 </div>
+              </div>
             </div>
+          </div>
 
+          <!-- Content Side -->
+          <div class="col-lg-6">
+            <div class="cjs-mv-content">
+              <!-- Section Label -->
+              <div class="cjs-section-label">
+                <span>Who We Are</span>
+                <div class="cjs-section-line"></div>
+              </div>
 
-            <!-- Content Side -->
-            <div class="col-lg-6">
+              <h2 class="cjs-mv-heading">
+                Inspiring Young Minds to
+                <span>Learn, Grow & Lead</span>
+              </h2>
 
-                <div class="cjs-mv-content">
-
-                    <!-- Section Label -->
-                    <div class="cjs-section-label">
-                        <span>Who We Are</span>
-                        <div class="cjs-section-line"></div>
-                    </div>
-
-                    <h2 class="cjs-mv-heading">
-                        Inspiring Young Minds to
-                        <span>Learn, Grow & Lead</span>
-                    </h2>
-
-
-                    <!-- Mission -->
-                    <div class="cjs-mv-card cjs-mission-card">
-
-                        <div class="cjs-mv-icon">
-                            <i class="fas fa-compass"></i>
-                        </div>
-
-                        <div class="cjs-mv-card-content">
-
-                            <h3>Our Mission</h3>
-
-                            <p>
-                                To inspire students to keep on inquiring,
-                                keep on discovering and keep on learning.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Vision -->
-                    <div class="cjs-mv-card cjs-vision-card">
-
-                        <div class="cjs-mv-icon">
-                            <i class="fas fa-eye"></i>
-                        </div>
-
-                        <div class="cjs-mv-card-content">
-
-                            <h3>Our Vision</h3>
-
-                            <p>
-                                Clarke Junior School is a leading Ugandan
-                                Primary School that inspires lifelong learning
-                                for a better world. We develop students with
-                                inquiring minds to make their own discoveries
-                                in learning.
-                            </p>
-
-                            <p>
-                                Students leaving Clarke Junior School will
-                                have a strong sense of identity and pride so
-                                that they are able to take their places as
-                                fulfilled, innovative and caring leaders
-                                locally and globally.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- CTA -->
-                    <div class="cjs-mv-cta">
-
-                        <a href="about.html"
-                           class="btn btn-primary px-4 py-3 btn-border-radius">
-                            Discover More About CJS
-                            <i class="fas fa-arrow-right ms-2"></i>
-                        </a>
-
-                    </div>
-
+              <!-- Mission -->
+              <div class="cjs-mv-card cjs-mission-card">
+                <div class="cjs-mv-icon">
+                  <i class="fas fa-compass"></i>
                 </div>
 
-            </div>
+                <div class="cjs-mv-card-content">
+                  <h3>Our Mission</h3>
 
+                  <p>
+                    To inspire students to keep on inquiring, keep on
+                    discovering and keep on learning.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Vision -->
+              <div class="cjs-mv-card cjs-vision-card">
+                <div class="cjs-mv-icon">
+                  <i class="fas fa-eye"></i>
+                </div>
+
+                <div class="cjs-mv-card-content">
+                  <h3>Our Vision</h3>
+
+                  <p>
+                    Clarke Junior School is a leading Ugandan Primary School
+                    that inspires lifelong learning for a better world. We
+                    develop students with inquiring minds to make their own
+                    discoveries in learning.
+                  </p>
+
+                  <p>
+                    Students leaving Clarke Junior School will have a strong
+                    sense of identity and pride so that they are able to take
+                    their places as fulfilled, innovative and caring leaders
+                    locally and globally.
+                  </p>
+                </div>
+              </div>
+
+              <!-- CTA -->
+              <div class="cjs-mv-cta">
+                <a
+                  href="#about"
+                  class="btn btn-primary px-4 py-3 btn-border-radius"
+                >
+                  Discover More About CJS
+                  <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-
-    </div>
-</section>
-<!-- Mission & Vision End -->
+      </div>
+    </section>
+    <!-- Mission & Vision End -->
 
     <!-- About Start -->
-    <div class="container-fluid py-5 about bg-light">
+    <div class="container-fluid py-5 about bg-light" id="about">
       <div class="container py-5">
         <div class="row g-5 align-items-center">
           <div class="col-lg-5">
             <div class="video border">
               <a
-    href="https://www.youtube.com/@clarkeschools/shorts"
-    class="btn btn-play"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Watch Clarke Schools videos on YouTube"
->
-    <span></span>
-</a>
+                href="https://www.youtube.com/@clarkeschools/shorts"
+                class="btn btn-play"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch Clarke Schools videos on YouTube"
+              >
+                <span></span>
+              </a>
             </div>
           </div>
 
@@ -1087,7 +1051,10 @@
               </div>
             </div>
 
-            <a href="CJS_School Day.html" class="btn btn-primary px-5 py-3 btn-border-radius">
+            <a
+              href="CJS_School Day.html"
+              class="btn btn-primary px-5 py-3 btn-border-radius"
+            >
               Learn More About Us
             </a>
           </div>
@@ -1140,10 +1107,7 @@
     <!-- Service Start -->
     <div class="container-fluid service py-5">
       <div class="container py-5">
-        <div
-          class="mx-auto text-center"
-          style="max-width: 700px"
-        >
+        <div class="mx-auto text-center" style="max-width: 700px">
           <h4
             class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
           >
@@ -1157,9 +1121,7 @@
 
         <div class="row g-5">
           <!-- Inquiry & Discovery -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-3"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-3">
             <div
               class="text-center border-primary border bg-white service-item"
             >
@@ -1191,9 +1153,7 @@
           </div>
 
           <!-- Holistic Learning -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-3"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-3">
             <div
               class="text-center border-primary border bg-white service-item"
             >
@@ -1225,9 +1185,7 @@
           </div>
 
           <!-- Creative Expression -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-3"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-3">
             <div
               class="text-center border-primary border bg-white service-item"
             >
@@ -1259,9 +1217,7 @@
           </div>
 
           <!-- Character & Leadership -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-3"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-3">
             <div
               class="text-center border-primary border bg-white service-item"
             >
@@ -1299,10 +1255,7 @@
     <!-- Programs Start -->
     <div class="container-fluid program py-5">
       <div class="container py-5">
-        <div
-          class="mx-auto text-center"
-          style="max-width: 700px"
-        >
+        <div class="mx-auto text-center" style="max-width: 700px">
           <h4
             class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
           >
@@ -1316,16 +1269,19 @@
 
         <div class="row g-5 justify-content-center">
           <!-- Learning & Literacy -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-4"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-4">
             <div class="program-item rounded">
               <div class="program-img position-relative">
                 <div class="overflow-hidden img-border-radius">
                   <img
                     src="img/program-1.jpg"
                     class="img-fluid w-100"
-                    alt="Learners engaging in classroom learning at Clarke Junior School" loading="lazy" decoding="async" width="550" height="400">
+                    alt="Learners engaging in classroom learning at Clarke Junior School"
+                    loading="lazy"
+                    decoding="async"
+                    width="550"
+                    height="400"
+                  />
                 </div>
 
                 <div class="px-4 py-2 bg-primary text-white program-rate">
@@ -1352,7 +1308,12 @@
                   src="img/program-teacher.jpg"
                   class="img-fluid rounded-circle p-2 border border-primary bg-white"
                   alt="Clarke Junior School educator"
-                  style="width: 70px; height: 70px" loading="lazy" decoding="async" width="100" height="100">
+                  style="width: 70px; height: 70px"
+                  loading="lazy"
+                  decoding="async"
+                  width="100"
+                  height="100"
+                />
 
                 <div class="ms-3">
                   <h6 class="mb-0 text-primary">Learning Through Inquiry</h6>
@@ -1383,16 +1344,19 @@
           </div>
 
           <!-- Creativity & Arts -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-4"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-4">
             <div class="program-item rounded">
               <div class="program-img position-relative">
                 <div class="overflow-hidden img-border-radius">
                   <img
                     src="img/program-2.jpg"
                     class="img-fluid w-100"
-                    alt="Creative learning and activities at Clarke Junior School" loading="lazy" decoding="async" width="550" height="400">
+                    alt="Creative learning and activities at Clarke Junior School"
+                    loading="lazy"
+                    decoding="async"
+                    width="550"
+                    height="400"
+                  />
                 </div>
 
                 <div class="px-4 py-2 bg-primary text-white program-rate">
@@ -1419,7 +1383,12 @@
                   src="img/program-teacher.jpg"
                   class="img-fluid rounded-circle p-2 border border-primary bg-white"
                   alt="Clarke Junior School learning facilitator"
-                  style="width: 70px; height: 70px" loading="lazy" decoding="async" width="100" height="100">
+                  style="width: 70px; height: 70px"
+                  loading="lazy"
+                  decoding="async"
+                  width="100"
+                  height="100"
+                />
 
                 <div class="ms-3">
                   <h6 class="mb-0 text-primary">Creativity &amp; Expression</h6>
@@ -1450,16 +1419,19 @@
           </div>
 
           <!-- Science & Exploration -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-4"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-4">
             <div class="program-item rounded">
               <div class="program-img position-relative">
                 <div class="overflow-hidden img-border-radius">
                   <img
                     src="img/program-3.jpg"
                     class="img-fluid w-100"
-                    alt="Science and exploration learning at Clarke Junior School" loading="lazy" decoding="async" width="550" height="400">
+                    alt="Science and exploration learning at Clarke Junior School"
+                    loading="lazy"
+                    decoding="async"
+                    width="550"
+                    height="400"
+                  />
                 </div>
 
                 <div class="px-4 py-2 bg-primary text-white program-rate">
@@ -1486,7 +1458,12 @@
                   src="img/program-teacher.jpg"
                   class="img-fluid rounded-circle p-2 border border-primary bg-white"
                   alt="Clarke Junior School educator supporting science learning"
-                  style="width: 70px; height: 70px" loading="lazy" decoding="async" width="100" height="100">
+                  style="width: 70px; height: 70px"
+                  loading="lazy"
+                  decoding="async"
+                  width="100"
+                  height="100"
+                />
 
                 <div class="ms-3">
                   <h6 class="mb-0 text-primary">Inquiry &amp; Exploration</h6>
@@ -1516,9 +1493,7 @@
             </div>
           </div>
 
-          <div
-            class="d-inline-block text-center"
-          >
+          <div class="d-inline-block text-center">
             <a
               href="service.html"
               class="btn btn-primary px-5 py-3 text-white btn-border-radius"
@@ -1534,10 +1509,7 @@
     <!-- Events Start -->
     <div class="container-fluid events py-5 bg-light">
       <div class="container py-5">
-        <div
-          class="mx-auto text-center"
-          style="max-width: 700px"
-        >
+        <div class="mx-auto text-center" style="max-width: 700px">
           <h4
             class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
           >
@@ -1557,9 +1529,7 @@
         </div>
 
         <!-- Google Calendar -->
-        <div
-          class="row justify-content-center"
-        >
+        <div class="row justify-content-center">
           <div class="col-lg-11">
             <div class="bg-white p-2 border border-primary rounded">
               <iframe
@@ -1580,10 +1550,7 @@
     <!-- Blog Start -->
     <div class="container-fluid blog py-5">
       <div class="container py-5">
-        <div
-          class="mx-auto text-center"
-          style="max-width: 600px"
-        >
+        <div class="mx-auto text-center" style="max-width: 600px">
           <h4
             class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
           >
@@ -1597,9 +1564,7 @@
 
         <div class="row g-5 justify-content-center">
           <!-- Blog Post 1 -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-4"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-4">
             <div class="blog-item rounded-bottom">
               <div
                 class="blog-img overflow-hidden position-relative img-border-radius"
@@ -1607,7 +1572,12 @@
                 <img
                   src="img/blog-1.jpg"
                   class="img-fluid w-100"
-                  alt="Learners engaging in learning activities at Clarke Junior School" loading="lazy" decoding="async" width="550" height="400">
+                  alt="Learners engaging in learning activities at Clarke Junior School"
+                  loading="lazy"
+                  decoding="async"
+                  width="550"
+                  height="400"
+                />
               </div>
 
               <div
@@ -1639,7 +1609,12 @@
                       height: 70px;
                       border-style: dotted;
                       border-color: var(--bs-primary) !important;
-                    " loading="lazy" decoding="async" width="100" height="100">
+                    "
+                    loading="lazy"
+                    decoding="async"
+                    width="100"
+                    height="100"
+                  />
                 </div>
 
                 <div class="ms-3">
@@ -1676,9 +1651,7 @@
           </div>
 
           <!-- Blog Post 2 -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-4"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-4">
             <div class="blog-item rounded-bottom">
               <div
                 class="blog-img overflow-hidden position-relative img-border-radius"
@@ -1686,7 +1659,12 @@
                 <img
                   src="img/blog-2.jpg"
                   class="img-fluid w-100"
-                  alt="Students participating in creative learning at Clarke Junior School" loading="lazy" decoding="async" width="550" height="400">
+                  alt="Students participating in creative learning at Clarke Junior School"
+                  loading="lazy"
+                  decoding="async"
+                  width="550"
+                  height="400"
+                />
               </div>
 
               <div
@@ -1718,7 +1696,12 @@
                       height: 70px;
                       border-style: dotted;
                       border-color: var(--bs-primary) !important;
-                    " loading="lazy" decoding="async" width="100" height="100">
+                    "
+                    loading="lazy"
+                    decoding="async"
+                    width="100"
+                    height="100"
+                  />
                 </div>
 
                 <div class="ms-3">
@@ -1754,9 +1737,7 @@
           </div>
 
           <!-- Blog Post 3 -->
-          <div
-            class="col-md-6 col-lg-6 col-xl-4"
-          >
+          <div class="col-md-6 col-lg-6 col-xl-4">
             <div class="blog-item rounded-bottom">
               <div
                 class="blog-img overflow-hidden position-relative img-border-radius"
@@ -1764,7 +1745,12 @@
                 <img
                   src="img/blog-3.jpg"
                   class="img-fluid w-100"
-                  alt="Clarke Junior School learners developing leadership and teamwork skills" loading="lazy" decoding="async" width="550" height="400">
+                  alt="Clarke Junior School learners developing leadership and teamwork skills"
+                  loading="lazy"
+                  decoding="async"
+                  width="550"
+                  height="400"
+                />
               </div>
 
               <div
@@ -1796,7 +1782,12 @@
                       height: 70px;
                       border-style: dotted;
                       border-color: var(--bs-primary) !important;
-                    " loading="lazy" decoding="async" width="100" height="100">
+                    "
+                    loading="lazy"
+                    decoding="async"
+                    width="100"
+                    height="100"
+                  />
                 </div>
 
                 <div class="ms-3">
@@ -1840,10 +1831,7 @@
     <div class="container-fluid team py-5" id="team">
       <div class="container py-5">
         <!-- Section Heading -->
-        <div
-          class="mx-auto text-center"
-          style="max-width: 700px"
-        >
+        <div class="mx-auto text-center" style="max-width: 700px">
           <h4
             class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
           >
@@ -1862,9 +1850,7 @@
         </div>
 
         <!-- Team Carousel -->
-        <div
-          class="owl-carousel team-carousel"
-        >
+        <div class="owl-carousel team-carousel">
           <!-- Dr Ian Clarke -->
           <div class="team-item-wrapper px-2">
             <div
@@ -1873,7 +1859,12 @@
               <img
                 src="img/team-1.jpg"
                 class="img-fluid w-100"
-                alt="Dr Ian Clarke - Clarke Junior School leadership team" loading="lazy" decoding="async" width="500" height="500">
+                alt="Dr Ian Clarke - Clarke Junior School leadership team"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -1926,7 +1917,12 @@
               <img
                 src="img/team-2.jpg"
                 class="img-fluid w-100"
-                alt="Mr Sean Clarke - CEO of Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Mr Sean Clarke - CEO of Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -1979,7 +1975,12 @@
               <img
                 src="img/team-3.jpg"
                 class="img-fluid w-100"
-                alt="Ms Mpairwe Sylvia - Head Teacher at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Mpairwe Sylvia - Head Teacher at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2032,7 +2033,12 @@
               <img
                 src="img/team-4.jpg"
                 class="img-fluid w-100"
-                alt="Ms Nabwami Alice - Head of Finance at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Nabwami Alice - Head of Finance at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2085,7 +2091,12 @@
               <img
                 src="img/team-1.jpg"
                 class="img-fluid w-100"
-                alt="Ms Okia Gloria - Human Resource at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Okia Gloria - Human Resource at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2138,7 +2149,12 @@
               <img
                 src="img/aidah.jpg"
                 class="img-fluid w-100"
-                alt="Ms Aidah Kobusinje - Deputy Headteacher at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Aidah Kobusinje - Deputy Headteacher at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2190,7 +2206,12 @@
               <img
                 src="img/aidah.jpg"
                 class="img-fluid w-100"
-                alt="Ms Aidah Kobusinje - Deputy Headteacher at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Aidah Kobusinje - Deputy Headteacher at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2242,7 +2263,12 @@
               <img
                 src="img/aidah.jpg"
                 class="img-fluid w-100"
-                alt="Ms Aidah Kobusinje - Deputy Headteacher at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Aidah Kobusinje - Deputy Headteacher at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2295,7 +2321,12 @@
               <img
                 src="img/kunda.jpg"
                 class="img-fluid w-100"
-                alt="Ms Kunda - Head of Lower Primary at Clarke Junior School" loading="lazy" decoding="async" width="500" height="500">
+                alt="Ms Kunda - Head of Lower Primary at Clarke Junior School"
+                loading="lazy"
+                decoding="async"
+                width="500"
+                height="500"
+              />
 
               <div
                 class="team-icon d-flex align-items-center justify-content-center"
@@ -2348,10 +2379,7 @@
     <!-- Our Commitment Start -->
     <div class="container-fluid testimonial py-5">
       <div class="container py-5">
-        <div
-          class="mx-auto text-center"
-          style="max-width: 700px"
-        >
+        <div class="mx-auto text-center" style="max-width: 700px">
           <h4
             class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
           >
@@ -2369,9 +2397,7 @@
         </div>
 
         <!-- Commitment Carousel -->
-        <div
-          class="owl-carousel testimonial-carousel"
-        >
+        <div class="owl-carousel testimonial-carousel">
           <!-- Commitment 1 -->
           <div
             class="testimonial-item img-border-radius bg-light border border-primary p-4"
@@ -2725,7 +2751,12 @@
                     <img
                       src="img/galary-1.jpg"
                       class="img-fluid rounded-circle p-2"
-                      alt="Clarke Junior School learners" loading="lazy" decoding="async" width="100" height="100">
+                      alt="Clarke Junior School learners"
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="100"
+                    />
                   </div>
                 </div>
 
@@ -2737,7 +2768,12 @@
                     <img
                       src="img/galary-2.jpg"
                       class="img-fluid rounded-circle p-2"
-                      alt="Clarke Junior School learning activities" loading="lazy" decoding="async" width="100" height="100">
+                      alt="Clarke Junior School learning activities"
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="100"
+                    />
                   </div>
                 </div>
 
@@ -2749,7 +2785,12 @@
                     <img
                       src="img/galary-3.jpg"
                       class="img-fluid rounded-circle p-2"
-                      alt="Clarke Junior School school community" loading="lazy" decoding="async" width="100" height="100">
+                      alt="Clarke Junior School school community"
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="100"
+                    />
                   </div>
                 </div>
 
@@ -2761,7 +2802,12 @@
                     <img
                       src="img/galary-4.jpg"
                       class="img-fluid rounded-circle p-2"
-                      alt="Clarke Junior School learners exploring and discovering" loading="lazy" decoding="async" width="100" height="100">
+                      alt="Clarke Junior School learners exploring and discovering"
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="100"
+                    />
                   </div>
                 </div>
 
@@ -2773,7 +2819,12 @@
                     <img
                       src="img/galary-5.jpg"
                       class="img-fluid rounded-circle p-2"
-                      alt="Clarke Junior School educational experience" loading="lazy" decoding="async" width="100" height="100">
+                      alt="Clarke Junior School educational experience"
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="100"
+                    />
                   </div>
                 </div>
 
@@ -2785,7 +2836,12 @@
                     <img
                       src="img/galary-6.jpg"
                       class="img-fluid rounded-circle p-2"
-                      alt="Clarke Junior School school life" loading="lazy" decoding="async" width="100" height="100">
+                      alt="Clarke Junior School school life"
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="100"
+                    />
                   </div>
                 </div>
               </div>
@@ -2803,17 +2859,23 @@
           <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
             <span class="text-light"
               ><a href="#"
-                ><i class="fas fa-copyright text-light me-2"></i> <script>
-                document.write(new Date().getFullYear());
-              </script> Clarke Junior School</a
+                ><i class="fas fa-copyright text-light me-2"></i>
+                <script>
+                  document.write(new Date().getFullYear());
+                </script>
+                Clarke Junior School</a
               >, All rights reserved.</span
             >
           </div>
           <div class="col-md-6 my-auto text-center text-md-end text-white">
-           
             Designed & Developed with <i class="far fa-heart"></i> by
-            <a class="border-bottom" href="https://portfolio-web-ict-solutions.vercel.app/" target="_blank" rel="noopener noreferrer">J.Wamala</a>
-            
+            <a
+              class="border-bottom"
+              href="https://portfolio-web-ict-solutions.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >J.Wamala</a
+            >
           </div>
         </div>
       </div>
