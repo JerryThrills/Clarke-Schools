@@ -14,19 +14,45 @@
         /* -----------------------------------------
            Back to top
         ----------------------------------------- */
-        const $backToTop = $('.back-to-top');
-        if ($backToTop.length) {
-            $backToTop.hide();
+        
+document.addEventListener("DOMContentLoaded", function () {
+    const backToTop = document.getElementById("backToTop");
 
-            $(window).on('scroll', function () {
-                $backToTop.stop(true, true).fadeToggle($(this).scrollTop() > 300, 'fast');
-            });
+    if (!backToTop) return;
 
-            $backToTop.on('click', function (event) {
-                event.preventDefault();
-                $('html, body').stop(true).animate({ scrollTop: 0 }, 500, 'swing');
-            });
+    // Avoid adding duplicate handlers if this code is initialised again.
+    if (backToTop.dataset.initialized === "true") return;
+    backToTop.dataset.initialized = "true";
+
+    backToTop.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        // Remove the persistent focus/hover-like state after activation.
+        backToTop.blur();
+    });
+
+    // Show or hide the button based on the current scroll position.
+    function updateBackToTop() {
+        if (window.scrollY > 300) {
+            backToTop.classList.add("active");
+        } else {
+            backToTop.classList.remove("active");
         }
+    }
+
+    window.addEventListener("scroll", updateBackToTop, {
+        passive: true
+    });
+
+    // Set the correct state immediately on page load.
+    updateBackToTop();
+});
+
 
         /* -----------------------------------------
            Testimonial carousel

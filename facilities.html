@@ -34,7 +34,7 @@
   {"@context":"https://schema.org","@type":"WebPage","name":"Our Facilities | Clarke Junior & Clarke Senior School","url":"https://www.inquirediscoverlearn.com/facilities.html","description":"Facilities and learning spaces supporting students at Clarke Junior School and Clarke Senior School in Muyenga, Kampala.","isPartOf":{"@type":"WebSite","name":"Clarke Junior School","url":"https://www.inquirediscoverlearn.com/"},"about":{"@type":"EducationalOrganization","name":"Clarke Junior School","url":"https://www.inquirediscoverlearn.com/"}}
   </script>
 </head>
-<body>
+<body id="top">
   <a class="cjs-skip-link" href="#main-content">Skip to main content</a>
   <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center"><div class="spinner-grow text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>
 
@@ -614,10 +614,14 @@
 
     <!-- Back to Top -->
     <a
-      href="#"
-      class="btn btn-primary border-3 border-primary rounded-circle back-to-top"
-      ><i class="fa fa-arrow-up"></i
-    ></a>
+  href="#top"
+  id="backToTop"
+  class="btn btn-primary border-3 border-primary rounded-circle back-to-top"
+  aria-label="Back to top"
+  title="Back to top"
+>
+  <i class="fa fa-arrow-up" aria-hidden="true"></i>
+</a>
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
