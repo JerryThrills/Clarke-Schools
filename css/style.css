@@ -3493,3 +3493,70 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+
+/* ==========================================================
+   CJS & CSS DROPDOWN FIX
+   Keep each arrow immediately beside its menu label.
+   Preserve all existing header and navigation styling.
+   ========================================================== */
+
+/* Keep the label and arrow together */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: auto !important;
+    flex-wrap: nowrap !important;
+}
+
+/* Remove excess space after CJS and CSS labels only */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > a.nav-link {
+    flex: 0 0 auto !important;
+    padding-right: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Remove excess space before and after the dropdown arrow */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 10px 12px 10px 3px !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    color: #8dc642 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+/* Position the arrow close to the label */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split::after {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    vertical-align: middle !important;
+    border-top-color: #8dc642 !important;
+}
+
+/* Transparent arrow button on hover, focus and click */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:hover,
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:focus,
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:active,
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show {
+    background: transparent !important;
+    color: #b7d1c8 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Preserve the arrow colour when the menu is open */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show::after {
+    border-top-color: #b7d1c8 !important;
+}
