@@ -3680,4 +3680,98 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+/* CJS / CSS independent dropdowns */
+.cjs-school-dropdown {
+    position: relative !important;
+}
+
+.cjs-school-nav-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: fit-content !important;
+    max-width: 100%;
+}
+
+.cjs-school-nav-row > a.nav-link {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    padding-right: 0 !important;
+    white-space: nowrap !important;
+}
+
+.cjs-school-dropdown-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 auto !important;
+    padding: 0 12px 0 4px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #8dc642 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.cjs-school-dropdown-toggle::after {
+    display: none !important;
+}
+
+.cjs-school-dropdown-toggle .dropdown-arrow {
+    width: 8px;
+    height: 8px;
+    border-right: 3px solid #8dc642;
+    border-bottom: 3px solid #8dc642;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform .2s ease;
+}
+
+.cjs-school-dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.cjs-school-dropdown .dropdown-menu {
+    display: none;
+}
+
+.cjs-school-dropdown .dropdown-menu.show {
+    display: block !important;
+}
+
+/* Desktop submenu */
+@media (min-width: 1200px) {
+    .cjs-school-dropdown .dropdown-menu {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        min-width: 220px;
+        z-index: 2000;
+    }
+}
+
+/* Tablet and mobile submenu */
+@media (max-width: 1199.98px) {
+    .cjs-school-nav-row {
+        display: inline-flex !important;
+        width: fit-content !important;
+    }
+
+    .cjs-school-dropdown .dropdown-menu {
+        position: static !important;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    .cjs-school-dropdown .dropdown-item {
+        white-space: normal;
+    }
+}
+
 
