@@ -3643,3 +3643,41 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+/* FIX: Restore CJS/CSS dropdown interaction on mobile and tablet */
+@media (max-width: 1199.98px) {
+
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown {
+        position: relative !important;
+    }
+
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex {
+        display: inline-flex !important;
+        width: fit-content !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 0 !important;
+    }
+
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
+        position: relative !important;
+        z-index: 2 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+    }
+
+    /* Show the submenu when Bootstrap adds .show */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .dropdown-menu.show {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+}
+
+
