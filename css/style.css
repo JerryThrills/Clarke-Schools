@@ -3566,47 +3566,80 @@ h1, h2, h3, h4, h5, h6,
     border-top-color: #b7d1c8 !important;
 }
 
+
 /* ==========================================================
-   TABLETS AND MOBILE
-   Keep labels and arrows compact without forcing overflow.
+   FINAL FIX: CJS / CSS ARROW POSITION ON TABLET & MOBILE
+   Keep arrows directly beside labels, like About.
    ========================================================== */
 
 @media (max-width: 1199.98px) {
-    .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex {
-        display: flex !important;
-        width: 100% !important;
-        max-width: 100%;
+
+    /* Prevent the dropdown row from stretching */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        gap: 0 !important;
+        flex-wrap: nowrap !important;
     }
 
-    .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > a.nav-link {
-        flex: 0 1 auto !important;
-        min-width: 0;
-    }
-
-    .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
+    /* CJS and CSS text links */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > a.nav-link {
+        display: inline-flex !important;
+        width: auto !important;
         flex: 0 0 auto !important;
+        padding-right: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* IMPORTANT: override the mobile width: 100% rule */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
+        display: inline-flex !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        align-self: center !important;
+
         padding: 10px 12px 10px 3px !important;
-        min-height: 44px;
-        touch-action: manipulation;
+        margin: 0 !important;
+
+        background: transparent !important;
+        color: #8dc642 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
     }
 
-    /* Allow submenu items to fit smaller screens */
-    .cjs-site-header .navbar-nav .dropdown-menu {
-        max-width: 100%;
-        box-sizing: border-box;
+    /* Keep the arrow immediately beside the label */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split::after {
+        margin: 0 !important;
+        vertical-align: middle !important;
+        border-top-color: #8dc642 !important;
     }
 
-    .cjs-site-header .navbar-nav .dropdown-menu .dropdown-item {
-        white-space: normal;
-        overflow-wrap: anywhere;
+    /* No white background when interacting with the arrow */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:hover,
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:focus,
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:active,
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show {
+        background: transparent !important;
+        box-shadow: none !important;
     }
 }
 
-/* Small mobile screens */
-@media (max-width: 575.98px) {
-    .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
-        padding-left: 3px !important;
-        padding-right: 10px !important;
-        min-height: 44px;
-    }
-}
