@@ -3774,4 +3774,51 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+/* FINAL SPACING FIX — CJS and CSS only */
+
+/* Keep each label and arrow tightly grouped */
+.cjs-site-header .navbar-nav .cjs-school-dropdown {
+    margin-right: 0 !important;
+}
+
+.cjs-site-header .navbar-nav .cjs-school-nav-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: max-content !important;
+}
+
+/* Remove the extra space after CJS and CSS */
+.cjs-site-header .navbar-nav
+.cjs-school-nav-row > a.nav-link {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+/* Keep the arrow immediately beside its label */
+.cjs-site-header .navbar-nav
+.cjs-school-nav-row > button.cjs-school-dropdown-toggle {
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 4px 0 3px !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Preserve a comfortable touch target on smaller screens */
+@media (max-width: 1199.98px) {
+    .cjs-site-header .navbar-nav
+    .cjs-school-nav-row > button.cjs-school-dropdown-toggle {
+        min-width: 44px !important;
+        min-height: 44px !important;
+        padding: 0 12px 0 4px !important;
+    }
+}
+
+
 
