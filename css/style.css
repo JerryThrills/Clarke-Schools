@@ -3494,35 +3494,37 @@ h1, h2, h3, h4, h5, h6,
 }
 
 
+
 /* ==========================================================
-   CJS & CSS DROPDOWN FIX
-   Keep each arrow immediately beside its menu label.
-   Preserve all existing header and navigation styling.
+   CJS & CSS DROPDOWNS — RESPONSIVE FIX
+   Desktop | Tablet | Mobile
    ========================================================== */
 
-/* Keep the label and arrow together */
+/* Keep each label and arrow together */
 .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 0 !important;
     width: auto !important;
+    max-width: 100%;
     flex-wrap: nowrap !important;
 }
 
-/* Remove excess space after CJS and CSS labels only */
+/* Main CJS and CSS links */
 .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > a.nav-link {
     flex: 0 0 auto !important;
+    width: auto !important;
     padding-right: 0 !important;
     white-space: nowrap !important;
 }
 
-/* Remove excess space before and after the dropdown arrow */
+/* Dropdown arrow buttons */
 .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
     display: inline-flex !important;
-    flex: 0 0 auto !important;
     align-items: center !important;
     justify-content: center !important;
+    flex: 0 0 auto !important;
 
     padding: 10px 12px 10px 3px !important;
     margin: 0 !important;
@@ -3535,28 +3537,288 @@ h1, h2, h3, h4, h5, h6,
 
     line-height: 1.2 !important;
     white-space: nowrap !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Position the arrow close to the label */
+/* Arrow spacing and appearance */
 .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split::after {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin: 0 !important;
     vertical-align: middle !important;
     border-top-color: #8dc642 !important;
 }
 
-/* Transparent arrow button on hover, focus and click */
+/* Hover and keyboard focus */
 .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:hover,
-.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:focus,
-.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:active,
-.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show {
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:focus-visible {
     background: transparent !important;
     color: #b7d1c8 !important;
-    border: none !important;
     box-shadow: none !important;
 }
 
-/* Preserve the arrow colour when the menu is open */
+/* Dropdown open state */
+.cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show {
+    background: transparent !important;
+    color: #b7d1c8 !important;
+}
+
 .cjs-site-header .navbar-nav .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show::after {
     border-top-color: #b7d1c8 !important;
 }
+
+
+/* ==========================================================
+   FINAL FIX: CJS / CSS ARROW POSITION ON TABLET & MOBILE
+   Keep arrows directly beside labels, like About.
+   ========================================================== */
+
+@media (max-width: 1199.98px) {
+
+    /* Prevent the dropdown row from stretching */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        gap: 0 !important;
+        flex-wrap: nowrap !important;
+    }
+
+    /* CJS and CSS text links */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > a.nav-link {
+        display: inline-flex !important;
+        width: auto !important;
+        flex: 0 0 auto !important;
+        padding-right: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* IMPORTANT: override the mobile width: 100% rule */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
+        display: inline-flex !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        align-self: center !important;
+
+        padding: 10px 12px 10px 3px !important;
+        margin: 0 !important;
+
+        background: transparent !important;
+        color: #8dc642 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    /* Keep the arrow immediately beside the label */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split::after {
+        margin: 0 !important;
+        vertical-align: middle !important;
+        border-top-color: #8dc642 !important;
+    }
+
+    /* No white background when interacting with the arrow */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:hover,
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:focus,
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split:active,
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split.show {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+/* FIX: Restore CJS/CSS dropdown interaction on mobile and tablet */
+@media (max-width: 1199.98px) {
+
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown {
+        position: relative !important;
+    }
+
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex {
+        display: inline-flex !important;
+        width: fit-content !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 0 !important;
+    }
+
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .d-flex > button.dropdown-toggle-split {
+        position: relative !important;
+        z-index: 2 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+    }
+
+    /* Show the submenu when Bootstrap adds .show */
+    .cjs-site-header .navbar-nav
+    .nav-item.dropdown > .dropdown-menu.show {
+        display: block !important;
+        position: static !important;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+}
+
+/* CJS / CSS independent dropdowns */
+.cjs-school-dropdown {
+    position: relative !important;
+}
+
+.cjs-school-nav-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: fit-content !important;
+    max-width: 100%;
+}
+
+.cjs-school-nav-row > a.nav-link {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    padding-right: 0 !important;
+    white-space: nowrap !important;
+}
+
+.cjs-school-dropdown-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 auto !important;
+    padding: 0 12px 0 4px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #8dc642 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.cjs-school-dropdown-toggle::after {
+    display: none !important;
+}
+
+.cjs-school-dropdown-toggle .dropdown-arrow {
+    width: 8px;
+    height: 8px;
+    border-right: 3px solid #8dc642;
+    border-bottom: 3px solid #8dc642;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform .2s ease;
+}
+
+.cjs-school-dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.cjs-school-dropdown .dropdown-menu {
+    display: none;
+}
+
+.cjs-school-dropdown .dropdown-menu.show {
+    display: block !important;
+}
+
+/* Desktop submenu */
+@media (min-width: 1200px) {
+    .cjs-school-dropdown .dropdown-menu {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        min-width: 220px;
+        z-index: 2000;
+    }
+}
+
+/* Tablet and mobile submenu */
+@media (max-width: 1199.98px) {
+    .cjs-school-nav-row {
+        display: inline-flex !important;
+        width: fit-content !important;
+    }
+
+    .cjs-school-dropdown .dropdown-menu {
+        position: static !important;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    .cjs-school-dropdown .dropdown-item {
+        white-space: normal;
+    }
+}
+
+/* FINAL SPACING FIX — CJS and CSS only */
+
+/* Keep each label and arrow tightly grouped */
+.cjs-site-header .navbar-nav .cjs-school-dropdown {
+    margin-right: 0 !important;
+}
+
+.cjs-site-header .navbar-nav .cjs-school-nav-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: max-content !important;
+}
+
+/* Remove the extra space after CJS and CSS */
+.cjs-site-header .navbar-nav
+.cjs-school-nav-row > a.nav-link {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+/* Keep the arrow immediately beside its label */
+.cjs-site-header .navbar-nav
+.cjs-school-nav-row > button.cjs-school-dropdown-toggle {
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 4px 0 3px !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Preserve a comfortable touch target on smaller screens */
+@media (max-width: 1199.98px) {
+    .cjs-site-header .navbar-nav
+    .cjs-school-nav-row > button.cjs-school-dropdown-toggle {
+        min-width: 44px !important;
+        min-height: 44px !important;
+        padding: 0 12px 0 4px !important;
+    }
+}
+
+
+
