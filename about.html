@@ -49,11 +49,146 @@
   <link href="css/style.css" rel="stylesheet" />
 
 
+
   <link rel="canonical" href="https://www.inquirediscoverlearn.com/about.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Clarke Junior School | Mission, Vision & Values">
   <meta name="twitter:description"
     content="Learn about Clarke Junior School in Muyenga, Kampala, our mission, vision and commitment to inspiring lifelong learning through inquiry, discovery and learning.">
+
+    <style>
+      /* Clarke Senior School – About Text Only */
+
+
+/* Clarke Senior School - About Content */
+
+.css-about-content {
+    position: relative;
+    max-width: 760px;
+    padding: 10px 0;
+}
+
+/* Introductory label */
+.css-about-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: #106053;
+    font-family: "Exo", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.css-label-line {
+    display: inline-block;
+    width: 38px;
+    height: 3px;
+    flex-shrink: 0;
+    background: #8dc642;
+    border-radius: 5px;
+}
+
+/* Main heading */
+.css-about-heading {
+    margin-bottom: 25px;
+}
+
+.css-about-heading h2 {
+    margin: 0;
+    color: #173d35;
+    font-family: "Exo", sans-serif;
+    font-size: clamp(30px, 3.2vw, 43px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+}
+
+.css-about-heading h2 span {
+    color: #106053;
+    display: inline;
+}
+
+/* Lime accent below the heading */
+.css-heading-accent {
+    width: 75px;
+    height: 4px;
+    margin-top: 22px;
+    background: #8dc642;
+    border-radius: 5px;
+}
+
+/* Description container */
+.css-about-description {
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid #b7d1c8;
+}
+
+.css-about-description p {
+    margin: 0;
+    color: #505c57;
+    font-family: "Lato", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .css-about-content {
+        max-width: 100%;
+    }
+
+    .css-about-heading h2 {
+        font-size: clamp(29px, 4.5vw, 38px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    .css-about-content {
+        padding: 5px 0;
+    }
+
+    .css-about-label {
+        gap: 9px;
+        margin-bottom: 18px;
+        font-size: 11px;
+        letter-spacing: 1.4px;
+    }
+
+    .css-label-line {
+        width: 27px;
+    }
+
+    .css-about-heading {
+        margin-bottom: 20px;
+    }
+
+    .css-about-heading h2 {
+        font-size: 29px;
+        line-height: 1.4;
+        letter-spacing: -0.4px;
+    }
+
+    .css-heading-accent {
+        width: 58px;
+        margin-top: 17px;
+    }
+
+    .css-about-description {
+        padding-left: 14px;
+    }
+
+    .css-about-description p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+}
+
+    </style>
 </head>
 
 <body id="top">
@@ -259,78 +394,34 @@
   <!-- Modal Search End -->
 
 
-  <!-- Page Header Start -->
-  <div id="main-content" class="container-fluid page-header py-5">
-    <div class="container text-center py-5">
-      <h1 class="display-2 text-white mb-4">About Us</h1>
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb justify-content-center mb-0">
-          <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item"><a href="#">Pages</a></li>
-          <li class="breadcrumb-item text-white" aria-current="page">About Us</li>
-        </ol>
-      </nav>
-    </div>
+ 
+<div class="css-about-content">
+  <div class="css-about-label">
+    <span class="css-label-line"></span>
+    <span>ABOUT CLARKE SENIOR SCHOOL</span>
   </div>
-  <!-- Page Header End -->
 
+  <div class="css-about-heading">
+    <h2>
+      Inspiring Young Minds to Keep
+      <span>Inquiring, Discovering</span>
+      and Learning
+    </h2>
+    <div class="css-heading-accent"></div>
+  </div>
 
-  <!-- About Start -->
-  <div class="container-fluid py-5 about bg-light">
-    <div class="container py-5">
-      <div class="row g-5 align-items-center">
-        <div class="col-lg-5">
-          <div class="video border">
-            <button type="button" class="btn btn-play" data-bs-toggle="modal"
-              data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-bs-target="#videoModal">
-              <span></span>
-            </button>
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
-            About Us</h4>
-          <h2 class="text-dark mb-4 display-5">We Learn Smart Way To Build Bright Future For Your Children</h2>
-          <p class="text-dark mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. the
-            printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the
-            1500s, when an unknown printer Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.
-          </p>
-          <div class="row mb-4">
-            <div class="col-lg-6">
-              <h6 class="mb-3"><i class="fas fa-check-circle me-2"></i>Sport Activites</h6>
-              <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-primary"></i>Outdoor Games</h6>
-              <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-secondary"></i>Nutritious Foods</h6>
-            </div>
-            <div class="col-lg-6">
-              <h6 class="mb-3"><i class="fas fa-check-circle me-2"></i>Highly Secured</h6>
-              <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-primary"></i>Friendly Environment</h6>
-              <h6><i class="fas fa-check-circle me-2 text-secondary"></i>Qualified Teacher</h6>
-            </div>
-          </div>
-          <a href="#" class="btn btn-primary px-5 py-3 btn-border-radius">More Details</a>
-        </div>
-      </div>
-    </div>
+  <div class="css-about-description">
+    <p>
+      Established in 2025, Clarke Senior School builds on the
+      educational foundation established at Clarke Junior School,
+      encouraging students to continue inquiring, discovering and
+      learning as they grow. We nurture curiosity, critical thinking,
+      independence and a lifelong love of learning, equipping students
+      with the knowledge, skills and character to navigate future
+      opportunities and challenges.
+    </p>
   </div>
-  <!-- Modal Video -->
-  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content rounded-0">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Youtube Video</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <!-- 16:9 aspect ratio -->
-          <div class="ratio ratio-16x9">
-            <iframe class="embed-responsive-item" src="" id="video" allowfullscreen allowscriptaccess="always"
-              allow="autoplay"></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- About End -->
+</div>
 
 
   <!-- Footer Start -->
