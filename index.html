@@ -118,14 +118,12 @@
 /* Smooth image appearance */
 .cjs-mv-image-main img,
 .program-img img,
-.blog-img img,
-.team-item > img {
+.blog-img img> img {
     transition: transform 0.7s ease;
 }
 
 .program-item:hover .program-img img,
-.blog-item:hover .blog-img img,
-.team-item:hover > img {
+.blog-item:hover .blog-img img > img {
     transform: scale(1.035);
 }
 
@@ -134,8 +132,7 @@
     .motion-reveal,
     .cjs-mv-image-main img,
     .program-img img,
-    .blog-img img,
-    .team-item > img {
+    .blog-img img > img {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
@@ -3179,15 +3176,15 @@ document.addEventListener("DOMContentLoaded", function () {
         },
 
         // Team section
-        {
-            selector: ".team .mx-auto",
-            animation: "motion-fade-up"
-        },
-        {
-            selector: ".team-item-wrapper",
-            animation: "motion-fade-up",
-            stagger: 120
-        },
+        // {
+        //     selector: ".team .mx-auto",
+        //     animation: "motion-fade-up"
+        // },
+        // {
+        //     selector: ".team-item-wrapper",
+        //     animation: "motion-fade-up",
+        //     stagger: 120
+        // },
 
         // General section headings
         {
