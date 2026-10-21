@@ -73,6 +73,124 @@
       /* =========================================================
    CJS CONTACT PAGE
    ========================================================= */
+   
+/* ==========================================
+   CJS CONTACT PAGE — SLOW SCROLL ANIMATIONS
+   ========================================== */
+
+.cjs-contact-reveal {
+    opacity: 0;
+    transform: translate3d(0, 55px, 0);
+    transition:
+        opacity 1200ms ease,
+        transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--cjs-contact-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+/* Slide in from different directions */
+.cjs-contact-reveal.cjs-contact-from-left {
+    transform: translate3d(-65px, 0, 0);
+}
+
+.cjs-contact-reveal.cjs-contact-from-right {
+    transform: translate3d(65px, 0, 0);
+}
+
+.cjs-contact-reveal.cjs-contact-from-top {
+    transform: translate3d(0, -45px, 0);
+}
+
+.cjs-contact-reveal.cjs-contact-from-bottom {
+    transform: translate3d(0, 55px, 0);
+}
+
+.cjs-contact-reveal.cjs-contact-zoom {
+    transform: scale(0.94);
+}
+
+/* Visible state */
+.cjs-contact-reveal.cjs-contact-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Gentle hover effects for contact cards */
+.cjs-contact-card {
+    transition:
+        transform 350ms ease,
+        box-shadow 350ms ease;
+}
+
+.cjs-contact-card:hover {
+    transform: translateY(-6px);
+}
+
+.cjs-contact-card-icon {
+    transition: transform 350ms ease;
+}
+
+.cjs-contact-card:hover .cjs-contact-card-icon {
+    transform: scale(1.08);
+}
+
+/* Form interaction */
+.cjs-contact-form-card {
+    transition: box-shadow 350ms ease;
+}
+
+.cjs-contact-form-card:focus-within {
+    box-shadow: 0 16px 40px rgba(16, 96, 83, 0.10);
+}
+
+/* Location map */
+.cjs-map-container {
+    overflow: hidden;
+}
+
+.cjs-map-container iframe {
+    transition: filter 500ms ease;
+}
+
+.cjs-map-container:hover iframe {
+    filter: saturate(1.08);
+}
+
+/* CTA button arrow movement */
+.cjs-contact-card-link i,
+.cjs-contact-cta-buttons a i {
+    transition: transform 300ms ease;
+}
+
+.cjs-contact-card-link:hover i {
+    transform: translateX(5px);
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-contact-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+
+    .cjs-contact-card,
+    .cjs-contact-card-icon,
+    .cjs-contact-form-card,
+    .cjs-map-container iframe,
+    .cjs-contact-card-link i,
+    .cjs-contact-cta-buttons a i {
+        transition: none !important;
+    }
+
+    .cjs-contact-card:hover,
+    .cjs-contact-card:hover .cjs-contact-card-icon,
+    .cjs-contact-card-link:hover i {
+        transform: none !important;
+    }
+}
+
 
       /* =========================================
    CJS CONTACT HERO
@@ -2192,6 +2310,118 @@
           }
         });
       });
+      
+/* ==========================================
+   CJS CONTACT PAGE — SLOW SCROLL REVEALS
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const contactPage = document.querySelector(
+        ".cjs-contact-options, .cjs-contact-form-section, .cjs-school-location, .cjs-contact-cta"
+    );
+
+    if (!contactPage) return;
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Keep all content visible if animation is unnecessary
+    // or IntersectionObserver is unsupported.
+    if (
+        prefersReducedMotion ||
+        !("IntersectionObserver" in window)
+    ) {
+        return;
+    }
+
+    const animatedElements = new Set();
+
+    function reveal(selector, direction, stagger = 0) {
+        document.querySelectorAll(selector).forEach(function (element, index) {
+            if (animatedElements.has(element)) return;
+
+            animatedElements.add(element);
+
+            element.classList.add(
+                "cjs-contact-reveal",
+                direction
+            );
+
+            if (stagger > 0) {
+                element.style.setProperty(
+                    "--cjs-contact-delay",
+                    Math.min(index * stagger, 700) + "ms"
+                );
+            }
+        });
+    }
+
+    // 1. Contact options heading and cards
+    reveal(
+        ".cjs-contact-options .text-center.mx-auto",
+        "cjs-contact-from-top"
+    );
+
+    reveal(
+        ".cjs-contact-options .cjs-contact-card",
+        "cjs-contact-zoom",
+        180
+    );
+
+    // 2. Contact introduction and quotation
+    reveal(
+        ".cjs-contact-intro",
+        "cjs-contact-from-left"
+    );
+
+    // 3. Contact form — slides in from the right
+    reveal(
+        ".cjs-contact-form-card",
+        "cjs-contact-from-right"
+    );
+
+    // 4. School location and directions
+    reveal(
+        ".cjs-map-container",
+        "cjs-contact-from-left"
+    );
+
+    reveal(
+        ".cjs-location-content",
+        "cjs-contact-from-right"
+    );
+
+    // 5. Final call-to-action
+    reveal(
+        ".cjs-contact-cta .col-lg-9",
+        "cjs-contact-from-bottom"
+    );
+
+    // Reveal elements as users approach each section.
+    const observer = new IntersectionObserver(
+        function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add(
+                    "cjs-contact-visible"
+                );
+
+                currentObserver.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -45px 0px"
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
+
    
     </script>
   </body>

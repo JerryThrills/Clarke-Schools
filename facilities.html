@@ -40,6 +40,152 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"Our Facilities | Clarke Junior & Clarke Senior School","url":"https://www.inquirediscoverlearn.com/facilities.html","description":"Facilities and learning spaces supporting students at Clarke Junior School and Clarke Senior School in Muyenga, Kampala.","isPartOf":{"@type":"WebSite","name":"Clarke Junior School","url":"https://www.inquirediscoverlearn.com/"},"about":{"@type":"EducationalOrganization","name":"Clarke Junior School","url":"https://www.inquirediscoverlearn.com/"}}
   </script>
+  <style>
+    
+/* ==========================================
+   CJS FACILITIES PAGE — SCROLL ANIMATIONS
+   ========================================== */
+
+.cjs-facilities-reveal {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition:
+        opacity 750ms ease,
+        transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--cjs-facility-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.cjs-facilities-reveal.cjs-facilities-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Directional entrance effects */
+.cjs-facilities-from-left {
+    transform: translate3d(-42px, 0, 0);
+}
+
+.cjs-facilities-from-right {
+    transform: translate3d(42px, 0, 0);
+}
+
+.cjs-facilities-from-top {
+    transform: translate3d(0, -25px, 0);
+}
+
+.cjs-facilities-from-bottom {
+    transform: translate3d(0, 32px, 0);
+}
+
+.cjs-facilities-zoom {
+    transform: scale(0.95);
+}
+
+/* Facility overview cards */
+.cjs-facility-card,
+.cjs-extra-facility-card {
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.cjs-facility-card:hover,
+.cjs-extra-facility-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Facility icons */
+.cjs-facility-icon,
+.cjs-extra-facility-icon {
+    transition: transform 300ms ease;
+}
+
+.cjs-facility-card:hover .cjs-facility-icon,
+.cjs-extra-facility-card:hover .cjs-extra-facility-icon {
+    transform: scale(1.08);
+}
+
+/* Detail-section images */
+.cjs-facilities-photo-grid img,
+.cjs-facilities-feature-image img,
+.cjs-facilities-photo-stack img {
+    transition: transform 600ms ease;
+}
+
+.cjs-facilities-photo-grid:hover img,
+.cjs-facilities-feature-image:hover img,
+.cjs-facilities-photo-stack:hover img {
+    transform: scale(1.025);
+}
+
+/* Gallery photo hover effect */
+.cjs-facilities-gallery .cjs-gallery-trigger {
+    display: block;
+    overflow: hidden;
+}
+
+.cjs-facilities-gallery .cjs-gallery-trigger img {
+    transition:
+        transform 450ms ease,
+        filter 450ms ease;
+}
+
+.cjs-facilities-gallery .cjs-gallery-trigger:hover img {
+    transform: scale(1.055);
+    filter: brightness(0.92);
+}
+
+/* Links in facility cards */
+.cjs-facility-card a {
+    transition: color 250ms ease;
+}
+
+.cjs-facility-card a i {
+    display: inline-block;
+    transition: transform 250ms ease;
+}
+
+.cjs-facility-card a:hover i {
+    transform: translateX(5px);
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-facilities-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+
+    .cjs-facility-card,
+    .cjs-extra-facility-card,
+    .cjs-facility-icon,
+    .cjs-extra-facility-icon,
+    .cjs-facilities-photo-grid img,
+    .cjs-facilities-feature-image img,
+    .cjs-facilities-photo-stack img,
+    .cjs-facilities-gallery .cjs-gallery-trigger img,
+    .cjs-facility-card a,
+    .cjs-facility-card a i {
+        transition: none !important;
+    }
+
+    .cjs-facility-card:hover,
+    .cjs-extra-facility-card:hover,
+    .cjs-facility-card:hover .cjs-facility-icon,
+    .cjs-extra-facility-card:hover .cjs-extra-facility-icon,
+    .cjs-facilities-photo-grid:hover img,
+    .cjs-facilities-feature-image:hover img,
+    .cjs-facilities-photo-stack:hover img,
+    .cjs-facilities-gallery .cjs-gallery-trigger:hover img,
+    .cjs-facility-card a:hover i {
+        transform: none !important;
+    }
+}
+
+  </style>
 </head>
 
 <body id="top">
@@ -1107,6 +1253,175 @@
         }
       });
     });
+    
+/* ==========================================
+   CJS FACILITIES PAGE — SCROLL REVEAL
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const page = document.querySelector(".cjs-facilities-overview");
+
+    // Run only on the facilities page.
+    if (!page) return;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Keep all content visible if animations are unavailable
+    // or the visitor prefers reduced motion.
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        return;
+    }
+
+    const animatedElements = new Set();
+
+    function addReveal(selector, direction, stagger = 0) {
+        document.querySelectorAll(selector).forEach(function (element, index) {
+            if (animatedElements.has(element)) return;
+
+            animatedElements.add(element);
+
+            element.classList.add(
+                "cjs-facilities-reveal",
+                direction
+            );
+
+            if (stagger > 0) {
+                element.style.setProperty(
+                    "--cjs-facility-delay",
+                    Math.min(index * stagger, 500) + "ms"
+                );
+            }
+        });
+    }
+
+    // Overview heading and introduction
+    addReveal(
+        ".cjs-facilities-overview .cjs-facilities-heading",
+        "cjs-facilities-from-top"
+    );
+
+    // Main facility cards
+    addReveal(
+        ".cjs-facilities-overview .cjs-facility-card",
+        "cjs-facilities-zoom",
+        90
+    );
+
+    // Detail sections: alternate image and text directions
+    addReveal(
+        "#learning-spaces .cjs-facilities-photo-grid",
+        "cjs-facilities-from-left"
+    );
+    addReveal(
+        "#learning-spaces .col-lg-6:last-child",
+        "cjs-facilities-from-right"
+    );
+
+    addReveal(
+        "#outdoor-spaces .cjs-facilities-feature-image",
+        "cjs-facilities-from-right"
+    );
+    addReveal(
+        "#outdoor-spaces .col-lg-6:last-child",
+        "cjs-facilities-from-left"
+    );
+
+    addReveal(
+        "#technology .cjs-facilities-tech-card",
+        "cjs-facilities-from-left"
+    );
+    addReveal(
+        "#technology .col-lg-7",
+        "cjs-facilities-from-right"
+    );
+
+    addReveal(
+        "#arts .cjs-facilities-photo-stack",
+        "cjs-facilities-from-left"
+    );
+    addReveal(
+        "#arts .col-lg-6:last-child",
+        "cjs-facilities-from-right"
+    );
+
+    addReveal(
+        "#sports .cjs-facilities-sport-card",
+        "cjs-facilities-from-right"
+    );
+    addReveal(
+        "#sports .col-lg-6:last-child",
+        "cjs-facilities-from-left"
+    );
+
+    // Student life: heading and three cards
+    addReveal(
+        "#student-life-facilities .cjs-facilities-heading",
+        "cjs-facilities-from-top"
+    );
+    addReveal(
+        "#student-life-facilities .cjs-extra-facility-card",
+        "cjs-facilities-zoom",
+        110
+    );
+
+    // Care, health and safety
+    addReveal(
+        "#care-safety .cjs-facilities-care-card",
+        "cjs-facilities-from-left"
+    );
+    addReveal(
+        "#care-safety .col-lg-7",
+        "cjs-facilities-from-right"
+    );
+
+    // Gallery heading and images
+    addReveal(
+        ".cjs-facilities-gallery-section .cjs-facilities-heading",
+        "cjs-facilities-from-top"
+    );
+    addReveal(
+        "#facilitiesGallery > div",
+        "cjs-facilities-from-bottom",
+        65
+    );
+
+    // Final contact call-to-action
+    addReveal(
+        ".cjs-facilities-cta .col-lg-8",
+        "cjs-facilities-from-left"
+    );
+    addReveal(
+        ".cjs-facilities-cta .col-lg-4",
+        "cjs-facilities-from-right"
+    );
+
+    // Reveal elements when they enter the viewport.
+    const observer = new IntersectionObserver(
+        function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(
+                        "cjs-facilities-visible"
+                    );
+
+                    // Animate each element only once.
+                    currentObserver.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
+
   </script>
 </body>
 

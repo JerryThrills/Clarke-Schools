@@ -514,6 +514,76 @@
           text-align: center;
         }
       }
+      
+/* =========================================
+   CLARKE SENIOR SCHOOL
+   Scroll-triggered reveal animations
+========================================= */
+
+.css-scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 35px, 0);
+    transition:
+        opacity 750ms ease,
+        transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--css-reveal-delay, 0ms);
+}
+
+/* Reveal from different directions */
+.css-reveal-up {
+    transform: translate3d(0, 35px, 0);
+}
+
+.css-reveal-left {
+    transform: translate3d(-45px, 0, 0);
+}
+
+.css-reveal-right {
+    transform: translate3d(45px, 0, 0);
+}
+
+.css-reveal-down {
+    transform: translate3d(0, -30px, 0);
+}
+
+.css-reveal-zoom {
+    transform: scale(0.95);
+}
+
+/* Activated when the element enters the viewport */
+.css-scroll-reveal.css-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle image hover effect */
+.container-fluid img {
+    transition: transform 650ms ease;
+}
+
+.container-fluid .overflow-hidden:hover img,
+.container-fluid .img-border-radius:hover img {
+    transform: scale(1.025);
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .css-scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .container-fluid img {
+        transition: none !important;
+    }
+
+    .container-fluid .overflow-hidden:hover img,
+    .container-fluid .img-border-radius:hover img {
+        transform: none !important;
+    }
+}
+
     </style>
     <link
       rel="canonical"
@@ -2552,6 +2622,137 @@
           }
         });
       });
+      
+/* =========================================
+   CLARKE SENIOR SCHOOL
+   Scroll reveal controller
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Keep all content visible when animations are unavailable.
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        return;
+    }
+
+    const pageSections = document.querySelectorAll(
+        "section.container-fluid, " +
+        ".container-fluid.team, " +
+        ".container-fluid.testimonial"
+    );
+
+    const animatedElements = new Set();
+
+    function addReveal(element, direction, delay = 0) {
+        if (!element || animatedElements.has(element)) {
+            return;
+        }
+
+        animatedElements.add(element);
+
+        element.classList.add(
+            "css-scroll-reveal",
+            direction
+        );
+
+        if (delay > 0) {
+            element.style.setProperty(
+                "--css-reveal-delay",
+                delay + "ms"
+            );
+        }
+    }
+
+    pageSections.forEach(function (section, sectionIndex) {
+        const container = section.querySelector(
+            ":scope > .container"
+        );
+
+        if (!container) {
+            return;
+        }
+
+        // Section headings enter from above.
+        const heading = container.querySelector(
+            ":scope > .mx-auto"
+        );
+
+        if (heading) {
+            addReveal(heading, "css-reveal-down");
+        }
+
+        // Animate the main columns without changing their layout.
+        const mainColumns = container.querySelectorAll(
+            ":scope > .row > [class*='col-']"
+        );
+
+        mainColumns.forEach(function (column, index) {
+            const direction = index % 2 === 0
+                ? "css-reveal-left"
+                : "css-reveal-right";
+
+            addReveal(column, direction, index * 120);
+        });
+
+        // Reveal full-width feature panels and callouts.
+        const fullWidthPanels = container.querySelectorAll(
+            ":scope > .row > .col-12 > div, " +
+            ":scope > .row.mt-5 > .col-12 > div"
+        );
+
+        fullWidthPanels.forEach(function (panel) {
+            addReveal(panel, "css-reveal-up");
+        });
+
+        // Reveal the team and commitment carousels as a whole.
+        const carousel = container.querySelector(
+            ":scope > .owl-carousel"
+        );
+
+        if (carousel) {
+            addReveal(carousel, "css-reveal-up");
+        }
+
+        // Stagger the curriculum feature cards.
+        const curriculumCards = section.querySelectorAll(
+            ".row.g-3 > [class*='col-'] > div"
+        );
+
+        curriculumCards.forEach(function (card, index) {
+            addReveal(
+                card,
+                "css-reveal-up",
+                Math.min(index * 110, 330)
+            );
+        });
+    });
+
+    // Reveal content only when it approaches the viewport.
+    const observer = new IntersectionObserver(
+        function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("css-revealed");
+
+                    // Animate once, rather than replaying on every scroll.
+                    currentObserver.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
+
     </script>
   </body>
 </html>
