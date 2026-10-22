@@ -63,6 +63,33 @@
     <meta name="twitter:title" content="News & Updates | Clarke Junior School">
     <meta name="twitter:description" content="Read news, school updates and insights from Clarke Junior School in Muyenga, Kampala.">
 <style>
+  .cjs-admissions-image {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Stack the images in the same position */
+.cjs-admissions-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  transition: opacity 2.5s ease-in-out;
+  pointer-events: none;
+}
+
+/* The first image determines the container height */
+.cjs-admissions-image img:first-child {
+  position: relative;
+  opacity: 1;
+}
+
+/* Show whichever image is active */
+.cjs-admissions-image img.is-active {
+  opacity: 1;
+}
   /* ==========================================
    CJS ADMISSIONS & ORIENTATION ANIMATIONS
 ========================================== */
@@ -989,15 +1016,30 @@
           <div class="col-lg-6 order-1 order-lg-2">
             <div class="cjs-admissions-image-wrapper">
               <div class="cjs-admissions-image">
-                <img
-                  src="https://www.inquirediscoverlearn.com/images/site-images/cjs-students-drawing.jpg"
-                  alt="Clarke Junior School students learning"
-                  class="img-fluid"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+  <img
+    src="https://www.inquirediscoverlearn.com/images/site-images/cjs-students-drawing.jpg"
+    alt="Clarke Junior School students learning"
+    class="img-fluid"
+    loading="lazy"
+    decoding="async"
+  />
 
+  <img
+    src="img/school images/fire-drill-end-2.jpg"
+    alt="Clarke Junior School students learning"
+    class="img-fluid"
+    loading="lazy"
+    decoding="async"
+  />
+
+  <img
+    src="img/school images/CSS-Swimming-Pool-2.jpg"
+    alt="Clarke Junior School students learning"
+    class="img-fluid"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
               <div class="cjs-admissions-image-accent"></div>
 
               <div class="cjs-admissions-image-badge">
@@ -1582,6 +1624,37 @@
     animatedElements.forEach(function (element) {
         observer.observe(element);
     });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  const container = document.querySelector(".cjs-admissions-image");
+
+  if (!container) {
+    console.error("Admissions image container not found.");
+    return;
+  }
+
+  const images = container.querySelectorAll("img");
+
+  if (images.length < 2) {
+    console.warn("Add at least two images to enable the slideshow.");
+    return;
+  }
+
+  let currentIndex = 0;
+
+  // Initialize slideshow
+  images.forEach((image, index) => {
+    image.classList.toggle("is-active", index === 0);
+  });
+
+  // Change image every 4 seconds
+  window.setInterval(() => {
+    images[currentIndex].classList.remove("is-active");
+
+    currentIndex = (currentIndex + 1) % images.length;
+
+    images[currentIndex].classList.add("is-active");
+  }, 7000);
 });
     </script>
     </body>
