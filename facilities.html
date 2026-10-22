@@ -43,6 +43,309 @@
   <style>
     
 /* ==========================================
+   STUDENT LIFE FACILITIES — IMAGE CARDS
+========================================== */
+
+.cjs-student-life-grid {
+    align-items: stretch;
+}
+
+.cjs-student-facility-card {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    transition:
+        transform 350ms ease,
+        box-shadow 350ms ease;
+}
+
+.cjs-student-facility-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.cjs-facility-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e9efec;
+}
+
+.cjs-facility-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms ease;
+}
+
+.cjs-student-facility-card:hover .cjs-facility-image img {
+    transform: scale(1.06);
+}
+
+.cjs-facility-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+}
+
+.cjs-facility-image-label {
+    position: absolute;
+    z-index: 1;
+    left: 18px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.cjs-facility-card-body {
+    padding: 24px;
+}
+
+.cjs-extra-facility-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cjs-extra-facility-card h3 {
+    line-height: 1.3;
+}
+
+.cjs-extra-facility-card ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.cjs-extra-facility-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cjs-extra-facility-card li i {
+    flex: 0 0 auto;
+    margin-top: 5px;
+}
+
+/* Boarding visual */
+.cjs-boarding-visual {
+    min-height: 230px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    color: #fff;
+    background:
+        linear-gradient(145deg, rgba(10, 63, 55, 0.96), rgba(16, 96, 83, 0.84));
+}
+
+.cjs-boarding-visual-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.cjs-boarding-visual > span {
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.cjs-boarding-visual h3 {
+    margin: 0;
+    color: #fff;
+}
+
+/* Link to the video tour */
+.cjs-boarding-tour-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(16, 96, 83, 0.18);
+    color: #106053;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cjs-boarding-tour-link i {
+    transition: transform 250ms ease;
+}
+
+.cjs-boarding-tour-link:hover i {
+    transform: translateX(5px);
+}
+
+/* ==========================================
+   RESPONSIVE YOUTUBE TOUR
+========================================== */
+
+.cjs-school-tour {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 60px);
+    margin-top: 70px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 20px;
+    background: #f4f8f6;
+}
+
+.cjs-school-tour-content {
+    min-width: 0;
+}
+
+.cjs-school-tour-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: #106053;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cjs-school-tour-eyebrow i {
+    font-size: 1.2rem;
+}
+
+.cjs-school-tour-content h2 {
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.cjs-school-tour-content > p {
+    line-height: 1.8;
+}
+
+.cjs-school-tour-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 0.92rem;
+}
+
+.cjs-school-tour-note i {
+    margin-top: 4px;
+    color: #106053;
+}
+
+.cjs-school-tour-video {
+    min-width: 0;
+}
+
+.cjs-school-tour-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #10211e;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.13);
+}
+
+.cjs-school-tour-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.cjs-school-tour-caption {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 14px 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.cjs-school-tour-caption i {
+    color: #b42318;
+    font-size: 1.15rem;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .cjs-school-tour {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 50px;
+    }
+
+    .cjs-school-tour-content {
+        max-width: 720px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    .cjs-facility-card-body {
+        padding: 20px;
+    }
+
+    .cjs-facility-image {
+        aspect-ratio: 16 / 11;
+    }
+
+    .cjs-school-tour {
+        margin-top: 36px;
+        padding: 22px 16px;
+        border-radius: 14px;
+    }
+
+    .cjs-school-tour-content h2 {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+
+    .cjs-school-tour-video-frame {
+        border-radius: 9px;
+    }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-student-facility-card,
+    .cjs-facility-image img,
+    .cjs-boarding-tour-link i {
+        transition: none !important;
+    }
+
+    .cjs-student-facility-card:hover,
+    .cjs-student-facility-card:hover .cjs-facility-image img,
+    .cjs-boarding-tour-link:hover i {
+        transform: none !important;
+    }
+}
+
+    
+/* ==========================================
    CJS FACILITIES PAGE — SCROLL ANIMATIONS
    ========================================== */
 
@@ -620,62 +923,218 @@
       </div>
     </section>
 
-    <section id="student-life-facilities"
-      class="cjs-facilities-section cjs-facilities-detail cjs-facilities-student-life"
-      aria-labelledby="student-life-title">
-      <div class="container">
-        <div class="cjs-facilities-heading">
-          <span>Student life beyond the classroom</span>
-          <h2 id="student-life-title">Swimming Pool, Basketball &amp; Boarding</h2>
-          <p>Facilities that add to the wider school experience, giving students opportunities to stay active, build
-            independence and develop strong relationships with others.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <article class="cjs-extra-facility-card">
-              <div class="cjs-extra-facility-icon"><i class="fas fa-swimming-pool" aria-hidden="true"></i></div>
+    
+<!-- =========================================================
+     STUDENT LIFE FACILITIES
+========================================================= -->
+
+<section
+  id="student-life-facilities"
+  class="cjs-facilities-section cjs-facilities-detail cjs-facilities-student-life"
+  aria-labelledby="student-life-title"
+>
+  <div class="container">
+
+    <!-- Section Heading -->
+    <div class="cjs-facilities-heading text-center">
+      <span>Student life beyond the classroom</span>
+      <h2 id="student-life-title">
+        Swimming Pool, Basketball &amp; Boarding
+      </h2>
+      <p>
+        Facilities that enrich the school experience, helping students
+        stay active, build independence and develop meaningful relationships.
+      </p>
+    </div>
+
+    <!-- Facility Cards -->
+    <div class="row g-4 cjs-student-life-grid">
+
+      <!-- Swimming Pool -->
+      <div class="col-md-6 col-lg-4">
+        <article class="cjs-extra-facility-card cjs-student-facility-card">
+
+          <div class="cjs-facility-image">
+            <img
+              src="img/school images/Facilities-Swimming-Pool-3.jpg"
+              alt="Swimming pool at Clarke Senior School"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="cjs-facility-image-label">
+              <i class="fas fa-swimming-pool" aria-hidden="true"></i>
+              Swimming
+            </span>
+          </div>
+
+          <div class="cjs-facility-card-body">
+            <div class="cjs-extra-facility-card-top">
+              <div class="cjs-extra-facility-icon">
+                <i class="fas fa-swimming-pool" aria-hidden="true"></i>
+              </div>
               <span class="cjs-extra-facility-number">01</span>
-              <h3>Swimming Pool</h3>
-              <p>The swimming pool gives children an opportunity to build water confidence, practise swimming skills and
-                enjoy an active experience in a supervised school setting.</p>
-              <ul>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Swimming and water-confidence activities</li>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Age-appropriate participation</li>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Active learning and wellbeing</li>
-              </ul>
-            </article>
+            </div>
+
+            <h3>Swimming Pool</h3>
+
+            <p>
+              The swimming pool gives students opportunities to build water
+              confidence, practise swimming skills and enjoy an active
+              experience in a supervised school setting.
+            </p>
+
+            <ul>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Swimming and water-confidence activities</li>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Age-appropriate participation</li>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Active learning and wellbeing</li>
+            </ul>
           </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="cjs-extra-facility-card cjs-extra-facility-card-featured">
-              <div class="cjs-extra-facility-icon"><i class="fas fa-basketball-ball" aria-hidden="true"></i></div>
-              <span class="cjs-extra-facility-number">02</span>
-              <h3>Basketball Court</h3>
-              <p>The basketball facility gives students a practical way to develop coordination, teamwork, discipline
-                and confidence while enjoying sport.</p>
-              <ul>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Ball skills and movement</li>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Teamwork and friendly competition</li>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Fitness and active participation</li>
-              </ul>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <article class="cjs-extra-facility-card">
-              <div class="cjs-extra-facility-icon"><i class="fas fa-bed" aria-hidden="true"></i></div>
-              <span class="cjs-extra-facility-number">03</span>
-              <h3>Boarding &amp; Dormitories</h3>
-              <p>Boarding dormitories provide boarding students with a residential environment where routines,
-                responsibility, community and personal development can grow together.</p>
-              <ul>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Dedicated boarding accommodation</li>
-                <li><i class="fas fa-check" aria-hidden="true"></i> Structured daily routines</li>
-                <li><i class="fas fa-check" aria-hidden="true"></i> A supportive residential community</li>
-              </ul>
-            </article>
-          </div>
-        </div>
+
+        </article>
       </div>
-    </section>
+
+      <!-- Basketball Court -->
+      <div class="col-md-6 col-lg-4">
+        <article class="cjs-extra-facility-card cjs-student-facility-card cjs-extra-facility-card-featured">
+
+          <div class="cjs-facility-image">
+            <img
+              src="img/school images/BasketBall.jpeg"
+              alt="Basketball court at Clarke Senior School"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="cjs-facility-image-label">
+              <i class="fas fa-basketball-ball" aria-hidden="true"></i>
+              Basketball
+            </span>
+          </div>
+
+          <div class="cjs-facility-card-body">
+            <div class="cjs-extra-facility-card-top">
+              <div class="cjs-extra-facility-icon">
+                <i class="fas fa-basketball-ball" aria-hidden="true"></i>
+              </div>
+              <span class="cjs-extra-facility-number">02</span>
+            </div>
+
+            <h3>Basketball Court</h3>
+
+            <p>
+              The basketball facility gives students a practical way to
+              develop coordination, teamwork, discipline and confidence
+              while enjoying sport.
+            </p>
+
+            <ul>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Ball skills and movement</li>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Teamwork and friendly competition</li>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Fitness and active participation</li>
+            </ul>
+          </div>
+
+        </article>
+      </div>
+
+      <!-- Boarding -->
+      <div class="col-md-6 col-lg-4">
+        <article class="cjs-extra-facility-card cjs-student-facility-card cjs-boarding-card">
+
+          <div class="cjs-boarding-visual">
+            <div class="cjs-boarding-visual-icon">
+              <i class="fas fa-bed" aria-hidden="true"></i>
+            </div>
+            <span>Life at Clarke</span>
+            <h3>Boarding &amp; Dormitories</h3>
+          </div>
+
+          <div class="cjs-facility-card-body">
+            <div class="cjs-extra-facility-card-top">
+              <div class="cjs-extra-facility-icon">
+                <i class="fas fa-home" aria-hidden="true"></i>
+              </div>
+              <span class="cjs-extra-facility-number">03</span>
+            </div>
+
+            <p>
+              Boarding provides students with a residential environment
+              where routines, responsibility, community and personal
+              development can grow together.
+            </p>
+
+            <ul>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Boarding accommodation</li>
+              <li><i class="fas fa-check" aria-hidden="true"></i> Structured daily routines</li>
+              <li><i class="fas fa-check" aria-hidden="true"></i> A supportive residential community</li>
+            </ul>
+
+            <a href="#cjs-boarding-tour" class="cjs-boarding-tour-link">
+              <span>Explore the school tour</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+        </article>
+      </div>
+
+    </div>
+
+   
+<!-- YouTube Boarding / School Tour -->
+<div id="cjs-boarding-tour" class="cjs-school-tour">
+
+  <div class="cjs-school-tour-content">
+    <span class="cjs-school-tour-eyebrow">
+      <i class="fas fa-play-circle" aria-hidden="true"></i>
+      Explore Clarke
+    </span>
+
+    <h2>Take a Virtual School Tour</h2>
+
+    <p>
+      Discover the school environment and get a closer look at life
+      beyond the classroom through our video tour.
+    </p>
+
+    <div class="cjs-school-tour-note">
+      <i class="fas fa-info-circle" aria-hidden="true"></i>
+      <span>Watch the video below to explore the school.</span>
+    </div>
+  </div>
+
+  <div class="cjs-school-tour-video">
+    <div class="cjs-school-tour-video-frame">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/qrNmm3rqHiM"
+        title="Clarke Senior School virtual tour"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p class="cjs-school-tour-caption">
+      <i class="fab fa-youtube" aria-hidden="true"></i>
+      Clarke Senior School — Virtual Tour
+    </p>
+
+    <p class="cjs-school-tour-fallback">
+      Having trouble playing the video?
+      <a
+        href="https://www.youtube.com/shorts/qrNmm3rqHiM"
+        target="_blank"
+        rel="noopener noreferrer">
+        Watch it directly on YouTube
+      </a>.
+    </p>
+  </div>
+
+</div>
+
+
+  </div>
+</section>
 
     <section id="care-safety" class="cjs-facilities-section cjs-facilities-detail">
       <div class="container">

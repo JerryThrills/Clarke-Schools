@@ -75,6 +75,55 @@
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
     <style>
+      
+/* Fix quotation icon overlapping headings in the Commitment Carousel */
+.testimonial-carousel .testimonial-item .p-4.position-relative
+  > .fa-quote-right {
+  top: 15px !important;
+  right: 15px !important;
+  font-size: 1.6rem;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Reserve space for the quotation icon without changing the layout */
+.testimonial-carousel .testimonial-item .p-4.position-relative
+  > .d-flex.align-items-center {
+  padding-right: 38px;
+  min-width: 0;
+}
+
+/* Allow long commitment headings to wrap cleanly */
+.testimonial-carousel .testimonial-item h4 {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+/* Prevent the text column from forcing content beyond the card */
+.testimonial-carousel .testimonial-item .d-flex.align-items-center > .ms-4 {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Keep the cards comfortable on smaller screens */
+@media (max-width: 576px) {
+  .testimonial-carousel .testimonial-item .p-4.position-relative
+    > .d-flex.align-items-center {
+    padding-right: 30px;
+  }
+
+  .testimonial-carousel .testimonial-item .p-4.position-relative
+    > .fa-quote-right {
+    font-size: 1.35rem;
+  }
+
+  .testimonial-carousel .testimonial-item h4 {
+    font-size: 1.1rem;
+  }
+}
+
       /* =========================================
    CJS MISSION & VISION SECTION
    ========================================= */

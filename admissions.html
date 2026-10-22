@@ -83,74 +83,72 @@
       content="Find admissions information for Clarke Junior School and Clarke Senior School, including application steps, requirements and scholarships."
     />
     <style>
-      
-/* ==========================================
+      /* ==========================================
    CLARKE SCHOOLS — ADMISSIONS PAGE REVEALS
 ========================================== */
 
-.cjs-admission-reveal {
-    opacity: 0;
-    transform: translate3d(0, 32px, 0);
-    transition:
-        opacity 750ms ease,
-        transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--admission-reveal-delay, 0ms);
-}
+      .cjs-admission-reveal {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+        transition:
+          opacity 750ms ease,
+          transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--admission-reveal-delay, 0ms);
+      }
 
-.cjs-admission-from-left {
-    transform: translate3d(-42px, 0, 0);
-}
+      .cjs-admission-from-left {
+        transform: translate3d(-42px, 0, 0);
+      }
 
-.cjs-admission-from-right {
-    transform: translate3d(42px, 0, 0);
-}
+      .cjs-admission-from-right {
+        transform: translate3d(42px, 0, 0);
+      }
 
-.cjs-admission-from-top {
-    transform: translate3d(0, -28px, 0);
-}
+      .cjs-admission-from-top {
+        transform: translate3d(0, -28px, 0);
+      }
 
-.cjs-admission-from-bottom {
-    transform: translate3d(0, 32px, 0);
-}
+      .cjs-admission-from-bottom {
+        transform: translate3d(0, 32px, 0);
+      }
 
-.cjs-admission-zoom {
-    transform: scale(0.96);
-}
+      .cjs-admission-zoom {
+        transform: scale(0.96);
+      }
 
-/* Content becomes visible when it reaches the viewport */
-.cjs-admission-reveal.cjs-admission-visible {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-}
+      /* Content becomes visible when it reaches the viewport */
+      .cjs-admission-reveal.cjs-admission-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
 
-/* Gentle hover response for facility cards */
-.cjs-facility-card {
-    transition:
-        transform 300ms ease,
-        box-shadow 300ms ease;
-}
+      /* Gentle hover response for facility cards */
+      .cjs-facility-card {
+        transition:
+          transform 300ms ease,
+          box-shadow 300ms ease;
+      }
 
-.cjs-facility-card:hover {
-    transform: translateY(-5px);
-}
+      .cjs-facility-card:hover {
+        transform: translateY(-5px);
+      }
 
-/* Accessibility support */
-@media (prefers-reduced-motion: reduce) {
-    .cjs-admission-reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-    }
+      /* Accessibility support */
+      @media (prefers-reduced-motion: reduce) {
+        .cjs-admission-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
 
-    .cjs-facility-card {
-        transition: none !important;
-    }
+        .cjs-facility-card {
+          transition: none !important;
+        }
 
-    .cjs-facility-card:hover {
-        transform: none !important;
-    }
-}
-
+        .cjs-facility-card:hover {
+          transform: none !important;
+        }
+      }
     </style>
   </head>
 
@@ -227,7 +225,7 @@
                 </div>
               </div>
 
-             <!-- Clarke Junior School -->
+              <!-- Clarke Junior School -->
               <div class="nav-item dropdown cjs-school-dropdown">
                 <div class="cjs-school-nav-row">
                   <a href="index.html" class="nav-link"> CJS </a>
@@ -418,7 +416,7 @@
             <div class="cjs-admissions-image-wrapper">
               <div class="cjs-admissions-image">
                 <img
-                  src="img/school images/15-CSS-TermOne-Class-2026-02-27.jpeg"
+                  src="img/school images/CSS-Students Learning.jpeg"
                   alt="Clarke Senior School students"
                   class="img-fluid"
                   loading="lazy"
@@ -459,26 +457,27 @@
             <div class="cjs-admissions-highlight">
               <i class="fas fa-calendar-check"></i>
               <div>
-                <strong>2026 Admissions</strong>
+                <strong>2027 Admissions </strong>
                 <span>
-                  Applications are currently being accepted for S1 and S2.
+                  Applications are currently being accepted for S1, S2 and S3.
                 </span>
               </div>
             </div>
 
             <div class="cjs-admissions-discount">
-              <div class="cjs-discount-icon">
-                <i class="fas fa-percent"></i>
-              </div>
+          <div class="cjs-discount-icon">
+            <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+          </div>
 
-              <div>
-                <strong>10% Founding Family Discount</strong>
-                <p>
-                  A 10% discount is being offered to the first 50 founding
-                  families who apply.
-                </p>
-              </div>
-            </div>
+          <div>
+            <strong>Start Your Application</strong>
+            <p>
+              Take the first step towards joining the Clarke Junior School
+              community. Contact our team for guidance on the application
+              process, required documents and available places.
+            </p>
+          </div>
+        </div>
 
             <h4 class="cjs-admissions-subheading">Entry Requirements</h4>
 
@@ -517,6 +516,114 @@
       </div>
     </section>
     <!-- Senior School Admissions End -->
+
+    
+<!-- Junior School Admissions Start -->
+<section class="cjs-admissions-section cjs-junior-admissions">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Content: Left Side -->
+      <div class="col-lg-6">
+        <div class="cjs-admissions-label">
+          <span>Clarke Junior School</span>
+          <div class="cjs-admissions-label-line"></div>
+        </div>
+
+        <h2 class="cjs-admissions-heading">
+          Give Your Child the
+          <span>Best Start in Learning</span>
+        </h2>
+
+        <p>
+          Clarke Junior School provides a supportive learning environment
+          where children are encouraged to inquire, discover and learn.
+          We aim to nurture curiosity, build confidence and develop the
+          academic and personal skills children need for the future.
+        </p>
+
+        <div class="cjs-admissions-highlight">
+          <i class="fas fa-calendar-check" aria-hidden="true"></i>
+          <div>
+            <strong>2027 Admissions</strong>
+            <span>
+              Parents and guardians are encouraged to contact our
+              admissions team to enquire about available places and
+              application requirements.
+            </span>
+          </div>
+        </div>
+
+        <!-- Application Information -->
+        <div class="cjs-admissions-discount">
+          <div class="cjs-discount-icon">
+            <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Start Your Application</strong>
+            <p>
+              Take the first step towards joining the Clarke Junior School
+              community. Contact our team for guidance on the application
+              process, required documents and available places.
+            </p>
+          </div>
+        </div>
+
+        <h4 class="cjs-admissions-subheading">Admissions Requirements</h4>
+
+        <p>
+          We welcome parents and guardians to connect with our team to
+          discuss their child's educational background, the appropriate
+          class placement and the next steps in the admissions process.
+        </p>
+
+        <div class="cjs-admissions-requirement">
+          <i class="fas fa-file-alt" aria-hidden="true"></i>
+          <span>
+            Please contact the admissions team to confirm the documents
+            required for your child's application.
+          </span>
+        </div>
+
+        <div class="cjs-admissions-notice">
+          <i class="fas fa-info-circle" aria-hidden="true"></i>
+          <p>
+            Please provide accurate and complete information during the
+            admissions process to help us assess your application.
+          </p>
+        </div>
+
+        <div class="cjs-admissions-contact">
+          <span>Speak to our admissions team</span>
+          <a
+            href="https://wa.me/256781906603"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contact Clarke Junior School admissions on WhatsApp"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            0781 906603
+          </a>
+        </div>
+      </div>
+
+      <!-- Image: Right Side -->
+      <div class="col-lg-6">
+        <div class="cjs-admissions-image">
+          <img
+            src="img/school images/Boys On Tyes.jpg"
+            alt="Pupils learning and participating in activities at Clarke Junior School"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Junior School Admissions End -->
+
     <!-- How To Apply Start -->
     <section id="how-to-apply" class="cjs-how-to-apply py-5">
       <div class="container py-5">
@@ -1327,151 +1434,108 @@
           }
         });
       });
-      
-/* ==========================================
+
+      /* ==========================================
    CLARKE SCHOOLS — ADMISSIONS SCROLL REVEALS
 ========================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+      document.addEventListener("DOMContentLoaded", function () {
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
 
-    // Leave the page content visible if animation is unsupported.
-    if (
-        reduceMotion ||
-        !("IntersectionObserver" in window)
-    ) {
-        return;
-    }
-
-    const animatedElements = new Set();
-
-    function reveal(selector, direction, stagger = 0) {
-        document.querySelectorAll(selector).forEach(function (element, index) {
-            if (animatedElements.has(element)) {
-                return;
-            }
-
-            animatedElements.add(element);
-
-            element.classList.add(
-                "cjs-admission-reveal",
-                direction
-            );
-
-            if (stagger > 0) {
-                element.style.setProperty(
-                    "--admission-reveal-delay",
-                    Math.min(index * stagger, 450) + "ms"
-                );
-            }
-        });
-    }
-
-    // Admissions introduction: reveal individual content elements.
-    reveal(".cjs-admissions-label", "cjs-admission-from-top");
-    reveal(".cjs-admissions-heading", "cjs-admission-from-left");
-    reveal(".cjs-admissions-highlight", "cjs-admission-from-right");
-    reveal(".cjs-admissions-discount", "cjs-admission-from-right");
-    reveal(".cjs-admissions-subheading", "cjs-admission-from-bottom");
-    reveal(".cjs-admissions-requirement", "cjs-admission-from-left");
-    reveal(".cjs-admissions-notice", "cjs-admission-from-right");
-    reveal(".cjs-admissions-contact", "cjs-admission-from-bottom");
-
-    // Application process heading and six steps.
-    reveal(
-        "#how-to-apply .text-center.mx-auto",
-        "cjs-admission-from-top"
-    );
-
-    reveal(
-        ".cjs-application-step",
-        "cjs-admission-from-bottom",
-        110
-    );
-
-    // Scholarship content and visual: animate each column separately.
-    reveal(
-        ".cjs-scholarship-content",
-        "cjs-admission-from-left"
-    );
-
-    reveal(
-        ".cjs-scholarship-visual",
-        "cjs-admission-from-right"
-    );
-
-    // Scholarship options appear one after another.
-    reveal(
-        ".cjs-scholarship-option",
-        "cjs-admission-from-bottom",
-        120
-    );
-
-    reveal(
-        ".cjs-scholarship-application",
-        "cjs-admission-from-bottom"
-    );
-
-    // Facilities heading and individual cards.
-    reveal(
-        ".cjs-facilities-section .text-center.mx-auto",
-        "cjs-admission-from-top"
-    );
-
-    reveal(
-        ".cjs-facility-card",
-        "cjs-admission-zoom",
-        100
-    );
-
-    // Final admissions call-to-action.
-    reveal(
-        ".cjs-admissions-cta .cjs-cta-icon",
-        "cjs-admission-zoom"
-    );
-
-    reveal(
-        ".cjs-admissions-cta h2",
-        "cjs-admission-from-top"
-    );
-
-    reveal(
-        ".cjs-admissions-cta p",
-        "cjs-admission-from-bottom"
-    );
-
-    reveal(
-        ".cjs-admissions-cta-buttons",
-        "cjs-admission-from-bottom"
-    );
-
-    // Observe elements and animate them when they enter the viewport.
-    const observer = new IntersectionObserver(
-        function (entries, currentObserver) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add(
-                        "cjs-admission-visible"
-                    );
-
-                    // Animate only once.
-                    currentObserver.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -35px 0px"
+        // Leave the page content visible if animation is unsupported.
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          return;
         }
-    );
 
-    animatedElements.forEach(function (element) {
-        observer.observe(element);
-    });
-});
+        const animatedElements = new Set();
 
+        function reveal(selector, direction, stagger = 0) {
+          document
+            .querySelectorAll(selector)
+            .forEach(function (element, index) {
+              if (animatedElements.has(element)) {
+                return;
+              }
+
+              animatedElements.add(element);
+
+              element.classList.add("cjs-admission-reveal", direction);
+
+              if (stagger > 0) {
+                element.style.setProperty(
+                  "--admission-reveal-delay",
+                  Math.min(index * stagger, 450) + "ms",
+                );
+              }
+            });
+        }
+
+        // Admissions introduction: reveal individual content elements.
+        reveal(".cjs-admissions-label", "cjs-admission-from-top");
+        reveal(".cjs-admissions-heading", "cjs-admission-from-left");
+        reveal(".cjs-admissions-highlight", "cjs-admission-from-right");
+        reveal(".cjs-admissions-discount", "cjs-admission-from-right");
+        reveal(".cjs-admissions-subheading", "cjs-admission-from-bottom");
+        reveal(".cjs-admissions-requirement", "cjs-admission-from-left");
+        reveal(".cjs-admissions-notice", "cjs-admission-from-right");
+        reveal(".cjs-admissions-contact", "cjs-admission-from-bottom");
+
+        // Application process heading and six steps.
+        reveal("#how-to-apply .text-center.mx-auto", "cjs-admission-from-top");
+
+        reveal(".cjs-application-step", "cjs-admission-from-bottom", 110);
+
+        // Scholarship content and visual: animate each column separately.
+        reveal(".cjs-scholarship-content", "cjs-admission-from-left");
+
+        reveal(".cjs-scholarship-visual", "cjs-admission-from-right");
+
+        // Scholarship options appear one after another.
+        reveal(".cjs-scholarship-option", "cjs-admission-from-bottom", 120);
+
+        reveal(".cjs-scholarship-application", "cjs-admission-from-bottom");
+
+        // Facilities heading and individual cards.
+        reveal(
+          ".cjs-facilities-section .text-center.mx-auto",
+          "cjs-admission-from-top",
+        );
+
+        reveal(".cjs-facility-card", "cjs-admission-zoom", 100);
+
+        // Final admissions call-to-action.
+        reveal(".cjs-admissions-cta .cjs-cta-icon", "cjs-admission-zoom");
+
+        reveal(".cjs-admissions-cta h2", "cjs-admission-from-top");
+
+        reveal(".cjs-admissions-cta p", "cjs-admission-from-bottom");
+
+        reveal(".cjs-admissions-cta-buttons", "cjs-admission-from-bottom");
+
+        // Observe elements and animate them when they enter the viewport.
+        const observer = new IntersectionObserver(
+          function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("cjs-admission-visible");
+
+                // Animate only once.
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px",
+          },
+        );
+
+        animatedElements.forEach(function (element) {
+          observer.observe(element);
+        });
+      });
     </script>
   </body>
 </html>

@@ -80,6 +80,197 @@
       content="Read news, school updates and insights from Clarke Junior School in Muyenga, Kampala."
     />
     <style>
+      /* =========================================================
+   GENERAL SECTION TYPOGRAPHY
+   ========================================================= */
+
+        .cjs-school-section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            color: #106053;
+
+            font-family: "Exo", sans-serif;
+
+            font-size: 1.05rem;
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+        .cjs-school-section-label>div {
+            width: 55px;
+            height: 3px;
+
+            background: #8dc642;
+
+            border-radius: 10px;
+        }
+
+        .cjs-center-label {
+            justify-content: center;
+        }
+
+        .cjs-school-section-heading {
+            color: #106053;
+
+            font-family: "Exo", sans-serif;
+
+            font-size: clamp(2.3rem, 4vw, 3.6rem);
+
+            line-height: 1.12;
+
+            font-weight: 700;
+
+            margin-bottom: 25px;
+        }
+
+        .cjs-school-section-heading span {
+            color: #8dc642;
+        }
+
+        .cjs-school-main-heading {
+            color: #106053;
+
+            font-family: "Exo", sans-serif;
+
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+
+            font-weight: 700;
+
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+        }
+
+        .cjs-school-main-heading span {
+            color: #8dc642;
+        }
+
+        .cjs-school-introduction p,
+        .cjs-clubs-section p,
+        .cjs-meals-section p,
+        .cjs-uniform-section p {
+            color: #106053;
+
+            line-height: 1.8;
+        }
+
+
+      
+        /* =========================================================
+   INTRODUCTION IMAGE
+   ========================================================= */
+
+        .cjs-school-introduction {
+            background: #ffffff;
+        }
+
+        .cjs-school-intro-image-wrapper {
+            position: relative;
+
+            padding: 15px 25px 25px 15px;
+        }
+
+        .cjs-school-intro-image {
+            position: relative;
+            z-index: 2;
+
+            overflow: hidden;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 20px 50px rgba(16, 96, 83, .15);
+        }
+
+        .cjs-school-intro-image img {
+            width: 100%;
+
+            min-height: 500px;
+
+            object-fit: cover;
+
+            border-radius: 25px;
+
+            transition: transform .6s ease;
+        }
+
+        .cjs-school-intro-image-wrapper:hover .cjs-school-intro-image img {
+            transform: scale(1.04);
+        }
+
+        .cjs-school-intro-accent {
+            position: absolute;
+
+            right: 0;
+            bottom: 0;
+
+            width: 75%;
+            height: 75%;
+
+            background: #8dc642;
+
+            border-radius: 25px;
+        }
+
+        .cjs-school-intro-badge {
+            position: absolute;
+
+            z-index: 3;
+
+            left: 0;
+            bottom: 0;
+
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 18px 25px;
+
+            background: #ffffff;
+
+            border-radius: 0 20px 0 20px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .cjs-school-intro-badge i {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #ffffff;
+
+            background: #106053;
+
+            border-radius: 50%;
+        }
+
+        .cjs-school-intro-badge strong {
+            display: block;
+
+            color: #106053;
+
+            font-family: "Exo", sans-serif;
+        }
+
+        .cjs-school-intro-badge span {
+            display: block;
+
+            color: #106053;
+
+            font-size: .82rem;
+
+            margin-top: 3px;
+        }
+
       /* ==========================================
    CSS SENIOR SCHOOL — SHINE SECTION ANIMATIONS
 ========================================== */
@@ -907,6 +1098,99 @@
       </div>
     </div>
     <!-- Navbar End -->
+
+    <!-- =========================================================
+     INTRODUCTION
+     ========================================================= -->
+
+    <section class="cjs-school-introduction py-5">
+
+        <div class="container py-5">
+
+            <div class="row g-5 align-items-center">
+
+                <!-- Image -->
+                <div class="col-lg-6">
+
+                    <div class="cjs-school-intro-image-wrapper">
+
+                        <div class="cjs-school-intro-image">
+
+                            <img src="https://inquirediscoverlearn.com/images/site-images/cjs-students-drawing.jpg"
+                                alt="Students learning at Clarke Junior School" class="img-fluid" loading="lazy"
+                                decoding="async">
+
+                        </div>
+
+                        <div class="cjs-school-intro-accent"></div>
+
+                        <div class="cjs-school-intro-badge">
+
+                            <i class="fas fa-lightbulb"></i>
+
+                            <div>
+                                <strong>Inquire. Discover. Learn.</strong>
+                                <span>Learning for a better world</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Content -->
+                <div class="col-lg-6">
+
+                    <div class="cjs-school-section-label">
+                        <span>Our Learning Approach</span>
+                        <div></div>
+                    </div>
+
+                    <h2 class="cjs-school-section-heading">
+
+                        Developing
+                        <span>Confident Global Citizens</span>
+
+                    </h2>
+
+                    <p>
+                        Our students receive a high level of care and personal
+                        attention to support them in their learning. Our focus
+                        on academic achievement is matched by our desire to
+                        nurture adaptable, resilient and compassionate global
+                        citizens within a Ugandan context.
+                    </p>
+
+                    <p>
+                        Great emphasis is put on pupil and teacher trust and
+                        well-being. We work together as passionate and
+                        knowledgeable professionals to inspire our students
+                        to develop a love for exploring and discovery.
+                    </p>
+
+                    <p>
+                        Outdoor practical learning opportunities and healthy
+                        related physical activity are regular features of the
+                        school day, helping to develop a healthy body and mind.
+                    </p>
+
+                    <p>
+                        Our students learn to understand more deeply our own
+                        Ugandan culture as well as the cultures of others,
+                        becoming socially and academically confident and
+                        growing in respect for themselves and all others.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
 
     <!-- =========================================================
      CLARKE SENIOR SCHOOL VALUES — SHINE
