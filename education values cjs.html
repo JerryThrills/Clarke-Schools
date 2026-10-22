@@ -63,9 +63,101 @@
     <meta name="twitter:title" content="News & Updates | Clarke Junior School">
     <meta name="twitter:description" content="Read news, school updates and insights from Clarke Junior School in Muyenga, Kampala.">
 <style>
+  /* ==========================================
+   CJS ADMISSIONS & ORIENTATION ANIMATIONS
+========================================== */
+
+.cjs-junior-reveal,
+.cjs-orientation-reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--cjs-reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.cjs-junior-from-left,
+.cjs-orientation-from-left {
+    transform: translateX(-60px);
+}
+
+.cjs-junior-from-right,
+.cjs-orientation-from-right {
+    transform: translateX(60px);
+}
+
+.cjs-junior-from-top,
+.cjs-orientation-from-top {
+    transform: translateY(-35px);
+}
+
+.cjs-junior-zoom,
+.cjs-orientation-zoom {
+    transform: scale(0.94);
+}
+
+/* Reveal elements */
+.cjs-junior-visible,
+.cjs-orientation-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* Image hover effects */
+.cjs-admissions-image,
+.cjs-orientation-image {
+    overflow: hidden;
+}
+
+.cjs-admissions-image img,
+.cjs-orientation-image img {
+    transition: transform 800ms ease;
+}
+
+.cjs-admissions-image-wrapper:hover .cjs-admissions-image img,
+.cjs-orientation-image:hover img {
+    transform: scale(1.035);
+}
+
+/* Interactive feature cards */
+.cjs-admissions-feature,
+.cjs-orientation-item,
+.cjs-document-list > div {
+    transition: transform 300ms ease;
+}
+
+.cjs-admissions-feature:hover,
+.cjs-orientation-item:hover,
+.cjs-document-list > div:hover {
+    transform: translateX(5px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-junior-reveal,
+    .cjs-orientation-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
+        will-change: auto;
+    }
+
+    .cjs-admissions-image img,
+    .cjs-orientation-image img,
+    .cjs-admissions-feature,
+    .cjs-orientation-item,
+    .cjs-document-list > div {
+        transition: none !important;
+    }
+}
+  
   /* =========================================================
    CLARKE JUNIOR SCHOOL — OUR SCHOOL VALUES
    =========================================================
+
 
    BRAND COLOURS
    Deep Green   #106053
@@ -1397,6 +1489,100 @@
           }
         });
       });
+      document.addEventListener("DOMContentLoaded", function () {
+    const sections = [
+        {
+            selector: ".cjs-junior-admissions",
+            prefix: "cjs-junior",
+            items: [
+                [".cjs-admissions-label", "from-top", 0],
+                [".cjs-admissions-heading", "from-left", 100],
+                [".cjs-junior-admissions .col-lg-6.order-2.order-lg-1 > p", "from-bottom", 150],
+                [".cjs-admissions-subheading", "from-left", 100],
+                [".cjs-admissions-feature", "zoom", 130],
+                [".cjs-admissions-notice", "from-bottom", 100],
+                [".cjs-admissions-image-wrapper", "from-right", 0]
+            ]
+        },
+        {
+            selector: ".cjs-orientation-section",
+            prefix: "cjs-orientation",
+            items: [
+                [".cjs-orientation-image", "from-left", 0],
+                [".cjs-admissions-label", "from-top", 0],
+                [".cjs-admissions-heading", "from-right", 100],
+                [".cjs-orientation-section .col-lg-7 > p", "from-bottom", 100],
+                [".cjs-orientation-item", "zoom", 130],
+                [".cjs-admissions-subheading", "from-left", 100],
+                [".cjs-document-list > div", "from-bottom", 130]
+            ]
+        }
+    ];
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+        return;
+    }
+
+    const animatedElements = new Set();
+
+    sections.forEach(function (config) {
+        const section = document.querySelector(config.selector);
+        if (!section) return;
+
+        config.items.forEach(function (item) {
+            const selector = item[0];
+            const direction = item[1];
+            const stagger = item[2];
+
+            section.querySelectorAll(selector).forEach(function (element, index) {
+                if (animatedElements.has(element)) return;
+
+                animatedElements.add(element);
+
+                // IMPORTANT: Add each class separately.
+                element.classList.add(
+                    config.prefix + "-reveal",
+                    config.prefix + "-" + direction
+                );
+
+                if (stagger > 0) {
+                    element.style.setProperty(
+                        "--cjs-reveal-delay",
+                        Math.min(index * stagger, 600) + "ms"
+                    );
+                }
+
+                element.dataset.cjsAnimationPrefix = config.prefix;
+            });
+        });
+    });
+
+    const observer = new IntersectionObserver(
+        function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const element = entry.target;
+                const prefix = element.dataset.cjsAnimationPrefix;
+
+                element.classList.add(prefix + "-visible");
+                currentObserver.unobserve(element);
+            });
+        },
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
     </script>
     </body>
 

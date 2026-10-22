@@ -47,6 +47,118 @@
   <!-- Template Stylesheet -->
   <link href="css/style.css" rel="stylesheet" />
   <style>
+    
+/* ==========================================
+   CJS LEADERSHIP & GOVERNANCE ANIMATIONS
+   Slow, smooth scroll-reveal effects
+   ========================================== */
+
+.cjs-lg-reveal {
+    opacity: 0;
+    transform: translate3d(0, 55px, 0);
+    transition:
+        opacity 1200ms ease,
+        transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--cjs-lg-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+/* Directional animations */
+.cjs-lg-reveal.cjs-lg-from-left {
+    transform: translate3d(-65px, 0, 0);
+}
+
+.cjs-lg-reveal.cjs-lg-from-right {
+    transform: translate3d(65px, 0, 0);
+}
+
+.cjs-lg-reveal.cjs-lg-from-top {
+    transform: translate3d(0, -45px, 0);
+}
+
+.cjs-lg-reveal.cjs-lg-from-bottom {
+    transform: translate3d(0, 55px, 0);
+}
+
+.cjs-lg-reveal.cjs-lg-zoom {
+    transform: scale(0.94);
+}
+
+/* Visible state */
+.cjs-lg-reveal.cjs-lg-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Leadership and governance image hover */
+.cjs-lg-image {
+    overflow: hidden;
+}
+
+.cjs-lg-image img {
+    transition: transform 700ms ease;
+}
+
+.cjs-lg-image-wrapper:hover .cjs-lg-image img {
+    transform: scale(1.035);
+}
+
+/* Image accents and quotation card */
+.cjs-lg-image-accent {
+    transition: transform 500ms ease;
+}
+
+.cjs-lg-image-wrapper:hover .cjs-lg-image-accent {
+    transform: translate3d(4px, -4px, 0);
+}
+
+.cjs-lg-quote,
+.cjs-governance-badge {
+    transition:
+        box-shadow 350ms ease,
+        transform 350ms ease;
+}
+
+.cjs-lg-image-wrapper:hover .cjs-lg-quote,
+.cjs-lg-image-wrapper:hover .cjs-governance-badge {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Governance feature points */
+.cjs-governance-point {
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.cjs-governance-point:hover {
+    transform: translateX(5px);
+}
+
+/* Accessibility: respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-lg-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+
+    .cjs-lg-image img,
+    .cjs-lg-image-accent,
+    .cjs-lg-quote,
+    .cjs-governance-badge,
+    .cjs-governance-point {
+        transition: none !important;
+    }
+
+    .cjs-lg-image-wrapper:hover .cjs-lg-image img,
+    .cjs-lg-image-wrapper:hover .cjs-lg-image-accent,
+    .cjs-governance-point:hover {
+        transform: none !important;
+    }
+}
+
     /* =========================================
    CJS LEADERSHIP & GOVERNANCE
    ========================================= */
@@ -1384,6 +1496,129 @@
         }
       });
     });
+    
+/* ==========================================
+   CJS LEADERSHIP & GOVERNANCE SCROLL REVEAL
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const section = document.querySelector(".cjs-leadership-governance");
+
+    // Run only on pages containing this section.
+    if (!section) return;
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Leave content visible when animations are unsupported
+    // or the visitor prefers reduced motion.
+    if (
+        prefersReducedMotion ||
+        !("IntersectionObserver" in window)
+    ) {
+        return;
+    }
+
+    const animatedElements = new Set();
+
+    function reveal(selector, direction, stagger = 0) {
+        section.querySelectorAll(selector).forEach(function (element, index) {
+            if (animatedElements.has(element)) return;
+
+            animatedElements.add(element);
+
+            element.classList.add(
+                "cjs-lg-reveal",
+                direction
+            );
+
+            if (stagger > 0) {
+                element.style.setProperty(
+                    "--cjs-lg-delay",
+                    Math.min(index * stagger, 650) + "ms"
+                );
+            }
+        });
+    }
+
+    // Section heading
+    reveal(
+        ".text-center.mx-auto.mb-5",
+        "cjs-lg-from-top"
+    );
+
+    // Leadership block: image and content enter from opposite sides
+    const rows = section.querySelectorAll(".container > .row");
+
+    if (rows.length > 1) {
+        const leadershipRow = rows[0];
+        const governanceRow = rows[1];
+
+        reveal(
+            ".cjs-lg-image-wrapper",
+            "cjs-lg-from-left"
+        );
+
+        reveal(
+            ".cjs-lg-content",
+            "cjs-lg-from-right"
+        );
+
+        // Governance content and image alternate direction
+        const governanceContent = governanceRow.querySelector(
+            ".cjs-lg-content"
+        );
+
+        const governanceImage = governanceRow.querySelector(
+            ".cjs-lg-image-wrapper"
+        );
+
+        if (governanceContent) {
+            governanceContent.classList.add(
+                "cjs-lg-reveal",
+                "cjs-lg-from-left"
+            );
+            animatedElements.add(governanceContent);
+        }
+
+        if (governanceImage) {
+            governanceImage.classList.add(
+                "cjs-lg-reveal",
+                "cjs-lg-from-right"
+            );
+            animatedElements.add(governanceImage);
+        }
+    }
+
+    // Governance features: appear progressively
+    reveal(
+        ".cjs-governance-point",
+        "cjs-lg-from-bottom",
+        160
+    );
+
+    // Observe elements and reveal them as they enter view.
+    const observer = new IntersectionObserver(
+        function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add("cjs-lg-visible");
+                currentObserver.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -45px 0px"
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
+
   </script>
 </body>
 

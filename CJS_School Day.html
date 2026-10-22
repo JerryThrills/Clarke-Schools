@@ -49,6 +49,149 @@
     <link href="css/style.css" rel="stylesheet" />
     <style>
         /* =========================================================
+   CJS SCHOOL LIFE — SCROLL REVEAL ANIMATIONS
+========================================================= */
+
+.cjs-life-reveal {
+    opacity: 0;
+    transform: translate3d(0, 45px, 0);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--cjs-life-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.cjs-life-from-left {
+    transform: translate3d(-55px, 0, 0);
+}
+
+.cjs-life-from-right {
+    transform: translate3d(55px, 0, 0);
+}
+
+.cjs-life-from-top {
+    transform: translate3d(0, -35px, 0);
+}
+
+.cjs-life-zoom {
+    transform: scale(0.95);
+}
+
+/* Revealed state */
+.cjs-life-reveal.cjs-life-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hero content */
+.cjs-school-life-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Image hover effects */
+.cjs-school-intro-image,
+.cjs-uniform-image {
+    overflow: hidden;
+}
+
+.cjs-school-intro-image img,
+.cjs-uniform-image img {
+    transition: transform 850ms ease;
+}
+
+.cjs-school-intro-image-wrapper:hover .cjs-school-intro-image img,
+.cjs-uniform-image-wrapper:hover .cjs-uniform-image img {
+    transform: scale(1.035);
+}
+
+/* Timetable rows */
+.cjs-interactive-timetable tbody tr {
+    transition: background-color 250ms ease;
+}
+
+.cjs-interactive-timetable tbody tr:hover {
+    background-color: rgba(16, 96, 83, 0.06);
+}
+
+/* Timetable and feature cards */
+.cjs-mobile-timetable-card,
+.cjs-meals-feature,
+.cjs-clubs-highlight,
+.cjs-uniform-action {
+    transition:
+        box-shadow 350ms ease,
+        border-color 350ms ease;
+}
+
+.cjs-mobile-timetable-card:hover,
+.cjs-meals-feature:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* Clubs visual icons */
+.cjs-clubs-circle {
+    transition: transform 400ms ease;
+}
+
+.cjs-clubs-visual:hover .cjs-clubs-circle {
+    transform: translateY(-5px);
+}
+
+.cjs-clubs-visual:hover .circle-one {
+    transition-delay: 50ms;
+}
+
+.cjs-clubs-visual:hover .circle-two {
+    transition-delay: 100ms;
+}
+
+.cjs-clubs-visual:hover .circle-three {
+    transition-delay: 150ms;
+}
+
+/* CTA button */
+.cjs-school-life-cta .btn {
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.cjs-school-life-cta .btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-life-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
+        will-change: auto;
+    }
+
+    .cjs-school-intro-image img,
+    .cjs-uniform-image img,
+    .cjs-interactive-timetable tbody tr,
+    .cjs-mobile-timetable-card,
+    .cjs-meals-feature,
+    .cjs-clubs-highlight,
+    .cjs-uniform-action,
+    .cjs-clubs-circle,
+    .cjs-school-life-cta .btn {
+        transition: none !important;
+    }
+
+    .cjs-school-intro-image-wrapper:hover .cjs-school-intro-image img,
+    .cjs-uniform-image-wrapper:hover .cjs-uniform-image img,
+    .cjs-clubs-visual:hover .cjs-clubs-circle,
+    .cjs-school-life-cta .btn:hover {
+        transform: none !important;
+    }
+}
+        /* =========================================================
    CJS SCHOOL LIFE / SCHOOL DAY PAGE
    ========================================================= */
 
@@ -3050,6 +3193,309 @@
                 }
             });
         });
+        
+document.addEventListener("DOMContentLoaded", function () {
+    const pageSelectors = [
+        ".cjs-school-life-hero",
+        ".cjs-school-introduction",
+        ".cjs-school-day-section",
+        ".cjs-clubs-section",
+        ".cjs-meals-section",
+        ".cjs-uniform-section",
+        ".cjs-school-life-cta"
+    ];
+
+    const pageSections = pageSelectors
+        .map(function (selector) {
+            return document.querySelector(selector);
+        })
+        .filter(Boolean);
+
+    if (!pageSections.length) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+        reducedMotion ||
+        !("IntersectionObserver" in window)
+    ) {
+        return;
+    }
+
+    const animatedElements = new Set();
+
+    function addReveal(section, selector, direction, stagger = 0) {
+        if (!section) return;
+
+        section.querySelectorAll(selector).forEach(function (element, index) {
+            if (animatedElements.has(element)) return;
+
+            animatedElements.add(element);
+
+            element.classList.add("cjs-life-reveal");
+
+            if (direction) {
+                element.classList.add("cjs-life-" + direction);
+            }
+
+            if (stagger > 0) {
+                element.style.setProperty(
+                    "--cjs-life-delay",
+                    Math.min(index * stagger, 600) + "ms"
+                );
+            }
+        });
+    }
+
+    /* HERO */
+    const hero = document.querySelector(".cjs-school-life-hero");
+
+    addReveal(
+        hero,
+        ".cjs-school-life-hero-content",
+        "from-top"
+    );
+
+    /* INTRODUCTION */
+    const introduction = document.querySelector(".cjs-school-introduction");
+
+    addReveal(
+        introduction,
+        ".cjs-school-intro-image-wrapper",
+        "from-left"
+    );
+
+    addReveal(
+        introduction,
+        ".cjs-school-section-label",
+        "from-top"
+    );
+
+    addReveal(
+        introduction,
+        ".cjs-school-section-heading",
+        "from-right"
+    );
+
+    addReveal(
+        introduction,
+        ".cjs-school-introduction .col-lg-6 > p",
+        "from-bottom",
+        130
+    );
+
+    /* SCHOOL DAY */
+    const schoolDay = document.querySelector(".cjs-school-day-section");
+
+    addReveal(
+        schoolDay,
+        ".container > .text-center",
+        "from-top"
+    );
+
+    addReveal(
+        schoolDay,
+        ".cjs-timetable-wrapper",
+        "from-bottom"
+    );
+
+    addReveal(
+        schoolDay,
+        ".cjs-timetable-header",
+        "from-top"
+    );
+
+    addReveal(
+        schoolDay,
+        ".cjs-interactive-timetable tbody tr",
+        "from-bottom",
+        100
+    );
+
+    addReveal(
+        schoolDay,
+        ".cjs-mobile-timetable-card",
+        "zoom",
+        100
+    );
+
+    addReveal(
+        schoolDay,
+        ".cjs-timetable-note",
+        "from-bottom"
+    );
+
+    /* CLUBS */
+    const clubs = document.querySelector(".cjs-clubs-section");
+
+    addReveal(
+        clubs,
+        ".cjs-clubs-section .cjs-school-section-label",
+        "from-top"
+    );
+
+    addReveal(
+        clubs,
+        ".cjs-clubs-section .cjs-school-section-heading",
+        "from-left"
+    );
+
+    addReveal(
+        clubs,
+        ".cjs-clubs-section .col-lg-7 > p",
+        "from-left",
+        130
+    );
+
+    addReveal(
+        clubs,
+        ".cjs-clubs-highlight",
+        "from-bottom"
+    );
+
+    addReveal(
+        clubs,
+        ".cjs-clubs-visual",
+        "from-right"
+    );
+
+    /* HEALTHY MEALS */
+    const meals = document.querySelector(".cjs-meals-section");
+
+    addReveal(
+        meals,
+        ".cjs-meals-visual",
+        "from-left"
+    );
+
+    addReveal(
+        meals,
+        ".cjs-meals-section .cjs-school-section-label",
+        "from-top"
+    );
+
+    addReveal(
+        meals,
+        ".cjs-meals-section .cjs-school-section-heading",
+        "from-right"
+    );
+
+    addReveal(
+        meals,
+        ".cjs-meals-section .col-lg-7 > p",
+        "from-bottom",
+        120
+    );
+
+    addReveal(
+        meals,
+        ".cjs-meals-feature",
+        "zoom",
+        130
+    );
+
+    addReveal(
+        meals,
+        ".cjs-hydration",
+        "from-bottom"
+    );
+
+    /* SCHOOL UNIFORM */
+    const uniform = document.querySelector(".cjs-uniform-section");
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-section .cjs-school-section-label",
+        "from-top"
+    );
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-section .cjs-school-section-heading",
+        "from-left"
+    );
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-section .col-lg-6 > p",
+        "from-left",
+        130
+    );
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-quote",
+        "from-bottom"
+    );
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-action",
+        "from-bottom"
+    );
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-section .btn",
+        "zoom"
+    );
+
+    addReveal(
+        uniform,
+        ".cjs-uniform-image-wrapper",
+        "from-right"
+    );
+
+    /* FINAL CALL TO ACTION */
+    const cta = document.querySelector(".cjs-school-life-cta");
+
+    addReveal(
+        cta,
+        ".cjs-school-life-cta-icon",
+        "zoom"
+    );
+
+    addReveal(
+        cta,
+        ".cjs-school-life-cta h2",
+        "from-top"
+    );
+
+    addReveal(
+        cta,
+        ".cjs-school-life-cta p",
+        "from-bottom"
+    );
+
+    addReveal(
+        cta,
+        ".cjs-school-life-cta .btn",
+        "zoom"
+    );
+
+    /* OBSERVER */
+    const observer = new IntersectionObserver(
+        function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add("cjs-life-visible");
+                currentObserver.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.05,
+            rootMargin: "0px 0px -30px 0px"
+        }
+    );
+
+    animatedElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
+
     </script>
 </body>
 
