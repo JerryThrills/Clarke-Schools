@@ -75,54 +75,64 @@
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
     <style>
-      
-/* Fix quotation icon overlapping headings in the Commitment Carousel */
-.testimonial-carousel .testimonial-item .p-4.position-relative
-  > .fa-quote-right {
-  top: 15px !important;
-  right: 15px !important;
-  font-size: 1.6rem;
-  line-height: 1;
-  z-index: 2;
-  pointer-events: none;
-}
+      /* Fix quotation icon overlapping headings in the Commitment Carousel */
+      .testimonial-carousel
+        .testimonial-item
+        .p-4.position-relative
+        > .fa-quote-right {
+        top: 15px !important;
+        right: 15px !important;
+        font-size: 1.6rem;
+        line-height: 1;
+        z-index: 2;
+        pointer-events: none;
+      }
 
-/* Reserve space for the quotation icon without changing the layout */
-.testimonial-carousel .testimonial-item .p-4.position-relative
-  > .d-flex.align-items-center {
-  padding-right: 38px;
-  min-width: 0;
-}
+      /* Reserve space for the quotation icon without changing the layout */
+      .testimonial-carousel
+        .testimonial-item
+        .p-4.position-relative
+        > .d-flex.align-items-center {
+        padding-right: 38px;
+        min-width: 0;
+      }
 
-/* Allow long commitment headings to wrap cleanly */
-.testimonial-carousel .testimonial-item h4 {
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-  max-width: 100%;
-}
+      /* Allow long commitment headings to wrap cleanly */
+      .testimonial-carousel .testimonial-item h4 {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        max-width: 100%;
+      }
 
-/* Prevent the text column from forcing content beyond the card */
-.testimonial-carousel .testimonial-item .d-flex.align-items-center > .ms-4 {
-  min-width: 0;
-  flex: 1 1 auto;
-}
+      /* Prevent the text column from forcing content beyond the card */
+      .testimonial-carousel
+        .testimonial-item
+        .d-flex.align-items-center
+        > .ms-4 {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
 
-/* Keep the cards comfortable on smaller screens */
-@media (max-width: 576px) {
-  .testimonial-carousel .testimonial-item .p-4.position-relative
-    > .d-flex.align-items-center {
-    padding-right: 30px;
-  }
+      /* Keep the cards comfortable on smaller screens */
+      @media (max-width: 576px) {
+        .testimonial-carousel
+          .testimonial-item
+          .p-4.position-relative
+          > .d-flex.align-items-center {
+          padding-right: 30px;
+        }
 
-  .testimonial-carousel .testimonial-item .p-4.position-relative
-    > .fa-quote-right {
-    font-size: 1.35rem;
-  }
+        .testimonial-carousel
+          .testimonial-item
+          .p-4.position-relative
+          > .fa-quote-right {
+          font-size: 1.35rem;
+        }
 
-  .testimonial-carousel .testimonial-item h4 {
-    font-size: 1.1rem;
-  }
-}
+        .testimonial-carousel .testimonial-item h4 {
+          font-size: 1.1rem;
+        }
+      }
 
       /* =========================================
    CJS MISSION & VISION SECTION
@@ -563,76 +573,75 @@
           text-align: center;
         }
       }
-      
-/* =========================================
+
+      /* =========================================
    CLARKE SENIOR SCHOOL
    Scroll-triggered reveal animations
 ========================================= */
 
-.css-scroll-reveal {
-    opacity: 0;
-    transform: translate3d(0, 35px, 0);
-    transition:
-        opacity 750ms ease,
-        transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--css-reveal-delay, 0ms);
-}
+      .css-scroll-reveal {
+        opacity: 0;
+        transform: translate3d(0, 35px, 0);
+        transition:
+          opacity 750ms ease,
+          transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--css-reveal-delay, 0ms);
+      }
 
-/* Reveal from different directions */
-.css-reveal-up {
-    transform: translate3d(0, 35px, 0);
-}
+      /* Reveal from different directions */
+      .css-reveal-up {
+        transform: translate3d(0, 35px, 0);
+      }
 
-.css-reveal-left {
-    transform: translate3d(-45px, 0, 0);
-}
+      .css-reveal-left {
+        transform: translate3d(-45px, 0, 0);
+      }
 
-.css-reveal-right {
-    transform: translate3d(45px, 0, 0);
-}
+      .css-reveal-right {
+        transform: translate3d(45px, 0, 0);
+      }
 
-.css-reveal-down {
-    transform: translate3d(0, -30px, 0);
-}
+      .css-reveal-down {
+        transform: translate3d(0, -30px, 0);
+      }
 
-.css-reveal-zoom {
-    transform: scale(0.95);
-}
+      .css-reveal-zoom {
+        transform: scale(0.95);
+      }
 
-/* Activated when the element enters the viewport */
-.css-scroll-reveal.css-revealed {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-}
+      /* Activated when the element enters the viewport */
+      .css-scroll-reveal.css-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
 
-/* Subtle image hover effect */
-.container-fluid img {
-    transition: transform 650ms ease;
-}
+      /* Subtle image hover effect */
+      .container-fluid img {
+        transition: transform 650ms ease;
+      }
 
-.container-fluid .overflow-hidden:hover img,
-.container-fluid .img-border-radius:hover img {
-    transform: scale(1.025);
-}
+      .container-fluid .overflow-hidden:hover img,
+      .container-fluid .img-border-radius:hover img {
+        transform: scale(1.025);
+      }
 
-/* Accessibility: respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    .css-scroll-reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-    }
+      /* Accessibility: respect reduced-motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        .css-scroll-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
 
-    .container-fluid img {
-        transition: none !important;
-    }
+        .container-fluid img {
+          transition: none !important;
+        }
 
-    .container-fluid .overflow-hidden:hover img,
-    .container-fluid .img-border-radius:hover img {
-        transform: none !important;
-    }
-}
-
+        .container-fluid .overflow-hidden:hover img,
+        .container-fluid .img-border-radius:hover img {
+          transform: none !important;
+        }
+      }
     </style>
     <link
       rel="canonical"
@@ -767,10 +776,7 @@
                   <a href="education values css" class="dropdown-item">
                     Our Educational Values
                   </a>
-                  <a
-                    href="Clarke Senior School#team"
-                    class="dropdown-item"
-                  >
+                  <a href="Clarke Senior School#team" class="dropdown-item">
                     Our Team
                   </a>
                   <a href="CSS_School Day" class="dropdown-item">
@@ -786,9 +792,7 @@
               <a href="https://ciu.ac.ug/" class="nav-item nav-link"> CIU </a>
 
               <!-- Admissions -->
-              <a href="admissions" class="nav-item nav-link">
-                Admissions
-              </a>
+              <a href="admissions" class="nav-item nav-link"> Admissions </a>
 
               <!-- Get in Touch -->
               <!-- <a href="event.html" class="nav-item nav-link"> Get in Touch </a> -->
@@ -1991,7 +1995,7 @@
               </div>
             </div>
           </div>
-           <!-- Ms Aidah Kobusinje -->
+          <!-- Ms Aidah Kobusinje -->
           <div class="team-item-wrapper px-2">
             <div
               class="team-item border border-primary img-border-radius overflow-hidden bg-white"
@@ -2054,204 +2058,203 @@
     </div>
     <!-- Team End -->
 
-   
-<!-- Our Commitment Start -->
-<div class="container-fluid testimonial py-5">
-  <div class="container py-5">
-    <div class="mx-auto text-center" style="max-width: 700px">
-      <h4
-        class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
-      >
-        Our Commitment
-      </h4>
+    <!-- Our Commitment Start -->
+    <div class="container-fluid testimonial py-5">
+      <div class="container py-5">
+        <div class="mx-auto text-center" style="max-width: 700px">
+          <h4
+            class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"
+          >
+            Our Commitment
+          </h4>
 
-      <h2 class="mb-4 display-3">Preparing Students for the Future</h2>
+          <h2 class="mb-4 display-3">Preparing Students for the Future</h2>
 
-      <p class="text-dark mb-5">
-        Clarke Senior School partners with families and the wider community
-        to provide an enriching educational environment where students
-        develop academic excellence, critical thinking, integrity and the
-        confidence to become responsible leaders and lifelong learners.
-      </p>
+          <p class="text-dark mb-5">
+            Clarke Senior School partners with families and the wider community
+            to provide an enriching educational environment where students
+            develop academic excellence, critical thinking, integrity and the
+            confidence to become responsible leaders and lifelong learners.
+          </p>
+        </div>
+
+        <!-- Commitment Carousel -->
+        <div class="owl-carousel testimonial-carousel">
+          <!-- Commitment 1 -->
+          <div
+            class="testimonial-item img-border-radius bg-light border border-primary p-4"
+          >
+            <div class="p-4 position-relative">
+              <i
+                class="fa fa-quote-right fa-2x text-primary position-absolute"
+                style="top: 15px; right: 15px"
+              ></i>
+
+              <div class="d-flex align-items-center">
+                <div
+                  class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="fas fa-brain fa-2x text-primary"></i>
+                </div>
+
+                <div class="ms-4">
+                  <h4 class="text-dark">Encouraging Critical Thinking</h4>
+                  <p class="m-0 pb-2">Inquiry &amp; Problem-Solving</p>
+
+                  <div class="d-flex pe-5">
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-top border-primary mt-4 pt-3">
+                <p class="mb-0">
+                  We challenge students to question, analyse and evaluate ideas,
+                  strengthening their ability to solve problems, think
+                  independently and make informed decisions in an ever-changing
+                  world.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commitment 2 -->
+          <div
+            class="testimonial-item img-border-radius bg-light border border-primary p-4"
+          >
+            <div class="p-4 position-relative">
+              <i
+                class="fa fa-quote-right fa-2x text-primary position-absolute"
+                style="top: 15px; right: 15px"
+              ></i>
+
+              <div class="d-flex align-items-center">
+                <div
+                  class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="fas fa-flask fa-2x text-primary"></i>
+                </div>
+
+                <div class="ms-4">
+                  <h4 class="text-dark">Inspiring Innovation</h4>
+                  <p class="m-0 pb-2">Creativity &amp; Discovery</p>
+
+                  <div class="d-flex pe-5">
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-top border-primary mt-4 pt-3">
+                <p class="mb-0">
+                  We encourage students to explore new ideas, apply classroom
+                  knowledge and engage in practical learning experiences that
+                  nurture creativity, curiosity and confidence in their
+                  abilities.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commitment 3 -->
+          <div
+            class="testimonial-item img-border-radius bg-light border border-primary p-4"
+          >
+            <div class="p-4 position-relative">
+              <i
+                class="fa fa-quote-right fa-2x text-primary position-absolute"
+                style="top: 15px; right: 15px"
+              ></i>
+
+              <div class="d-flex align-items-center">
+                <div
+                  class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="fas fa-user-tie fa-2x text-primary"></i>
+                </div>
+
+                <div class="ms-4">
+                  <h4 class="text-dark">Building Future Leaders</h4>
+                  <p class="m-0 pb-2">Integrity &amp; Responsibility</p>
+
+                  <div class="d-flex pe-5">
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-top border-primary mt-4 pt-3">
+                <p class="mb-0">
+                  We nurture respectful, disciplined and responsible young
+                  people who demonstrate integrity, collaborate with others and
+                  develop the leadership skills needed to make a positive
+                  difference.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commitment 4 -->
+          <div
+            class="testimonial-item img-border-radius bg-light border border-primary p-4"
+          >
+            <div class="p-4 position-relative">
+              <i
+                class="fa fa-quote-right fa-2x text-primary position-absolute"
+                style="top: 15px; right: 15px"
+              ></i>
+
+              <div class="d-flex align-items-center">
+                <div
+                  class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="fas fa-graduation-cap fa-2x text-primary"></i>
+                </div>
+
+                <div class="ms-4">
+                  <h4 class="text-dark">Pursuing Academic Excellence</h4>
+                  <p class="m-0 pb-2">Growth &amp; Lifelong Learning</p>
+
+                  <div class="d-flex pe-5">
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                    <i class="fas fa-star text-primary"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-top border-primary mt-4 pt-3">
+                <p class="mb-0">
+                  We inspire students to pursue their full potential, embrace
+                  challenges and develop the knowledge, resilience and skills
+                  needed for further education, meaningful careers and lifelong
+                  growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <!-- Commitment Carousel -->
-    <div class="owl-carousel testimonial-carousel">
-
-      <!-- Commitment 1 -->
-      <div
-        class="testimonial-item img-border-radius bg-light border border-primary p-4"
-      >
-        <div class="p-4 position-relative">
-          <i
-            class="fa fa-quote-right fa-2x text-primary position-absolute"
-            style="top: 15px; right: 15px"
-          ></i>
-
-          <div class="d-flex align-items-center">
-            <div
-              class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
-              style="width: 80px; height: 80px"
-            >
-              <i class="fas fa-brain fa-2x text-primary"></i>
-            </div>
-
-            <div class="ms-4">
-              <h4 class="text-dark">Encouraging Critical Thinking</h4>
-              <p class="m-0 pb-2">Inquiry &amp; Problem-Solving</p>
-
-              <div class="d-flex pe-5">
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-              </div>
-            </div>
-          </div>
-
-          <div class="border-top border-primary mt-4 pt-3">
-            <p class="mb-0">
-              We challenge students to question, analyse and evaluate ideas,
-              strengthening their ability to solve problems, think independently
-              and make informed decisions in an ever-changing world.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Commitment 2 -->
-      <div
-        class="testimonial-item img-border-radius bg-light border border-primary p-4"
-      >
-        <div class="p-4 position-relative">
-          <i
-            class="fa fa-quote-right fa-2x text-primary position-absolute"
-            style="top: 15px; right: 15px"
-          ></i>
-
-          <div class="d-flex align-items-center">
-            <div
-              class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
-              style="width: 80px; height: 80px"
-            >
-              <i class="fas fa-flask fa-2x text-primary"></i>
-            </div>
-
-            <div class="ms-4">
-              <h4 class="text-dark">Inspiring Innovation</h4>
-              <p class="m-0 pb-2">Creativity &amp; Discovery</p>
-
-              <div class="d-flex pe-5">
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-              </div>
-            </div>
-          </div>
-
-          <div class="border-top border-primary mt-4 pt-3">
-            <p class="mb-0">
-              We encourage students to explore new ideas, apply classroom
-              knowledge and engage in practical learning experiences that
-              nurture creativity, curiosity and confidence in their abilities.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Commitment 3 -->
-      <div
-        class="testimonial-item img-border-radius bg-light border border-primary p-4"
-      >
-        <div class="p-4 position-relative">
-          <i
-            class="fa fa-quote-right fa-2x text-primary position-absolute"
-            style="top: 15px; right: 15px"
-          ></i>
-
-          <div class="d-flex align-items-center">
-            <div
-              class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
-              style="width: 80px; height: 80px"
-            >
-              <i class="fas fa-user-tie fa-2x text-primary"></i>
-            </div>
-
-            <div class="ms-4">
-              <h4 class="text-dark">Building Future Leaders</h4>
-              <p class="m-0 pb-2">Integrity &amp; Responsibility</p>
-
-              <div class="d-flex pe-5">
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-              </div>
-            </div>
-          </div>
-
-          <div class="border-top border-primary mt-4 pt-3">
-            <p class="mb-0">
-              We nurture respectful, disciplined and responsible young people
-              who demonstrate integrity, collaborate with others and develop
-              the leadership skills needed to make a positive difference.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Commitment 4 -->
-      <div
-        class="testimonial-item img-border-radius bg-light border border-primary p-4"
-      >
-        <div class="p-4 position-relative">
-          <i
-            class="fa fa-quote-right fa-2x text-primary position-absolute"
-            style="top: 15px; right: 15px"
-          ></i>
-
-          <div class="d-flex align-items-center">
-            <div
-              class="border border-primary bg-white rounded-circle d-flex align-items-center justify-content-center"
-              style="width: 80px; height: 80px"
-            >
-              <i class="fas fa-graduation-cap fa-2x text-primary"></i>
-            </div>
-
-            <div class="ms-4">
-              <h4 class="text-dark">Pursuing Academic Excellence</h4>
-              <p class="m-0 pb-2">Growth &amp; Lifelong Learning</p>
-
-              <div class="d-flex pe-5">
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-                <i class="fas fa-star text-primary"></i>
-              </div>
-            </div>
-          </div>
-
-          <div class="border-top border-primary mt-4 pt-3">
-            <p class="mb-0">
-              We inspire students to pursue their full potential, embrace
-              challenges and develop the knowledge, resilience and skills
-              needed for further education, meaningful careers and lifelong
-              growth.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-<!-- Our Commitment End -->
-
+    <!-- Our Commitment End -->
 
     <!-- Footer Start -->
     <div class="container-fluid footer py-5">
@@ -2423,7 +2426,7 @@
             </div>
           </div>
 
-            <!-- School Gallery -->
+          <!-- School Gallery -->
           <div class="col-md-6 col-lg-4 col-xl-3">
             <div class="footer-item">
               <h4
@@ -2675,137 +2678,119 @@
           }
         });
       });
-      
-/* =========================================
+
+      /* =========================================
    CLARKE SENIOR SCHOOL
    Scroll reveal controller
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+      document.addEventListener("DOMContentLoaded", function () {
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
 
-    // Keep all content visible when animations are unavailable.
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-        return;
-    }
+        // Keep all content visible when animations are unavailable.
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          return;
+        }
 
-    const pageSections = document.querySelectorAll(
-        "section.container-fluid, " +
-        ".container-fluid.team, " +
-        ".container-fluid.testimonial"
-    );
+        const pageSections = document.querySelectorAll(
+          "section.container-fluid, " +
+            ".container-fluid.team, " +
+            ".container-fluid.testimonial",
+        );
 
-    const animatedElements = new Set();
+        const animatedElements = new Set();
 
-    function addReveal(element, direction, delay = 0) {
-        if (!element || animatedElements.has(element)) {
+        function addReveal(element, direction, delay = 0) {
+          if (!element || animatedElements.has(element)) {
             return;
+          }
+
+          animatedElements.add(element);
+
+          element.classList.add("css-scroll-reveal", direction);
+
+          if (delay > 0) {
+            element.style.setProperty("--css-reveal-delay", delay + "ms");
+          }
         }
 
-        animatedElements.add(element);
+        pageSections.forEach(function (section, sectionIndex) {
+          const container = section.querySelector(":scope > .container");
 
-        element.classList.add(
-            "css-scroll-reveal",
-            direction
-        );
-
-        if (delay > 0) {
-            element.style.setProperty(
-                "--css-reveal-delay",
-                delay + "ms"
-            );
-        }
-    }
-
-    pageSections.forEach(function (section, sectionIndex) {
-        const container = section.querySelector(
-            ":scope > .container"
-        );
-
-        if (!container) {
+          if (!container) {
             return;
-        }
+          }
 
-        // Section headings enter from above.
-        const heading = container.querySelector(
-            ":scope > .mx-auto"
-        );
+          // Section headings enter from above.
+          const heading = container.querySelector(":scope > .mx-auto");
 
-        if (heading) {
+          if (heading) {
             addReveal(heading, "css-reveal-down");
-        }
+          }
 
-        // Animate the main columns without changing their layout.
-        const mainColumns = container.querySelectorAll(
-            ":scope > .row > [class*='col-']"
-        );
+          // Animate the main columns without changing their layout.
+          const mainColumns = container.querySelectorAll(
+            ":scope > .row > [class*='col-']",
+          );
 
-        mainColumns.forEach(function (column, index) {
-            const direction = index % 2 === 0
-                ? "css-reveal-left"
-                : "css-reveal-right";
+          mainColumns.forEach(function (column, index) {
+            const direction =
+              index % 2 === 0 ? "css-reveal-left" : "css-reveal-right";
 
             addReveal(column, direction, index * 120);
-        });
+          });
 
-        // Reveal full-width feature panels and callouts.
-        const fullWidthPanels = container.querySelectorAll(
+          // Reveal full-width feature panels and callouts.
+          const fullWidthPanels = container.querySelectorAll(
             ":scope > .row > .col-12 > div, " +
-            ":scope > .row.mt-5 > .col-12 > div"
-        );
+              ":scope > .row.mt-5 > .col-12 > div",
+          );
 
-        fullWidthPanels.forEach(function (panel) {
+          fullWidthPanels.forEach(function (panel) {
             addReveal(panel, "css-reveal-up");
-        });
+          });
 
-        // Reveal the team and commitment carousels as a whole.
-        const carousel = container.querySelector(
-            ":scope > .owl-carousel"
-        );
+          // Reveal the team and commitment carousels as a whole.
+          const carousel = container.querySelector(":scope > .owl-carousel");
 
-        if (carousel) {
+          if (carousel) {
             addReveal(carousel, "css-reveal-up");
-        }
+          }
 
-        // Stagger the curriculum feature cards.
-        const curriculumCards = section.querySelectorAll(
-            ".row.g-3 > [class*='col-'] > div"
+          // Stagger the curriculum feature cards.
+          const curriculumCards = section.querySelectorAll(
+            ".row.g-3 > [class*='col-'] > div",
+          );
+
+          curriculumCards.forEach(function (card, index) {
+            addReveal(card, "css-reveal-up", Math.min(index * 110, 330));
+          });
+        });
+
+        // Reveal content only when it approaches the viewport.
+        const observer = new IntersectionObserver(
+          function (entries, currentObserver) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("css-revealed");
+
+                // Animate once, rather than replaying on every scroll.
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px",
+          },
         );
 
-        curriculumCards.forEach(function (card, index) {
-            addReveal(
-                card,
-                "css-reveal-up",
-                Math.min(index * 110, 330)
-            );
+        animatedElements.forEach(function (element) {
+          observer.observe(element);
         });
-    });
-
-    // Reveal content only when it approaches the viewport.
-    const observer = new IntersectionObserver(
-        function (entries, currentObserver) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("css-revealed");
-
-                    // Animate once, rather than replaying on every scroll.
-                    currentObserver.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
-
-    animatedElements.forEach(function (element) {
-        observer.observe(element);
-    });
-});
-
+      });
     </script>
   </body>
 </html>
