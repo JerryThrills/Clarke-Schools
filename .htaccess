@@ -1,23 +1,21 @@
 # ==========================================================
-# EHERF - Clean URLs
-# Remove .html extension from visible URLs
+# Clarke Junior School - Clean URLs
+# Remove .html extensions from visible URLs
 # ==========================================================
 
 RewriteEngine On
 
 # ----------------------------------------------------------
 # 1. Redirect direct .html requests to clean URLs
-#    Example:
-#    /about.html → /about
+# Example: /about.html -> /about
 # ----------------------------------------------------------
 
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteRule ^(.+)\.html$ /$1 [R=301,L,NE]
 
 # ----------------------------------------------------------
-# 2. Internally serve the .html file
-#    Example:
-#    /about → /about.html
+# 2. Internally serve .html files for clean URLs
+# Example: /about -> /about.html
 # ----------------------------------------------------------
 
 RewriteCond %{REQUEST_FILENAME} !-d
