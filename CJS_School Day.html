@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
     <title>School Day, Clubs & Student Life | Clarke Junior School</title>
 
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -69,6 +70,68 @@
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
     <style>
+      /* Slideshow container */
+      .cjs-uniform-slideshow {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      /* All images occupy the same position */
+      .cjs-uniform-slideshow .slideshow-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: translateX(0);
+        transition:
+          opacity 1.8s ease-in-out,
+          transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+
+      /* Establish the container height using the first image */
+      .cjs-uniform-slideshow .slideshow-image:first-child {
+        position: relative;
+        display: block;
+      }
+
+      /* Active image */
+      .cjs-uniform-slideshow .slideshow-image.active {
+        opacity: 1;
+        transform: translate(0, 0);
+        z-index: 2;
+        pointer-events: auto;
+      }
+
+      /* Incoming from the left */
+      .cjs-uniform-slideshow .slideshow-image.enter-from-left {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+
+      /* Incoming from the right */
+      .cjs-uniform-slideshow .slideshow-image.enter-from-right {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      /* Incoming from the top */
+      .cjs-uniform-slideshow .slideshow-image.enter-from-top {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      /* Respect reduced-motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        .cjs-uniform-slideshow .slideshow-image {
+          transition: none;
+        }
+      }
+
       /* =========================================================
    CJS SCHOOL LIFE — SCROLL REVEAL ANIMATIONS
 ========================================================= */
@@ -2541,11 +2604,30 @@
           <!-- Image -->
           <div class="col-lg-6">
             <div class="cjs-uniform-image-wrapper">
-              <div class="cjs-uniform-image">
+              <div class="cjs-uniform-image cjs-uniform-slideshow">
+                <!-- Image 1 -->
                 <img
                   src="img/BACK TO SCHOOL.jpg"
                   alt="Clarke Junior School uniform"
-                  class="img-fluid"
+                  class="img-fluid slideshow-image active slide-from-left"
+                  loading="eager"
+                  decoding="async"
+                />
+
+                <!-- Image 2 -->
+                <img
+                  src="assets/img/Atim-Kelly-3.jpg"
+                  alt="Clarke Junior School"
+                  class="img-fluid slideshow-image"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <!-- Image 3 -->
+                <img
+                  src="assets/img/P4Shoebill-1.jpg"
+                  alt="Clarke Junior School activities"
+                  class="img-fluid slideshow-image"
                   loading="lazy"
                   decoding="async"
                 />
@@ -3251,6 +3333,116 @@
 
         animatedElements.forEach(function (element) {
           observer.observe(element);
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const slideshow = document.querySelector(".cjs-uniform-slideshow");
+
+        if (!slideshow) return;
+
+        const images = Array.from(
+          slideshow.querySelectorAll(".slideshow-image"),
+        );
+
+        if (images.length < 2) return;
+
+        const directions = [
+          "enter-from-left",
+          "enter-from-right",
+          "enter-from-top",
+        ];
+
+        const displayDuration = 4000;
+        const transitionDuration = 2000;
+
+        let currentIndex = 0;
+        let slideshowTimer;
+
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        // Preload images to help avoid delays during transitions.
+        images.forEach((image) => {
+          image.loading = "eager";
+        });
+
+        function showNextImage() {
+          const currentImage = images[currentIndex];
+          const nextIndex = (currentIndex + 1) % images.length;
+          const nextImage = images[nextIndex];
+
+          const direction = directions[nextIndex % directions.length];
+
+          // Prepare the next image outside the visible area.
+          nextImage.classList.remove(
+            "active",
+            "enter-from-left",
+            "enter-from-right",
+            "enter-from-top",
+          );
+
+          nextImage.classList.add(direction);
+
+          // Make it the incoming image.
+          nextImage.style.zIndex = "3";
+          currentImage.style.zIndex = "2";
+
+          // Force the browser to register the starting position.
+          void nextImage.offsetWidth;
+
+          // Start the smooth transition.
+          requestAnimationFrame(() => {
+            nextImage.classList.remove(direction);
+            nextImage.classList.add("active");
+
+            currentImage.classList.remove("active");
+
+            // Clean up after the transition.
+            window.setTimeout(() => {
+              currentImage.style.zIndex = "";
+              nextImage.style.zIndex = "";
+            }, transitionDuration);
+          });
+
+          currentIndex = nextIndex;
+        }
+
+        function startSlideshow() {
+          window.clearInterval(slideshowTimer);
+
+          if (reducedMotion) return;
+
+          slideshowTimer = window.setInterval(
+            showNextImage,
+            displayDuration + transitionDuration,
+          );
+        }
+
+        // Ensure only the first image is initially active.
+        images.forEach((image, index) => {
+          image.classList.remove(
+            "active",
+            "enter-from-left",
+            "enter-from-right",
+            "enter-from-top",
+          );
+
+          if (index === 0) {
+            image.classList.add("active");
+          }
+        });
+
+        startSlideshow();
+
+        // Pause when the browser tab is hidden.
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            window.clearInterval(slideshowTimer);
+          } else {
+            startSlideshow();
+          }
         });
       });
     </script>

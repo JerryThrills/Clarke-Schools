@@ -3824,58 +3824,163 @@ h1, h2, h3, h4, h5, h6,
    CJS NEWSLETTER NOTIFICATIONS
    ========================================================== */
 
+/* ==========================================================
+   CLARKE JUNIOR SCHOOL - NEWSLETTER NOTIFICATIONS
+   Brand colours:
+   Primary Green: #106053
+   Accent Green:  #8dc642
+   Light Green:   #b7d1c8
+   White:         #ffffff
+   ========================================================== */
+
+/* Newsletter notification container */
 .cjs-newsletter-notification {
-    position: relative;
-    margin-bottom: 16px;
-    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 0 14px;
+    padding: 12px 14px;
+
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 8px;
+
+    font-family: inherit;
     font-size: 14px;
     line-height: 1.6;
     font-weight: 500;
-    overflow-wrap: anywhere;
-    animation: cjsNewsletterNotificationIn 0.35s ease-out;
+
+    opacity: 0;
+    transform: translateY(-6px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
 }
 
+/* Ensure the HTML hidden attribute always works. */
 .cjs-newsletter-notification[hidden] {
     display: none !important;
 }
 
+/* Notification visible state */
+.cjs-newsletter-notification.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Success notification */
 .cjs-newsletter-notification.is-success {
-    color: #106053;
-    background-color: #edf7e5;
-    border-color: #8dc642;
-    border-left: 5px solid #106053;
+    color: #155b37;
+    background-color: #eaf7ed;
+    border-color: #a9d9b5;
 }
 
 /* Error notification */
 .cjs-newsletter-notification.is-error {
     color: #842029;
     background-color: #fff0f0;
-    border-color: #f1b5b9;
-    border-left: 5px solid #b42332;
+    border-color: #f1b7bd;
 }
 
-/* Notification entrance animation */
-@keyframes cjsNewsletterNotificationIn {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
+/* Notification icon */
+.cjs-newsletter-notification::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    flex: 0 0 22px;
+
+    width: 22px;
+    height: 22px;
+
+    margin-top: 1px;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+
+    box-sizing: border-box;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 576px) {
+/* Success icon */
+.cjs-newsletter-notification.is-success::before {
+    content: "\2713";
+    color: #ffffff;
+    background-color: #218838;
+}
+
+/* Error icon */
+.cjs-newsletter-notification.is-error::before {
+    content: "!";
+    color: #ffffff;
+    background-color: #c62828;
+}
+
+/* Newsletter input focus */
+#cjs-newsletter-email:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(16, 96, 83, 0.15);
+}
+
+/* Newsletter submit button */
+#cjs-newsletter-submit {
+    white-space: nowrap;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Button hover */
+#cjs-newsletter-submit:not(:disabled):hover {
+    background-color: #0b493f;
+    border-color: #0b493f;
+    transform: translateY(-1px);
+}
+
+/* Button processing state */
+#cjs-newsletter-submit:disabled {
+    cursor: wait;
+    opacity: 0.7;
+    transform: none;
+}
+
+/* Keyboard accessibility */
+#cjs-newsletter-submit:focus-visible,
+#cjs-newsletter-email:focus-visible {
+    outline: 2px solid #106053;
+    outline-offset: 3px;
+}
+
+/* Small screens */
+@media (max-width: 480px) {
     .cjs-newsletter-notification {
-        padding: 12px 14px;
+        padding: 10px 12px;
         font-size: 13px;
-        margin-bottom: 14px;
+        gap: 8px;
+    }
+
+    #cjs-newsletter-submit {
+        padding: 8px 12px !important;
+        font-size: 13px;
+    }
+
+    #cjs-newsletter-email {
+        font-size: 14px;
+    }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    .cjs-newsletter-notification,
+    #cjs-newsletter-submit {
+        transition: none;
     }
 }
 

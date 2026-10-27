@@ -1,4 +1,3 @@
-
 <?php
 
 declare(strict_types=1);
@@ -8,16 +7,18 @@ declare(strict_types=1);
    ========================================================== */
 
 header('Content-Type: application/json; charset=UTF-8');
+header('Cache-Control: no-store');
 
-/**
- * Return a JSON response and stop execution.
- */
+/* ==========================================================
+   RESPONSE FUNCTION
+   ========================================================== */
+
 function newsletterResponse(
-    int $statusCode,
+    int $status,
     bool $success,
     string $message
 ): void {
-    http_response_code($statusCode);
+    http_response_code($status);
 
     echo json_encode([
         'success' => $success,
@@ -28,7 +29,7 @@ function newsletterResponse(
 }
 
 /* ==========================================================
-   1. ACCEPT POST REQUESTS ONLY
+   ACCEPT POST REQUESTS ONLY
    ========================================================== */
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -37,28 +38,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     newsletterResponse(
         405,
         false,
-        'Invalid request. Please submit the newsletter form.'
+        'Invalid request.'
     );
 }
 
 /* ==========================================================
-   2. EMAIL CONFIGURATION
+   SCHOOL EMAIL CONFIGURATION
    ========================================================== */
 
-// School inbox that receives subscription notifications.
 $to = 'info@inquirediscoverlearn.com';
-
-// Use an existing, authorized mailbox on the school domain.
 $from = 'website@inquirediscoverlearn.com';
 
 /* ==========================================================
-   3. RETRIEVE EMAIL ADDRESS
+   RETRIEVE EMAIL
    ========================================================== */
 
 $email = trim((string) ($_POST['email'] ?? ''));
 
 /* ==========================================================
-   4. VALIDATE EMAIL ADDRESS
+   VALIDATE EMAIL
    ========================================================== */
 
 if ($email === '') {
@@ -71,7 +69,7 @@ if ($email === '') {
 
 if (
     strlen($email) > 254 ||
-    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    filter_var($email, FILTER_VALIDATE_EMAIL) === false ||
     preg_match('/[\r\n]/', $email)
 ) {
     newsletterResponse(
@@ -82,7 +80,7 @@ if (
 }
 
 /* ==========================================================
-   5. PREPARE EMAIL CONTENT
+   SANITIZE EMAIL FOR HTML DISPLAY
    ========================================================== */
 
 $safeEmail = htmlspecialchars(
@@ -91,7 +89,15 @@ $safeEmail = htmlspecialchars(
     'UTF-8'
 );
 
-$emailSubject = 'New Clarke Junior School Newsletter Subscription';
+/* ==========================================================
+   EMAIL SUBJECT
+   ========================================================== */
+
+$subject = 'New Clarke Junior School Newsletter Subscription';
+
+/* ==========================================================
+   EMAIL BODY
+   ========================================================== */
 
 $emailBody = '
 <!DOCTYPE html>
@@ -101,40 +107,66 @@ $emailBody = '
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Newsletter Subscription</title>
 </head>
-<body style="margin:0;padding:24px;background-color:#f4f7f5;font-family:Arial,sans-serif;color:#333333;">
 
-    <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #dddddd;">
+<body style="
+    margin:0;
+    padding:24px;
+    background:#f4f7f5;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#333;
+">
 
-        <div style="padding:24px;background-color:#106053;color:#ffffff;">
-            <h2 style="margin:0;font-size:22px;">
-                Clarke Junior School
-            </h2>
+    <div style="
+        max-width:600px;
+        margin:auto;
+        background:#fff;
+        border:1px solid #ddd;
+        border-radius:10px;
+        overflow:hidden;
+    ">
 
-            <p style="margin:8px 0 0;font-size:14px;">
+        <div style="
+            padding:24px;
+            background:#106053;
+            color:#fff;
+        ">
+            <h2 style="margin:0;">Clarke Junior School</h2>
+
+            <p style="margin-bottom:0;">
                 Newsletter Subscription Notification
             </p>
         </div>
 
         <div style="padding:24px;line-height:1.7;">
 
-            <p>A visitor has submitted their email address through the school website newsletter section.</p>
-
             <p>
-                <strong>Email Address:</strong><br>
-                <a href="mailto:' . $safeEmail . '" style="color:#106053;">'
-                    . $safeEmail .
-                '</a>
+                A visitor has subscribed to school updates through
+                the Clarke Junior School website.
             </p>
 
-            <hr style="border:0;border-top:1px solid #dddddd;margin:24px 0;">
+            <p>
+                <strong>Subscriber Email:</strong><br>
 
-            <p style="font-size:13px;color:#666666;">
-                Submitted through the Clarke Junior School website.
+                <a href="mailto:' . $safeEmail . '"
+                   style="color:#106053;">
+                    ' . $safeEmail . '
+                </a>
+            </p>
+
+            <hr style="border:0;border-top:1px solid #ddd;">
+
+            <p style="font-size:13px;color:#666;">
+                Submitted through the school website newsletter form.
             </p>
 
         </div>
 
-        <div style="padding:14px 24px;background-color:#8dc642;color:#106053;font-size:12px;">
+        <div style="
+            padding:14px 24px;
+            background:#8dc642;
+            color:#106053;
+            font-size:12px;
+        ">
             Clarke Junior School | Inquire, Discover, Learn
         </div>
 
@@ -145,49 +177,54 @@ $emailBody = '
 ';
 
 /* ==========================================================
-   6. EMAIL HEADERS
+   EMAIL HEADERS
    ========================================================== */
 
 $headers = [
     'From' => 'Clarke Junior School Website <' . $from . '>',
+    'Reply-To' => $email,
     'MIME-Version' => '1.0',
-    'Content-Type' => 'text/html; charset=UTF-8',
-    'X-Mailer' => 'PHP/' . PHP_VERSION
+    'Content-Type' => 'text/html; charset=UTF-8'
 ];
 
 /* ==========================================================
-   7. SEND SUBSCRIPTION NOTIFICATION
+   SEND EMAIL
    ========================================================== */
 
 try {
     $sent = mail(
         $to,
-        $emailSubject,
+        $subject,
         $emailBody,
         $headers
     );
+
 } catch (Throwable $exception) {
     error_log(
-        'CJS newsletter email error: ' . $exception->getMessage()
+        'CJS Newsletter Error: ' . $exception->getMessage()
     );
 
     $sent = false;
 }
 
+/* ==========================================================
+   RETURN RESULT
+   ========================================================== */
+
 if ($sent) {
     newsletterResponse(
         200,
         true,
-        'Thank you for your interest! Your email has been submitted successfully.'
+        'Thank you for subscribing to Clarke Junior School updates!'
     );
 }
 
 error_log(
-    'CJS newsletter notification could not be sent by the mail function.'
+    'CJS Newsletter: The mail function could not send the notification.'
 );
 
 newsletterResponse(
     500,
     false,
-    'Sorry, we could not process your subscription right now. Please try again later.'
+    'Sorry, we could not process your subscription. Please try again later.'
 );

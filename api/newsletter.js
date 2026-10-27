@@ -11,110 +11,123 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (!form || !emailInput || !submitButton || !notification) {
-        console.error("Newsletter form elements could not be found.");
+        console.error("CJS Newsletter: Form elements not found.");
         return;
     }
 
     let notificationTimeout;
+    let isSubmitting = false;
 
-    /**
-     * Display a notification and hide it after five seconds.
-     */
-    function showNewsletterNotification(message, type) {
+    function showNotification(message, type) {
         clearTimeout(notificationTimeout);
 
         notification.textContent = message;
 
-        notification.classList.remove("is-success", "is-error");
+        notification.className = "cjs-newsletter-notification";
         notification.classList.add(
             type === "success" ? "is-success" : "is-error"
         );
 
         notification.hidden = false;
 
+        requestAnimationFrame(() => {
+            notification.classList.add("is-visible");
+        });
+
         notificationTimeout = setTimeout(() => {
-            notification.hidden = true;
+            notification.classList.remove("is-visible");
+
+            setTimeout(() => {
+                notification.hidden = true;
+            }, 250);
         }, 5000);
     }
 
-    /**
-     * Submit the newsletter form without reloading the page.
-     */
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
 
         const email = emailInput.value.trim();
 
         if (!email) {
-            showNewsletterNotification(
+            showNotification(
                 "Please enter your email address.",
                 "error"
             );
+
             emailInput.focus();
             return;
         }
 
         if (!emailInput.checkValidity()) {
-            showNewsletterNotification(
+            showNotification(
                 "Please enter a valid email address.",
                 "error"
             );
+
             emailInput.focus();
             return;
         }
 
+        /*
+         * IMPORTANT:
+         * Create FormData BEFORE disabling the input.
+         * Disabled inputs are excluded from FormData.
+         */
+        const formData = new FormData(form);
+
+        // Use the trimmed email address.
+        formData.set("email", email);
+
         const originalButtonText = submitButton.textContent;
 
+        isSubmitting = true;
+
         submitButton.disabled = true;
-        submitButton.textContent = "Please wait...";
+        submitButton.textContent = "Submitting...";
+        submitButton.setAttribute("aria-busy", "true");
+
+        // Safe to disable after FormData has been created.
+        emailInput.disabled = true;
 
         try {
             const response = await fetch(form.action, {
                 method: "POST",
-                body: new FormData(form),
+                body: formData,
                 headers: {
                     Accept: "application/json"
-                }
+                },
+                credentials: "same-origin"
             });
 
-            // Read the response as text first so we can diagnose
-            // unexpected HTML, PHP warnings, or other output.
             const responseText = await response.text();
 
             let data;
 
             try {
                 data = JSON.parse(responseText);
-            } catch (parseError) {
-                console.error("Newsletter response is not valid JSON.");
-                console.error("HTTP status:", response.status);
+            } catch (error) {
                 console.error(
-                    "Content-Type:",
-                    response.headers.get("content-type")
-                );
-                console.error(
-                    "Server response:",
-                    responseText.slice(0, 2000)
+                    "CJS Newsletter: Invalid server response:",
+                    responseText
                 );
 
                 throw new Error(
-                    "The newsletter service returned an invalid response. Please try again later."
+                    "The newsletter service is temporarily unavailable. Please try again later."
                 );
             }
 
-            if (!response.ok || !data.success) {
-                console.error("Newsletter request failed:", {
-                    status: response.status,
-                    message: data.message
-                });
-
+            if (!response.ok || data.success !== true) {
                 throw new Error(
                     data.message ||
                     "We could not process your subscription. Please try again."
                 );
             }
 
-            showNewsletterNotification(
+            showNotification(
                 data.message ||
                     "Thank you for subscribing to Clarke Junior School updates!",
                 "success"
@@ -123,17 +136,22 @@ document.addEventListener("DOMContentLoaded", () => {
             form.reset();
 
         } catch (error) {
-            console.error("Newsletter subscription error:", error);
+            console.error("CJS Newsletter Error:", error);
 
-            showNewsletterNotification(
+            showNotification(
                 error.message ||
-                    "Unable to process your subscription. Please try again later.",
+                    "Unable to submit your email. Please try again later.",
                 "error"
             );
 
         } finally {
+            isSubmitting = false;
+
             submitButton.disabled = false;
+            submitButton.removeAttribute("aria-busy");
             submitButton.textContent = originalButtonText;
+
+            emailInput.disabled = false;
         }
     });
 });
