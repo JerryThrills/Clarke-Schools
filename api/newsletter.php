@@ -1,177 +1,193 @@
+
 <?php
 
+declare(strict_types=1);
+
 /* ==========================================================
-   EHERF - NEWSLETTER SUBSCRIPTION FORM
+   CLARKE JUNIOR SCHOOL - NEWSLETTER SUBSCRIPTION
    ========================================================== */
 
 header('Content-Type: application/json; charset=UTF-8');
 
-
-/* ==========================================================
-   ONLY ACCEPT POST REQUESTS
-   ========================================================== */
-
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-
-    http_response_code(405);
+/**
+ * Return a JSON response and stop execution.
+ */
+function newsletterResponse(
+    int $statusCode,
+    bool $success,
+    string $message
+): void {
+    http_response_code($statusCode);
 
     echo json_encode([
-        "success" => false,
-        "message" => "Invalid request."
+        'success' => $success,
+        'message' => $message
     ]);
 
     exit;
 }
 
-
 /* ==========================================================
-   EHERF EMAIL
+   1. ACCEPT POST REQUESTS ONLY
    ========================================================== */
 
-$to = "info@eherf.co.ug";
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
 
-
-/* ==========================================================
-   RETRIEVE EMAIL
-   ========================================================== */
-
-$email = trim(
-    $_POST['email'] ?? ''
-);
-
-
-/* ==========================================================
-   VALIDATE EMAIL
-   ========================================================== */
-
-if (empty($email)) {
-
-    http_response_code(400);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Please enter your email address."
-    ]);
-
-    exit;
+    newsletterResponse(
+        405,
+        false,
+        'Invalid request. Please submit the newsletter form.'
+    );
 }
 
+/* ==========================================================
+   2. EMAIL CONFIGURATION
+   ========================================================== */
+
+// School inbox that receives subscription notifications.
+$to = 'info@inquirediscoverlearn.com';
+
+// Use an existing, authorized mailbox on the school domain.
+$from = 'website@inquirediscoverlearn.com';
+
+/* ==========================================================
+   3. RETRIEVE EMAIL ADDRESS
+   ========================================================== */
+
+$email = trim((string) ($_POST['email'] ?? ''));
+
+/* ==========================================================
+   4. VALIDATE EMAIL ADDRESS
+   ========================================================== */
+
+if ($email === '') {
+    newsletterResponse(
+        400,
+        false,
+        'Please enter your email address.'
+    );
+}
 
 if (
-    !filter_var(
-        $email,
-        FILTER_VALIDATE_EMAIL
-    )
+    strlen($email) > 254 ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    preg_match('/[\r\n]/', $email)
 ) {
-
-    http_response_code(400);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Please enter a valid email address."
-    ]);
-
-    exit;
+    newsletterResponse(
+        400,
+        false,
+        'Please enter a valid email address.'
+    );
 }
 
-
 /* ==========================================================
-   SANITIZE EMAIL
+   5. PREPARE EMAIL CONTENT
    ========================================================== */
 
-$email = htmlspecialchars(
+$safeEmail = htmlspecialchars(
     $email,
-    ENT_QUOTES,
+    ENT_QUOTES | ENT_SUBSTITUTE,
     'UTF-8'
 );
 
+$emailSubject = 'New Clarke Junior School Newsletter Subscription';
+
+$emailBody = '
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter Subscription</title>
+</head>
+<body style="margin:0;padding:24px;background-color:#f4f7f5;font-family:Arial,sans-serif;color:#333333;">
+
+    <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #dddddd;">
+
+        <div style="padding:24px;background-color:#106053;color:#ffffff;">
+            <h2 style="margin:0;font-size:22px;">
+                Clarke Junior School
+            </h2>
+
+            <p style="margin:8px 0 0;font-size:14px;">
+                Newsletter Subscription Notification
+            </p>
+        </div>
+
+        <div style="padding:24px;line-height:1.7;">
+
+            <p>A visitor has submitted their email address through the school website newsletter section.</p>
+
+            <p>
+                <strong>Email Address:</strong><br>
+                <a href="mailto:' . $safeEmail . '" style="color:#106053;">'
+                    . $safeEmail .
+                '</a>
+            </p>
+
+            <hr style="border:0;border-top:1px solid #dddddd;margin:24px 0;">
+
+            <p style="font-size:13px;color:#666666;">
+                Submitted through the Clarke Junior School website.
+            </p>
+
+        </div>
+
+        <div style="padding:14px 24px;background-color:#8dc642;color:#106053;font-size:12px;">
+            Clarke Junior School | Inquire, Discover, Learn
+        </div>
+
+    </div>
+
+</body>
+</html>
+';
 
 /* ==========================================================
-   EMAIL SUBJECT
+   6. EMAIL HEADERS
    ========================================================== */
 
-$emailSubject =
-    "New EHERF Newsletter Subscription";
-
+$headers = [
+    'From' => 'Clarke Junior School Website <' . $from . '>',
+    'MIME-Version' => '1.0',
+    'Content-Type' => 'text/html; charset=UTF-8',
+    'X-Mailer' => 'PHP/' . PHP_VERSION
+];
 
 /* ==========================================================
-   EMAIL BODY
+   7. SEND SUBSCRIPTION NOTIFICATION
    ========================================================== */
 
-$emailBody =
-    "<html><body>";
-
-$emailBody .=
-    "<h2>New Newsletter Subscription</h2>";
-
-$emailBody .=
-    "<p>
-        <strong>Email Address:</strong>
-        <a href='mailto:{$email}'>
-            {$email}
-        </a>
-    </p>";
-
-$emailBody .=
-    "<hr>";
-
-$emailBody .=
-    "<p>
-        <strong>Submitted through:</strong>
-        EHERF Website Newsletter Subscription
-    </p>";
-
-$emailBody .=
-    "</body></html>";
-
-
-/* ==========================================================
-   EMAIL HEADERS
-   ========================================================== */
-
-$headers =
-    "From: EHERF Website <info@eherf.co.ug>\r\n";
-
-$headers .=
-    "Reply-To: {$email}\r\n";
-
-$headers .=
-    "MIME-Version: 1.0\r\n";
-
-$headers .=
-    "Content-Type: text/html; charset=UTF-8\r\n";
-
-
-/* ==========================================================
-   SEND EMAIL
-   ========================================================== */
-
-if (
-    mail(
+try {
+    $sent = mail(
         $to,
         $emailSubject,
         $emailBody,
         $headers
-    )
-) {
+    );
+} catch (Throwable $exception) {
+    error_log(
+        'CJS newsletter email error: ' . $exception->getMessage()
+    );
 
-    echo json_encode([
-        "success" => true,
-        "message" =>
-            "You have subscribed to the EHERF newsletter successfully."
-    ]);
-
-} else {
-
-    http_response_code(500);
-
-    echo json_encode([
-        "success" => false,
-        "message" =>
-            "Sorry, we were unable to process your subscription. Please try again later."
-    ]);
+    $sent = false;
 }
 
-exit;
+if ($sent) {
+    newsletterResponse(
+        200,
+        true,
+        'Thank you for your interest! Your email has been submitted successfully.'
+    );
+}
 
-?>
+error_log(
+    'CJS newsletter notification could not be sent by the mail function.'
+);
+
+newsletterResponse(
+    500,
+    false,
+    'Sorry, we could not process your subscription right now. Please try again later.'
+);

@@ -3820,6 +3820,66 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+/* ==========================================================
+   CJS NEWSLETTER NOTIFICATIONS
+   ========================================================== */
+
+.cjs-newsletter-notification {
+    position: relative;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    animation: cjsNewsletterNotificationIn 0.35s ease-out;
+}
+
+.cjs-newsletter-notification[hidden] {
+    display: none !important;
+}
+
+/* Success notification */
+.cjs-newsletter-notification.is-success {
+    color: #106053;
+    background-color: #edf7e5;
+    border-color: #8dc642;
+    border-left: 5px solid #106053;
+}
+
+/* Error notification */
+.cjs-newsletter-notification.is-error {
+    color: #842029;
+    background-color: #fff0f0;
+    border-color: #f1b5b9;
+    border-left: 5px solid #b42332;
+}
+
+/* Notification entrance animation */
+@keyframes cjsNewsletterNotificationIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+    .cjs-newsletter-notification {
+        padding: 12px 14px;
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+}
+
+
 
 
 

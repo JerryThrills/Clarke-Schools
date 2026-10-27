@@ -1500,26 +1500,61 @@
                             discovering and keep on learning for a better world.
                         </p>
 
-                        <!-- Newsletter -->
-                        <div class="border border-primary p-3 rounded bg-light">
-                            <h5 class="mb-3">Stay Connected</h5>
+                        
+<!-- Stay Connected / Newsletter Start -->
+<div class="border border-primary p-3 rounded bg-light">
+    <h5 class="mb-3">Stay Connected</h5>
 
-                            <p class="small mb-3">
-                                Receive school news, updates and important information from
-                                Clarke Junior School.
-                            </p>
+    <p class="small mb-3">
+        Receive school news, updates and important information from
+        Clarke Junior School.
+    </p>
 
-                            <div class="position-relative mx-auto border border-primary rounded"
-                                style="max-width: 400px">
-                                <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="email"
-                                    placeholder="Your email" aria-label="Your email address" />
+    <!-- Newsletter Notification -->
+    <div
+        id="cjs-newsletter-notification"
+        class="cjs-newsletter-notification"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        hidden
+    ></div>
 
-                                <button type="button"
-                                    class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2 text-white">
-                                    Sign Up
-                                </button>
-                            </div>
-                        </div>
+    <!-- Newsletter Form -->
+    <form
+        id="cjs-newsletter-form"
+        action="api/newsletter.php"
+        method="POST"
+        novalidate
+    >
+        <div
+            class="position-relative mx-auto border border-primary rounded"
+            style="max-width: 400px"
+        >
+            <input
+                id="cjs-newsletter-email"
+                name="email"
+                class="form-control border-0 w-100 py-3 ps-4 pe-5"
+                type="email"
+                placeholder="Your email"
+                aria-label="Your email address"
+                autocomplete="email"
+                maxlength="254"
+                required
+            />
+
+            <button
+                id="cjs-newsletter-submit"
+                type="submit"
+                class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2 text-white"
+            >
+                Sign Up
+            </button>
+        </div>
+    </form>
+</div>
+<!-- Stay Connected / Newsletter End -->
+
                     </div>
                 </div>
 
@@ -1793,6 +1828,7 @@
     <script src="lib/easing/easing.min.js"></script>
     <script src="lib/lightbox/js/lightbox.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="api/newsletter.js" defer></script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
