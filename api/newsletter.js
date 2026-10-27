@@ -1,4 +1,3 @@
-
 /* ==========================================================
    CLARKE JUNIOR SCHOOL - NEWSLETTER SUBSCRIPTION
    ========================================================== */
@@ -12,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (!form || !emailInput || !submitButton || !notification) {
+        console.error("Newsletter form elements could not be found.");
         return;
     }
 
@@ -50,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Please enter your email address.",
                 "error"
             );
-
             emailInput.focus();
             return;
         }
@@ -60,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Please enter a valid email address.",
                 "error"
             );
-
             emailInput.focus();
             return;
         }
@@ -79,19 +77,37 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
 
+            // Read the response as text first so we can diagnose
+            // unexpected HTML, PHP warnings, or other output.
             const responseText = await response.text();
 
             let data;
 
             try {
                 data = JSON.parse(responseText);
-            } catch {
+            } catch (parseError) {
+                console.error("Newsletter response is not valid JSON.");
+                console.error("HTTP status:", response.status);
+                console.error(
+                    "Content-Type:",
+                    response.headers.get("content-type")
+                );
+                console.error(
+                    "Server response:",
+                    responseText.slice(0, 2000)
+                );
+
                 throw new Error(
-                    "The server returned an unexpected response. Please try again later."
+                    "The newsletter service returned an invalid response. Please try again later."
                 );
             }
 
             if (!response.ok || !data.success) {
+                console.error("Newsletter request failed:", {
+                    status: response.status,
+                    message: data.message
+                });
+
                 throw new Error(
                     data.message ||
                     "We could not process your subscription. Please try again."
@@ -105,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             form.reset();
+
         } catch (error) {
             console.error("Newsletter subscription error:", error);
 
@@ -113,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Unable to process your subscription. Please try again later.",
                 "error"
             );
+
         } finally {
             submitButton.disabled = false;
             submitButton.textContent = originalButtonText;

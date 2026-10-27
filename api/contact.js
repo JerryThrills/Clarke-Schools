@@ -104,13 +104,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
 // Automatically hide the form notification after 5 seconds
 let notificationTimeout;
 
 function showFormNotification(message, type) {
     const notification = document.getElementById('cjs-form-notification');
 
-    if (!notification) return;
+    if (!notification) {
+        console.error('Contact form notification element not found.');
+        return;
+    }
 
     // Clear any previously scheduled timeout
     clearTimeout(notificationTimeout);
@@ -118,7 +122,10 @@ function showFormNotification(message, type) {
     // Display the notification
     notification.textContent = message;
     notification.classList.remove('is-success', 'is-error');
-    notification.classList.add(type === 'success' ? 'is-success' : 'is-error');
+    notification.classList.add(
+        type === 'success' ? 'is-success' : 'is-error'
+    );
+
     notification.hidden = false;
 
     // Hide the notification after 5 seconds
@@ -126,3 +133,4 @@ function showFormNotification(message, type) {
         notification.hidden = true;
     }, 5000);
 }
+
